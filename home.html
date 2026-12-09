@@ -261,6 +261,9 @@
   .pp [data-pp] { max-width: calc(var(--w) * 4em); overflow: hidden; white-space: nowrap; opacity: clamp(0, calc(var(--w) * 2.5 - 1.5), 1); }
   .pp:active, .give:active { transform: scale(.96); }
   .pp:not([data-state="idle"]) { background: rgba(255, 255, 255, .14); color: #fff; }
+  /* loading: the stop square sits inside the spinning ring, so the button reads "starting, press to stop" */
+  .pp[data-state="loading"] > .ico .i-stop { visibility: visible; transform: scale(.5); }
+  .pp[data-state="loading"] > .ico .i-load { stroke-width: 2.2; }
   .i-stop { transform: scale(.82); }                                          /* a slightly smaller square balances the play triangle */
   .give { position: absolute; top: calc(283 * var(--k)); right: calc(31 * var(--k)); display: grid; place-items: center; width: calc(70.5 * var(--k)); height: calc(70.5 * var(--k)); border-radius: 50%; box-shadow: inset 0 0 0 1.5px #fff; transition: transform .1s ease-out; }
   .give svg { width: 44%; height: 44%; fill: #fff; }                            /* the giving-hand icon, as on the top Donate button */
