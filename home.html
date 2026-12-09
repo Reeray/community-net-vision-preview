@@ -74,6 +74,14 @@
   .hero[data-version="trail"] .head { text-shadow: 0.050em 0.000em 0 var(--paper), 0.048em 0.013em 0 var(--paper), 0.043em 0.025em 0 var(--paper), 0.035em 0.035em 0 var(--paper), 0.025em 0.043em 0 var(--paper), 0.013em 0.048em 0 var(--paper), 0.000em 0.050em 0 var(--paper), -0.013em 0.048em 0 var(--paper), -0.025em 0.043em 0 var(--paper), -0.035em 0.035em 0 var(--paper), -0.043em 0.025em 0 var(--paper), -0.048em 0.013em 0 var(--paper), -0.050em 0.000em 0 var(--paper), -0.048em -0.013em 0 var(--paper), -0.043em -0.025em 0 var(--paper), -0.035em -0.035em 0 var(--paper), -0.025em -0.043em 0 var(--paper), -0.013em -0.048em 0 var(--paper), -0.000em -0.050em 0 var(--paper), 0.013em -0.048em 0 var(--paper), 0.025em -0.043em 0 var(--paper), 0.035em -0.035em 0 var(--paper), 0.043em -0.025em 0 var(--paper), 0.048em -0.013em 0 var(--paper), 0.025em 0.000em 0 var(--paper), 0.022em 0.012em 0 var(--paper), 0.013em 0.022em 0 var(--paper), 0.000em 0.025em 0 var(--paper), -0.012em 0.022em 0 var(--paper), -0.022em 0.012em 0 var(--paper), -0.025em 0.000em 0 var(--paper), -0.022em -0.012em 0 var(--paper), -0.013em -0.022em 0 var(--paper), -0.000em -0.025em 0 var(--paper), 0.013em -0.022em 0 var(--paper), 0.022em -0.013em 0 var(--paper); }
   .hero[data-version="trail"] .head .sm { text-shadow: var(--ring); }
   .hero[data-version="trail"] .globe { filter: drop-shadow(.05em 0 0 var(--paper)) drop-shadow(-.05em 0 0 var(--paper)) drop-shadow(0 .05em 0 var(--paper)) drop-shadow(0 -.05em 0 var(--paper)); }
+  @media (max-width: 760px) {                                                     /* phones: the same outline, over the drifting photos */
+    .hero .head { text-shadow: 0.050em 0.000em 0 var(--paper), 0.048em 0.013em 0 var(--paper), 0.043em 0.025em 0 var(--paper), 0.035em 0.035em 0 var(--paper), 0.025em 0.043em 0 var(--paper), 0.013em 0.048em 0 var(--paper), 0.000em 0.050em 0 var(--paper), -0.013em 0.048em 0 var(--paper), -0.025em 0.043em 0 var(--paper), -0.035em 0.035em 0 var(--paper), -0.043em 0.025em 0 var(--paper), -0.048em 0.013em 0 var(--paper), -0.050em 0.000em 0 var(--paper), -0.048em -0.013em 0 var(--paper), -0.043em -0.025em 0 var(--paper), -0.035em -0.035em 0 var(--paper), -0.025em -0.043em 0 var(--paper), -0.013em -0.048em 0 var(--paper), -0.000em -0.050em 0 var(--paper), 0.013em -0.048em 0 var(--paper), 0.025em -0.043em 0 var(--paper), 0.035em -0.035em 0 var(--paper), 0.043em -0.025em 0 var(--paper), 0.048em -0.013em 0 var(--paper), 0.025em 0.000em 0 var(--paper), 0.022em 0.012em 0 var(--paper), 0.013em 0.022em 0 var(--paper), 0.000em 0.025em 0 var(--paper), -0.012em 0.022em 0 var(--paper), -0.022em 0.012em 0 var(--paper), -0.025em 0.000em 0 var(--paper), -0.022em -0.012em 0 var(--paper), -0.013em -0.022em 0 var(--paper), -0.000em -0.025em 0 var(--paper), 0.013em -0.022em 0 var(--paper), 0.022em -0.013em 0 var(--paper); }
+    .hero .head .sm { text-shadow: var(--ring); }
+    .hero .globe { filter: drop-shadow(.05em 0 0 var(--paper)) drop-shadow(-.05em 0 0 var(--paper)) drop-shadow(0 .05em 0 var(--paper)) drop-shadow(0 -.05em 0 var(--paper)); }
+  }
+  /* "light everywhere" (phones): the light lies under the page, so the outlines take the shaded ground's colour
+     instead of the bare page colour, or they would show as a pale rim */
+  .hero[data-version="light"] .head { --paper: #e4e1dd; }
   /* the trail version: photos pop up where the cursor passes, under the title, then shrink away */
   .trail { position: absolute; inset: 0 0 calc(-1 * var(--under, 0px)); z-index: -1; overflow: hidden; pointer-events: none; }   /* under the title and button, like the drifting photos */
   .trail .pop { position: absolute; left: 0; top: 0; will-change: transform, opacity; }
@@ -394,7 +402,7 @@
   .mate .bio { margin: max(10px, calc(14 * var(--k))) 0 0; font-size: 1rem; line-height: 1.45; color: #5d5b5a; text-wrap: pretty; }
   /* phones: one row, one person at a time: a big photo with the name, role and bio under it, the next card peeking in */
   @media (max-width: 760px) {
-    .team { --card: min(320px, calc(100vw - 88px)); --gut: 16px; }
+    .team { --card: min(260px, calc(100vw - 130px)); --gut: 32px; }
     .crew { grid-template-rows: auto; column-gap: var(--gut); padding-right: 0; }
     .mate { flex-direction: column; gap: 18px; }
     .mate:nth-child(even) { transform: none; }
