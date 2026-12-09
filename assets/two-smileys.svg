@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24">
+  <!-- two smileys, redrawn after Streamline icons (CC BY 4.0): https://creativecommons.org/licenses/by/4.0/ -->
+  <!-- rings are 2.5 units: at .96em that matches Inter Medium's stem; eyes and mouth a touch lighter so they stay open -->
+  <g transform="translate(.4 9.6) rotate(-16 7 7)" fill="none" stroke="#4a4fe0" stroke-linecap="round"><circle cx="7" cy="7" r="6.2" stroke-width="2.5"/><g stroke-width="2.05"><path d="M4.9 5.5h0M9.1 5.5h0"/><path d="M4.6 8.7Q7 10.5 9.4 8.7"/></g></g>
+  <g transform="translate(9.6 .4) rotate(14 7 7)"><circle cx="7" cy="7" r="8.3" fill="#f8f7f5"/><g fill="none" stroke="#242222" stroke-linecap="round"><circle cx="7" cy="7" r="6.2" stroke-width="2.5"/><g stroke-width="2.05"><path d="M4.9 5.2v.5M9.1 5.2v.5"/><path d="M4.4 8.5Q7 11.1 9.6 8.5"/></g></g></g>
+</svg>

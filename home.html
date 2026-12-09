@@ -1,0 +1,1815 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Christian radio | Community Net Vision</title>
+<!-- Inter and Newsreader ship with the page (SIL Open Font License), so every browser
+     shows the same type even when Google Fonts is blocked or offline. -->
+<style>
+  @font-face { font-family: "Inter"; font-style: normal; font-weight: 100 900; font-display: swap; src: url(assets/fonts/inter-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: "Inter"; font-style: normal; font-weight: 100 900; font-display: swap; src: url(assets/fonts/inter-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  @font-face { font-family: "Newsreader"; font-style: italic; font-weight: 200 800; font-display: swap; src: url(assets/fonts/newsreader-italic-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: "Newsreader"; font-style: italic; font-weight: 200 800; font-display: swap; src: url(assets/fonts/newsreader-italic-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+</style>
+<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/newsreader-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  :root {
+    /* warm cream palette, after yourcreative.com.au */
+    --ink: #242222;
+    --paper: #f8f7f5;
+    --mute: #7c7c7b;
+    --band: #e8e8e6;
+    --rule: rgba(36, 34, 34, .14);
+    --font: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; font: 400 1.0625rem/1.5 var(--font); font-optical-sizing: auto; color: var(--ink); background: var(--paper); -webkit-font-smoothing: antialiased; }
+  button { font: inherit; color: inherit; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+  svg { display: block; }
+
+  /* ---- navi island: a translucent layer the page scrolls under ---- */
+  .island { position: fixed; z-index: 20; top: clamp(12px, 1.56vw, 27px); left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 2px; height: 60px; padding: 0 10px 0 24px; border-radius: 999px; white-space: nowrap;
+    background: rgba(232, 232, 230, .72); -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .55), 0 1px 2px rgba(36, 34, 34, .05), 0 12px 32px rgba(36, 34, 34, .08); }
+  .island a { padding: 10px 14px; border-radius: 999px; font-size: .9375rem; font-weight: 500; letter-spacing: -.005em; text-decoration: none; transition: transform .1s ease-out; }
+  .island a:hover { background: rgba(36, 34, 34, .07); }
+  .island a:active { transform: scale(.97); }
+  .island .home { padding-left: 0; margin-right: 12px; font-weight: 650; letter-spacing: -.015em; }
+  .island .home:hover { background: none; }
+  /* Donate stands apart in the top right corner, level with the island */
+  .donate { position: fixed; z-index: 20; top: calc(clamp(12px, 1.56vw, 27px) + 6px); right: clamp(12px, 1.56vw, 27px); display: inline-flex; align-items: center; height: 48px; padding: 0 24px; border-radius: 999px;
+    background: var(--ink); color: #fff; font-size: .9375rem; font-weight: 600; letter-spacing: -.005em; text-decoration: none; transition: transform .1s ease-out;
+    box-shadow: 0 1px 2px rgba(36, 34, 34, .08), 0 12px 32px rgba(36, 34, 34, .1); }
+  .donate .ico { width: 1.35em; height: 1.35em; margin: 0 8px 0 -4px; flex: none; }
+  .donate:hover { background: #3a3737; }
+  .donate:active { transform: scale(.97); }
+
+  /* ---- section one: the headline ----
+     Small enough to take in at a glance; the space around it does the rest. */
+  .hero { position: relative; isolation: isolate; overflow: hidden; --u: min(calc(100vw / 1728), calc(100svh / 1117)); --h: min(clamp(2.75rem, 6.075vw, 7.5rem), 11.9svh);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+    --air: max(32px, calc(88 * var(--u)));                                       /* extra room under the content, before the radio */
+    min-height: calc(864.5 * var(--u) + var(--air)); padding: 104px 16px calc(56px + var(--air)); }
+  /* light on the hero, drawn small on a canvas; the script sets its blur.
+     It lies over the content and multiplies, so the shade falls on the title, its outlines and the icons
+     alike and an outline always matches the ground around it. */
+  .leaves { position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; pointer-events: none; mix-blend-mode: multiply; }
+  .leaves.site { position: fixed; z-index: -1; inset: -24px; width: calc(100% + 48px); height: calc(100% + 48px); }   /* past the edges, so the blur never shows a pale rim */                               /* "light everywhere": the lowest layer, on the page's ground under every section */
+  @media (prefers-contrast: more) { .leaves { display: none; } }
+  /* photos drifting down the hero's sides, each clipped to a hand-drawn shape (flower, cloud, daisy, blobs).
+     Behind the title, under the light; script places and moves them. */
+  .drift { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+  /* review switch for the photos (local copies only, added by script) */
+  .photo-switch { position: absolute; z-index: 4; left: 24px; bottom: 24px; display: flex; gap: 2px; padding: 3px; border-radius: 999px; background: var(--band); font: 500 12px/1 var(--font); color: var(--ink); }
+  .photo-switch button { height: 28px; padding: 0 12px; border: 0; border-radius: 999px; background: none; font: inherit; color: inherit; cursor: pointer; }
+  .photo-switch button[aria-pressed="true"] { background: #fff; box-shadow: 0 1px 2px rgba(36, 34, 34, .12); }
+  @media (max-width: 760px) { .photo-switch { display: none; } }
+  /* cursor-trail version: the title gets the page-colour outline too, so it reads cleanly over the photos passing beneath
+     (the small serif words already have theirs; the globe gets a matching edge) */
+  .hero[data-version="trail"] .head { text-shadow: 0.050em 0.000em 0 var(--paper), 0.048em 0.013em 0 var(--paper), 0.043em 0.025em 0 var(--paper), 0.035em 0.035em 0 var(--paper), 0.025em 0.043em 0 var(--paper), 0.013em 0.048em 0 var(--paper), 0.000em 0.050em 0 var(--paper), -0.013em 0.048em 0 var(--paper), -0.025em 0.043em 0 var(--paper), -0.035em 0.035em 0 var(--paper), -0.043em 0.025em 0 var(--paper), -0.048em 0.013em 0 var(--paper), -0.050em 0.000em 0 var(--paper), -0.048em -0.013em 0 var(--paper), -0.043em -0.025em 0 var(--paper), -0.035em -0.035em 0 var(--paper), -0.025em -0.043em 0 var(--paper), -0.013em -0.048em 0 var(--paper), -0.000em -0.050em 0 var(--paper), 0.013em -0.048em 0 var(--paper), 0.025em -0.043em 0 var(--paper), 0.035em -0.035em 0 var(--paper), 0.043em -0.025em 0 var(--paper), 0.048em -0.013em 0 var(--paper), 0.025em 0.000em 0 var(--paper), 0.022em 0.012em 0 var(--paper), 0.013em 0.022em 0 var(--paper), 0.000em 0.025em 0 var(--paper), -0.012em 0.022em 0 var(--paper), -0.022em 0.012em 0 var(--paper), -0.025em 0.000em 0 var(--paper), -0.022em -0.012em 0 var(--paper), -0.013em -0.022em 0 var(--paper), -0.000em -0.025em 0 var(--paper), 0.013em -0.022em 0 var(--paper), 0.022em -0.013em 0 var(--paper); }
+  .hero[data-version="trail"] .head .sm { text-shadow: var(--ring); }
+  .hero[data-version="trail"] .globe { filter: drop-shadow(.05em 0 0 var(--paper)) drop-shadow(-.05em 0 0 var(--paper)) drop-shadow(0 .05em 0 var(--paper)) drop-shadow(0 -.05em 0 var(--paper)); }
+  /* the trail version: photos pop up where the cursor passes, under the title, then shrink away */
+  .trail { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }   /* under the title and button, like the drifting photos */
+  .trail .pop { position: absolute; left: 0; top: 0; will-change: transform, opacity; }
+  .trail .pop img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .drift .pic { position: absolute; left: 0; top: 0; will-change: transform; }
+  .drift .mag { width: 100%; height: 100%; overflow: hidden; }                 /* carries the shape; the pointer pulls it */
+  .drift .pic img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  @media (prefers-contrast: more) { .drift { display: none; } }
+  .kicker { margin: 0; font-size: .875rem; font-weight: 500; line-height: 1.2; color: var(--mute); }
+  /* under the CTA: what every station offers, one line at a time, fading from one to the next */
+  .points { margin: 12px 0 0; font-size: .875rem; font-weight: 500; line-height: 1.2; color: var(--mute); }
+  .points .rot { display: grid; justify-items: center; }
+  .points .rot span { grid-area: 1 / 1; opacity: 0; transform: translateX(10px); }   /* waits on the right; jumps back here unseen */
+  /* a hand-off, not a cross-fade: the old line is gone before the new one shows, so the two never read on top of each other */
+  .points .rot span.on { opacity: 1; transform: none; transition: opacity .5s cubic-bezier(.2, .8, .2, 1) .26s, transform .5s cubic-bezier(.2, .8, .2, 1) .26s; }   /* waits for the old line, then arrives with an ease-out */
+  .points .rot span.out { opacity: 0; transform: translateX(-10px); transition: opacity .24s cubic-bezier(.55, 0, .75, .2), transform .3s cubic-bezier(.55, 0, .75, .2); }   /* leaves first, with an ease-in */
+  .kicker .cross { display: inline-block; width: 1.2em; height: 1.2em; margin-right: .25em; vertical-align: -.24em; }
+  .head { margin: .12em 0 0; font-size: var(--h); font-weight: 700; line-height: 1.04; letter-spacing: -.022em; }
+  .row { display: block; white-space: nowrap; }
+  .w { position: relative; display: inline-block; }
+
+  /* the connecting words: a readable serif italic (Newsreader) set beside the big words.
+     --ring is an outline in the page colour, so they stay readable where they overlap. */
+  .head { --ring: 0.090em 0.000em 0 var(--paper), 0.086em 0.028em 0 var(--paper), 0.073em 0.053em 0 var(--paper), 0.053em 0.073em 0 var(--paper), 0.028em 0.086em 0 var(--paper), 0.000em 0.090em 0 var(--paper), -0.028em 0.086em 0 var(--paper), -0.053em 0.073em 0 var(--paper), -0.073em 0.053em 0 var(--paper), -0.086em 0.028em 0 var(--paper), -0.090em 0.000em 0 var(--paper), -0.086em -0.028em 0 var(--paper), -0.073em -0.053em 0 var(--paper), -0.053em -0.073em 0 var(--paper), -0.028em -0.086em 0 var(--paper), -0.000em -0.090em 0 var(--paper), 0.028em -0.086em 0 var(--paper), 0.053em -0.073em 0 var(--paper), 0.073em -0.053em 0 var(--paper), 0.086em -0.028em 0 var(--paper), 0.045em 0.000em 0 var(--paper), 0.036em 0.026em 0 var(--paper), 0.014em 0.043em 0 var(--paper), -0.014em 0.043em 0 var(--paper), -0.036em 0.026em 0 var(--paper), -0.045em 0.000em 0 var(--paper), -0.036em -0.026em 0 var(--paper), -0.014em -0.043em 0 var(--paper), 0.014em -0.043em 0 var(--paper), 0.036em -0.026em 0 var(--paper); }
+  .sm { position: relative; display: inline-block; font: italic 600 .47em/1 "Newsreader", Georgia, serif; font-variation-settings: "opsz" 36;   /* one fixed cut, so the small words look the same at every window size */ letter-spacing: 0; text-shadow: var(--ring); transform: rotate(var(--r, 0deg)); z-index: 1; }
+  .for { position: absolute; right: 100%; top: .1em; margin-right: .1em; display: block; font-size: .47em; line-height: 1; }    /* "for" level, close to Christ's top-left */
+  .for .sm { font-size: 1em; }
+  .hang { display: inline-flex; width: 0; white-space: nowrap; }                    /* "with" hangs off the word without moving it */
+  .hang .sm { top: .06em; margin-left: .22em; }                                   /* level, and clear of the t */
+  .amp { margin: 0 .4em; font-size: .5em; }                                                          /* the ampersand is set like the words around it */
+
+  /* the o in "World" is the Hugeicons globe (MIT), redrawn in em units: 0.62em across, between the
+     lowercase and capital heights, with a 0.09em stroke so its lines stay open next to the bold letters.
+     Its box keeps the o's side spacing (0.028em each side, less the row's tracking). */
+  .globe { display: inline-block; width: .5585em; height: .8em; margin-left: -.018em; vertical-align: -.02em; overflow: visible; }   /* as tall as the r, sitting on the baseline; a hair closer to the W */
+  .gap { word-spacing: -.035em; }                                               /* a hair less room before World */
+
+  /* note and heart: no disc, the same page-colour outline, each at its own angle */
+  .icon { position: absolute; z-index: 1; width: .6em; height: .6em; overflow: visible; transform: rotate(var(--r, 0deg)); }
+  .icon path { fill: var(--c); stroke: var(--paper); stroke-width: 3; stroke-linejoin: round; paint-order: stroke; }
+  .icon.note { --c: #4a4fe0; --r: -13deg; left: -.42em; top: -.08em; width: .52em; height: .52em; }
+  .icon.heart { --c: #e0283f; --r: 14deg; right: -.36em; bottom: -.02em; width: .5em; height: .5em; }
+
+  .cta { display: inline-flex; align-items: center; gap: .6em; height: 3.75rem; margin-top: 3.5rem; padding: 0 2rem; border: 0; border-radius: 999px; background: var(--ink); color: #fff; font: 600 1.125rem/1 var(--font); letter-spacing: -.015em; cursor: pointer; }
+  .cta .ico { width: 1.35em; height: 1.35em; }
+  .i-radio g { stroke-width: 1.9; }                                               /* matches the label's weight */
+
+  /* play, stop and loading share one icon slot */
+  .ico { display: grid; width: 1em; height: 1em; flex: none; }
+  .ico svg { grid-area: 1 / 1; width: 100%; height: 100%; fill: currentColor; }
+  .ico .i-load { fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; animation: spin .9s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  [data-state="idle"] > .ico .i-stop, [data-state="idle"] > .ico .i-load,
+  [data-state="playing"] > .ico .i-play, [data-state="playing"] > .ico .i-load,
+  [data-state="loading"] > .ico .i-play, [data-state="loading"] > .ico .i-stop { visibility: hidden; }
+
+  /* ---- section two: the radio, set in a rounded dark card ---- */
+  .radio { --k: clamp(.72px, calc(100vw / 1728), 1.2px); --side: #353231; --slab: var(--paper); --hover: rgba(255, 255, 255, .06); --pad: max(8px, calc(14 * var(--k))); padding: var(--pad);   /* one gutter: all four sides and between dial and panels */
+    position: relative; border-radius: max(16px, calc(22 * var(--k))); background: var(--ink); }
+
+  /* the antenna: a thin rod on a small mount, leaning back off the top of the card */
+  .antenna { position: absolute; right: 13%; bottom: 100%; width: calc(26 * var(--k)); height: calc(92 * var(--k)); pointer-events: none; }
+  .antenna::before { content: ""; position: absolute; left: 50%; bottom: calc(6 * var(--k)); width: calc(9 * var(--k)); height: calc(100% - 6 * var(--k)); margin-left: calc(-4.5 * var(--k));
+    background: radial-gradient(circle at 50% calc(4.5 * var(--k)), var(--ink) calc(4.5 * var(--k) - .5px), transparent calc(4.5 * var(--k))), linear-gradient(var(--ink), var(--ink)) 50% 0 / max(2px, calc(3 * var(--k))) 100% no-repeat;
+    transform: rotate(16deg); transform-origin: 50% 100%; }                     /* the rod and its tip */
+  .antenna::after { content: ""; position: absolute; left: 0; bottom: 0; width: 100%; height: calc(8 * var(--k)); border-radius: calc(4 * var(--k)) calc(4 * var(--k)) 0 0; background: var(--ink); }
+
+  /* the tuning dial: a slim bar with a ruler and the pin. The station names stay in the page for keyboards
+     and screen readers but are hidden from view; the panels below name each station. */
+  .dial { position: relative; height: max(28px, calc(33.4 * var(--k))); margin-bottom: var(--pad); border-radius: max(8px, calc(10 * var(--k))); overflow: hidden;
+    background: var(--paper); touch-action: pan-y; cursor: grab; -webkit-user-select: none; user-select: none; }
+  .dial.held { cursor: grabbing; }
+  .dial:has(.nm:focus-visible) { outline: 2px solid var(--paper); outline-offset: 2px; }
+  .ticks, .ticks::before { position: absolute; left: 0; right: 0; bottom: 0; }
+  /* ticks are solid (ink at about 30% on cream), so where a long tick overlays a short one there is no darker stack */
+  .ticks { height: 7px; background: repeating-linear-gradient(90deg, #b8b7b6 0 2px, transparent 2px 12px); }
+  .ticks::before { content: ""; height: 12px; background: repeating-linear-gradient(90deg, #b8b7b6 0 2px, transparent 2px 60px); }
+  .nm { position: absolute; width: 1px; height: 1px; padding: 0; border: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  /* the pin: a slim bar rising to a softly rounded point. Its foot flows out into the card below in two
+     concave curves, as if poured from it. The tip is a square turned 45 degrees, stretched upward, with one rounded corner;
+     the curves are painted on the pin's (otherwise empty) touch area. */
+  .pin { --pw: max(9px, calc(10.8 * var(--k))); --r: calc(var(--pw) * .7); position: absolute; left: 0; bottom: 0; width: var(--pw); height: max(18px, calc(21.8 * var(--k))); margin-left: calc(var(--pw) / -2);
+    background: linear-gradient(var(--ink), var(--ink)) 0 100% / 100% calc(100% - var(--pw) * .8) no-repeat; will-change: transform; transition: height .18s cubic-bezier(.2, .8, .2, 1); }
+  .pin::after { content: ""; position: absolute; left: 50%; top: calc(var(--pw) * .4464); width: calc(var(--pw) * .7071); height: calc(var(--pw) * .7071); margin-left: calc(var(--pw) * -.3536);
+    border-top-left-radius: 2px; background: var(--ink); transform: scaleY(1.6) rotate(45deg); }   /* stretched upward for a sharper point */
+  .pin::before { content: ""; position: absolute; inset: -24px -20px 0;       /* a finger-sized target, carrying the two curves of the foot */
+    background: radial-gradient(circle at 0 0, transparent calc(var(--r) - .5px), var(--ink) var(--r)) calc(20px - var(--r)) 100% / var(--r) var(--r) no-repeat,
+                radial-gradient(circle at 100% 0, transparent calc(var(--r) - .5px), var(--ink) var(--r)) calc(20px + var(--pw)) 100% / var(--r) var(--r) no-repeat; }
+  .dial.held .pin { height: calc(max(18px, calc(21.8 * var(--k))) + 6px); }
+
+  /* three stations. One cream slab marks the tuned one and follows the pin;
+     the type is blended against it, so it reads dark on cream and light on the dark panels. */
+  .panels { position: relative; display: flex; height: calc(384.5 * var(--k));  border-radius: max(8px, calc(10 * var(--k))); background: var(--side); container-type: inline-size; isolation: isolate; overflow: hidden; --t: 0; }   /* height: the buttons end 31 from the bottom, as from the side */
+  .slab { position: absolute; left: 0; top: 0; width: 57.06%; height: 100%; background: var(--slab); transform: translateX(calc(var(--t) * 37.627%)); will-change: transform; }
+  .panel { position: relative; flex: none; width: calc(21.47% + var(--w) * 35.59%); height: 100%; --w: 0; }
+  .panel + .panel { box-shadow: inset 1px 0 0 rgba(255, 255, 255, .08); }
+  .panel:not(.on) { cursor: pointer; }
+
+  /* the station change: each station's cream block dims out and in (data-move="fade" on .panels; without it,
+     one slab slides sideways with the pin). The fade follows the tuning value (--w), so it tracks a drag or a flick too. */
+  .panel::before { content: ""; position: absolute; inset: 0; background: var(--slab); display: none; }
+  .panels[data-move="fade"] .slab { display: none; }
+  .panels[data-move="fade"] .panel::before { display: block; }
+  .panels[data-move="fade"] .panel::before { opacity: var(--w); }
+
+  /* hover, for mice and trackpads: untuned stations shade a little, buttons ease off a little */
+  .panel { transition: background-color .2s ease; }
+  @media (hover: hover) {
+    .panel:not(.on):hover { background-color: var(--hover); }
+    .pp, .give { transition: transform .1s ease-out, opacity .2s ease, background-color .25s ease, color .25s ease; }
+    .pp:hover, .give:hover { opacity: .86; }
+  }
+  .ink { position: absolute; inset: 0; overflow: hidden; mix-blend-mode: difference; color: #fff; }
+
+  .lab { font-size: max(.75rem, calc(14 * var(--k))); font-weight: 500; line-height: 1.25; opacity: .55; }   /* white at part strength: a soft grey after the blend, on cream and on dark */
+  .st-lab { position: absolute; left: 0; top: 0; transform: translate(calc(31 * var(--k)), calc((35.4 + var(--w) * 9.4) * var(--k))); }
+  .st-name { position: absolute; left: 0; top: 0; margin: 0; font-size: max(1.0625rem, calc(26 * var(--k))); font-weight: 600; line-height: 1.25; letter-spacing: -.02em; white-space: nowrap; transform: translate(calc((31 + var(--w) * 78.2) * var(--k) + (var(--logo) + var(--lgap)) * var(--w)), calc((62 - var(--w) * 26.6) * var(--k))); }
+  /* the station's logo, a small rounded tile just before its name. It sits outside the blended text layer (which would
+     invert its colours) and follows the name's position, centred on its line. */
+  .panel { --logo: max(28px, calc(38 * var(--k))); --lgap: max(8px, calc(12 * var(--k))); --lh: calc(max(1.0625rem, calc(26 * var(--k))) * 1.25); }
+  .st-logo { position: absolute; z-index: 1; left: 0; top: 0; width: var(--logo); height: var(--logo); border-radius: 26%; outline: 1px solid rgba(36, 34, 34, .1); outline-offset: -1px; background: #fff; pointer-events: none; opacity: var(--w);   /* the tuned station only: fades in as the dial lands */
+    transform: translate(calc((31 + var(--w) * 78.2) * var(--k)), calc((62 - var(--w) * 26.6) * var(--k) + (var(--lh) - var(--logo)) / 2)); }
+
+  /* shown only while the panel is narrow / only while it is wide */
+  .mini-only { opacity: clamp(0, calc(1 - var(--w) * 2.5), 1); }
+  .full-only { opacity: clamp(0, calc(var(--w) * 2.5 - 1.5), 1); }
+  .panel.on .mini-only, .panel:not(.on) .full-only { visibility: hidden; }
+
+  .mini { position: absolute; left: calc(31 * var(--k)); top: calc(118 * var(--k)); width: calc(21.47cqw - 62 * var(--k)); font-size: max(.8125rem, calc(15 * var(--k))); line-height: 1.35; }
+  .mini b { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin-top: .25em; font-weight: 600; letter-spacing: -.01em; }
+  .mini span:last-child { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; opacity: .6; }
+
+  .rows { position: absolute; left: calc(31 * var(--k)); top: calc(85.6 * var(--k)); width: calc(57.06cqw - 62 * var(--k)); margin: 0; display: grid; grid-template-columns: calc(78.2 * var(--k)) minmax(0, 1fr); row-gap: calc(15 * var(--k)); align-items: baseline; }
+  .rows dd { margin: 0; max-width: calc(57.06cqw - 466 * var(--k)); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: max(1rem, calc(24 * var(--k))); font-weight: 500; line-height: 1.3; letter-spacing: -.015em; }
+  .rows dt.song { align-self: start; margin-top: calc(5 * var(--k)); }
+  .rows dd.song { max-width: none; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; white-space: normal; padding-bottom: .1em; font-size: calc(64 * var(--k)); font-weight: 700; line-height: 1; letter-spacing: -.04em; text-wrap: balance; }
+
+  /* the time row: time elapsed in the label column, and a bar that only shows progress (it cannot be dragged) */
+  .rows dt.time { align-self: center; margin-top: calc(6 * var(--k)); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .rows dd.time { align-self: center; margin-top: calc(6 * var(--k)); overflow: visible; }
+  .seek { display: block; position: relative; width: 45px; height: max(3px, calc(4 * var(--k))); border-radius: 99px; overflow: hidden; }
+  .seek::before { content: ""; position: absolute; inset: 0; background: currentColor; opacity: .2; }
+  .seek i { position: absolute; inset: 0; background: currentColor; border-radius: inherit; transform: scaleX(var(--p, 0)); transform-origin: left; transition: transform 1s linear; }
+  .live { position: absolute; right: calc(31 * var(--k)); top: calc(35.4 * var(--k)); display: flex; align-items: baseline; gap: 5px; font-size: max(1rem, calc(22 * var(--k))); font-weight: 500; line-height: calc(33.5 * var(--k)); letter-spacing: -.01em; }
+  /* the Live mark: three bars standing on the baseline of the word Live, no taller than its capitals, each
+     rising and falling slowly to its own rhythm. Their height (not a scale) is animated so the rounded caps
+     keep their shape. The bars are inline blocks, so their bottoms sit on the text baseline. */
+  .wave { display: inline-block; height: .73em; white-space: nowrap; }
+  .wave i { display: inline-block; vertical-align: baseline; width: 3px; height: var(--s, 60%); margin-right: 3px; border-radius: 2px; background: currentColor;
+    animation: var(--eq) var(--d) ease-in-out var(--o) infinite; }
+  .wave i:last-child { margin-right: 0; }
+  .wave i:nth-child(1) { --s: 55%; --eq: eq-a; --d: 3.1s; --o: -.6s; }
+  .wave i:nth-child(2) { --s: 80%; --eq: eq-b; --d: 2.6s; --o: -1.4s; }
+  .wave i:nth-child(3) { --s: 65%; --eq: eq-c; --d: 3.6s; --o: -.3s; }
+  @keyframes eq-a { 0%, 100% { height: 45%; } 30% { height: 80%; } 60% { height: 55%; } 80% { height: 90%; } }
+  @keyframes eq-b { 0%, 100% { height: 70%; } 35% { height: 50%; } 70% { height: 100%; } }
+  @keyframes eq-c { 0%, 100% { height: 55%; } 40% { height: 90%; } 75% { height: 45%; } }
+
+  .pp { position: absolute; top: calc(283 * var(--k)); right: calc((24 + var(--w) * 85) * var(--k)); display: flex; align-items: center; justify-content: center; gap: calc(var(--w) * .5em); width: calc((70.5 + var(--w) * 91.5) * var(--k)); height: calc(70.5 * var(--k)); border: 0; border-radius: calc(22 * var(--k)); background: #fff; color: #000; font-size: max(1rem, calc(22 * var(--k))); font-weight: 600; line-height: 1; letter-spacing: -.015em; cursor: pointer; transition: transform .1s ease-out, background-color .25s ease, color .25s ease; }
+  /* untuned stations get a square, icon-only Play; it widens and takes its label as the station is tuned */
+  .pp [data-pp] { max-width: calc(var(--w) * 4em); overflow: hidden; white-space: nowrap; opacity: clamp(0, calc(var(--w) * 2.5 - 1.5), 1); }
+  .pp:active, .give:active { transform: scale(.96); }
+  .pp:not([data-state="idle"]) { background: rgba(255, 255, 255, .14); color: #fff; }
+  .i-stop { transform: scale(.82); }                                          /* a slightly smaller square balances the play triangle */
+  .give { position: absolute; top: calc(283 * var(--k)); right: calc(31 * var(--k)); display: grid; place-items: center; width: calc(70.5 * var(--k)); height: calc(70.5 * var(--k)); border-radius: 50%; box-shadow: inset 0 0 0 1.5px #fff; transition: transform .1s ease-out; }
+  .give svg { width: 44%; height: 44%; fill: #fff; }                            /* the giving-hand icon, as on the top Donate button */
+
+  /* ---- earlier radio looks, kept so the version lab can compare them (data-look on .radio) ----
+     grey: the rounded card in light grey with a black slab. line: the first full-width layout, with the
+     station names sitting on the section's top rule. */
+  .radio:is([data-look="grey"], [data-look="line"]) { --slab: var(--ink); --hover: rgba(36, 34, 34, .045); }
+  .radio:is([data-look="grey"], [data-look="line"]) .panel + .panel { box-shadow: inset 1px 0 0 var(--rule); }
+  .radio:is([data-look="grey"], [data-look="line"]) .lab { opacity: 1; color: #a3a3a3; }
+  .radio:is([data-look="grey"], [data-look="line"]) .mini span:last-child { opacity: 1; color: #8f8f8f; }
+  .radio[data-look="grey"] { --side: #dcdad6; background: var(--band); }
+  .radio:is([data-look="duo"], [data-look="grille"]) { --side: var(--band); --hover: rgba(36, 34, 34, .045); }   /* v4: dark card, cream tuned station, light grey side panels */
+  .radio:is([data-look="duo"], [data-look="grille"]) .panel + .panel { box-shadow: inset 1px 0 0 var(--rule); }
+  /* v5: v4 with a speaker grille, fine perforations in a honeycomb, on the stations you can tune to, over a lighter
+     grey. It fades out as a station is tuned in (with --w, so it follows a drag on the dial too), leaving the tuned
+     station plain cream. It is cut away behind the play button, whose blend would show the dots through; --b* follow
+     the button's own box. */
+  .radio[data-look="grille"] { --side: #f0efed; }                               /* the texture carries the difference, so the untuned grey can be lighter */
+  .radio[data-look="grille"] .panel { --bx: calc((24 + var(--w) * 85) * var(--k)); --by: calc(283 * var(--k)); --bw: calc((70.5 + var(--w) * 91.5) * var(--k)); --bh: calc(70.5 * var(--k));
+    --dot: rgba(36, 34, 34, .09); --s: max(6px, calc(7 * var(--k))); }
+  .radio[data-look="grille"] .ink { z-index: 1; }                                 /* the text above the grille */
+  .radio[data-look="grille"] .panel::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: calc(1 - var(--w));
+    background-image: radial-gradient(circle, var(--dot) 0 1.15px, transparent 1.65px), radial-gradient(circle, var(--dot) 0 1.15px, transparent 1.65px);
+    background-size: var(--s) calc(var(--s) * 1.732); background-position: 0 0, calc(var(--s) / 2) calc(var(--s) * .866);
+    -webkit-mask: linear-gradient(#000 0 0) right var(--bx) top var(--by) / var(--bw) var(--bh) no-repeat, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor; mask-composite: exclude; }
+  .radio[data-look="grey"] .dial:has(.nm:focus-visible) { outline-color: var(--ink); }
+  .radio[data-look="line"] { --side: var(--band); padding: 0; border-radius: 0; background: none; }
+  .radio[data-look="line"] .dial { --nt: max(8px, calc(9 * var(--k))); height: max(64px, calc(75 * var(--k))); margin: 0; border-radius: 0; overflow: visible; }
+  .radio[data-look="line"] .dial:has(.nm:focus-visible) { outline: none; }
+  .radio[data-look="line"] .dial::before { content: ""; position: absolute; left: 0; right: 0; top: calc(var(--nt) + 6px + .525rem - .5px); height: 1px; background: var(--rule); }
+  .radio[data-look="line"] .nm { top: var(--nt); left: calc(var(--x) * 100%); transform: translateX(-50%); width: auto; height: auto; padding: 6px 16px; overflow: visible; clip-path: none; border-radius: 8px;
+    background: var(--paper); font-size: .875rem; font-weight: 500; line-height: 1.2; color: var(--mute); cursor: pointer; }
+  .radio[data-look="line"] .nm[aria-checked="true"] { color: var(--ink); font-weight: 650; }
+  .radio[data-look="line"] .nm .short { display: none; }
+  .radio[data-look="line"] .ticks { height: 6px; background: repeating-linear-gradient(90deg, #bdbbba 0 1px, transparent 1px 12px); }
+  .radio[data-look="line"] .ticks::before { height: 11px; background: repeating-linear-gradient(90deg, #bdbbba 0 1px, transparent 1px 60px); }
+  .radio:is([data-look="grey"], [data-look="line"]) .pin { width: max(9px, calc(10.8 * var(--k))); height: max(18px, calc(21.8 * var(--k))); margin-left: calc(max(9px, calc(10.8 * var(--k))) / -2); border-radius: 6px 6px 0 0; background: var(--ink); }
+  .radio:is([data-look="grey"], [data-look="line"]) .pin::after { content: none; }
+  .radio:is([data-look="grey"], [data-look="line"]) .pin::before { background: none; }
+  .radio[data-look="line"] .pin { width: 10px; height: max(26px, calc(30 * var(--k))); margin-left: -5px; border-radius: 5px 5px 0 0; }
+  .radio[data-look="line"] .dial.held .pin { height: calc(max(26px, calc(30 * var(--k))) + 8px); }
+  .radio[data-look="line"] .panels { border-radius: 0; }
+
+  /* ---- section three: music preservation. One statement that fills in word by word as it scrolls up the screen,
+     then vision and mission, the film, why the music is at risk, how to help, and who does the work. A 908-wide column at 1728, scaled by --k. ---- */
+  .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .mission { --k: clamp(.72px, calc(100vw / 1728), 1.2px); --col: min(calc(908 * var(--k)), calc(100vw - 40px)); width: var(--col); margin: 0 auto; padding: max(128px, calc(260 * var(--k))) 0; --gap: max(120px, calc(240 * var(--k))); }   /* one generous gap between every block */
+  .statement { margin: 0; font-size: max(1.75rem, calc(46 * var(--k))); font-weight: 500; line-height: 1.14; letter-spacing: -.03em; text-wrap: pretty; }
+  .statement .wd { opacity: calc(.14 + .86 * var(--o, 1)); }                    /* --o runs 0 to 1 per word as the paragraph scrolls; without script every word is full */
+  .statement .nw { white-space: nowrap; }
+  .intro .nw { white-space: nowrap; }
+  .foot .nw { white-space: nowrap; }
+  .disc { display: inline-block; width: .8em; height: .8em; margin-left: .12em; vertical-align: -.08em; }
+  .disc svg { width: 100%; height: 100%; animation: spin 7s linear infinite paused; }
+  .mission.seen .disc svg { animation-play-state: running; }
+  .faces { display: inline-block; width: .96em; height: .96em; margin: 0 .02em 0 .1em; vertical-align: -.14em; }   /* two smileys at playful angles; the rings as thick as the text's stems */
+  .faces svg { width: 100%; height: 100%; overflow: visible; }                   /* the record turns while the statement is on screen */
+
+  .vm { display: grid; grid-template-columns: minmax(0, 305fr) minmax(0, 403fr); grid-template-areas: "title story"; column-gap: calc(var(--col) * 200 / 908); margin-top: var(--gap); }
+  .vm-title { grid-area: title; margin: 0; font-size: max(2.5rem, calc(68 * var(--k))); font-weight: 700; line-height: 1; letter-spacing: -.035em; }
+  .vm-title .and { font: italic 600 .86em/1 "Newsreader", Georgia, serif; font-variation-settings: "opsz" 72; letter-spacing: 0; }   /* the ampersand in the hero's italic */
+  .story { grid-area: story; padding-top: .3em; }
+  .story p { margin: 0; font-size: 1rem; line-height: 1.5; text-wrap: pretty; }
+  .story p + p { margin-top: 1em; }
+  .story p > b:first-child { font-weight: 600; }
+  .links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: max(18px, calc(22 * var(--k))); }
+  .btn { display: inline-flex; align-items: center; height: 46px; padding: 0 24px; border-radius: 999px; background: var(--ink); color: #fff; font-size: .9375rem; font-weight: 600; letter-spacing: -.01em; text-decoration: none; transition: transform .1s ease-out, opacity .2s ease; }
+  .story .about { margin-top: max(24px, calc(28 * var(--k))); padding-top: max(24px, calc(28 * var(--k))); border-top: 1px solid var(--rule); }   /* after what it sets out to do: who runs it, and how to support it */
+  .story .intro { color: #5d5b5a; }
+  .story .intro b { font-weight: 600; color: var(--ink); }
+  .story .intro a { text-decoration-color: var(--rule); text-decoration-thickness: 1px; text-underline-offset: .2em; }
+  .story .intro a:hover { text-decoration-color: currentColor; }
+  .btn:active { transform: scale(.97); }
+  .btn .ico { width: 1.35em; height: 1.35em; margin: 0 8px 0 -4px; }            /* the giving hand, as on the top Donate button */
+
+  /* a hairline ring a short gap outside the frame; it darkens on hover and becomes the focus ring (the link's own is clipped).
+     With script the frame and the ring get iOS-style smooth corners (see "Smooth corners"); without, plain rounded ones. */
+  .film { --r: max(18px, calc(28 * var(--k))); --ring: max(5px, calc(7 * var(--k))); position: relative; margin-top: var(--gap); aspect-ratio: 16 / 9; border-radius: var(--r);
+    outline: 1px solid rgba(36, 34, 34, .14); outline-offset: var(--ring); transition: outline-color .3s ease; }
+  .film .frame { position: absolute; inset: 0; border-radius: var(--r); overflow: hidden; background: #3b2415; }
+  .ring { position: absolute; overflow: visible; pointer-events: none; fill: none; stroke: rgba(36, 34, 34, .14); stroke-width: 1; transition: stroke .3s ease; }
+  [data-ringed] { outline-color: transparent !important; }                      /* the drawn ring takes over from the outline */
+  .film img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .7s cubic-bezier(.2, .8, .2, 1), filter .4s ease; }
+  .film .play:focus-visible { outline: none; }
+  .film:has(.play:focus-visible) { outline: 2px solid var(--ink); }
+  .film:has(.play:focus-visible) > .ring { stroke: var(--ink); stroke-width: 2; }
+  .film .play { position: absolute; inset: 0; display: flex; align-items: flex-end; padding: max(16px, calc(28 * var(--k))); text-decoration: none; }
+  .film .chip { display: inline-flex; align-items: center; gap: .5em; height: max(48px, calc(64 * var(--k))); padding: 0 1.15em 0 .95em; border-radius: max(14px, calc(20 * var(--k))); background: #fff; color: #000; font-size: max(1rem, calc(20 * var(--k))); font-weight: 600; letter-spacing: -.015em; transition: transform .3s cubic-bezier(.2, .8, .2, 1); }
+  .film .chip svg { width: 1em; height: 1em; fill: currentColor; }
+  .film .play:active .chip { transform: scale(.96); }
+  .film iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+  .risk { margin-top: var(--gap); }
+  .risk h3 { position: relative; margin: 0 0 max(28px, calc(48 * var(--k))); font-size: min(calc(52 * var(--k)), calc(var(--col) / 17.6)); font-weight: 600; line-height: 1.08; letter-spacing: -.03em; white-space: nowrap; }   /* one line, sized to the column */
+  /* "disappearing" crumbles: script redraws the word on a canvas with the tops of its letters dissolving, the lost bits
+     rising as dust. The real word stays in place (transparent) for reading, selection and search. */
+  .risk .perish { white-space: nowrap; }
+  .risk .perish.dusted { color: transparent; }
+  .risk h3 .dust { position: absolute; left: 0; top: -160px; pointer-events: none; }
+  @media (prefers-contrast: more), (forced-colors: active) { .risk h3 .dust { display: none; } .risk .perish.dusted { color: inherit; } }
+  .risk ul { margin: 0; padding: 0; list-style: none; }
+  .risk li { display: grid; grid-template-columns: minmax(0, 305fr) minmax(0, 403fr); column-gap: calc(var(--col) * 200 / 908); padding: max(14px, calc(18 * var(--k))) 0; border-bottom: 1px solid var(--rule); font-size: max(1rem, calc(18 * var(--k))); line-height: 1.45; }
+  .risk li b { font-weight: 600; letter-spacing: -.01em; }
+  .risk li span { color: #5d5b5a; }
+  .risk .answer { margin: max(20px, calc(28 * var(--k))) 0 0; padding-left: calc(var(--col) * 505 / 908); font-size: max(1rem, calc(18 * var(--k))); line-height: 1.5; text-wrap: pretty; }
+  @media (hover: hover) {
+    .btn:hover { opacity: .86; }
+    .film:has(.play:hover) { outline-color: rgba(36, 34, 34, .38); }
+    .film:has(.play:hover) > .ring { stroke: rgba(36, 34, 34, .38); }
+    .film:has(.play:hover) img { transform: scale(1.035); filter: brightness(.92); }   /* the still leans in, a touch darker */
+    .film .play:hover .chip { transform: scale(1.04); }
+    .film .play:hover:active .chip { transform: scale(.97); }
+  }
+  @media (max-width: 760px) {
+    .vm, .risk li { grid-template-columns: minmax(0, 1fr); row-gap: 6px; }
+    .vm { grid-template-areas: "title" "story"; row-gap: 24px; }
+    .risk .answer { padding-left: 0; }
+    .risk h3 { font-size: 2rem; white-space: normal; text-wrap: balance; }   /* too narrow for one line at a readable size */
+  }
+
+  /* ---- the volunteer team: the Mission & Vision layout with a progress bar under the title, then two staggered rows of
+     people that run off the right edge and scroll sideways (trackpad, touch, dragging, the wheel over a photo, or the keyboard). Photos get iOS-style smooth corners. ---- */
+  .team-head { scroll-margin-top: 120px; }                                      /* "Team" in the navigation lands with the title clear of the bar */
+  .team-title { grid-area: title; }
+  .team-bar { position: relative; width: max(120px, calc(180 * var(--k))); height: 4px; margin-top: max(28px, calc(44 * var(--k))); border-radius: 999px; background: rgba(36, 34, 34, .1); overflow: hidden; }
+  .team-bar i { position: absolute; left: 0; top: 0; height: 100%; width: 30%; border-radius: inherit; background: var(--ink); will-change: transform; }   /* how much of the row is in view, and where */
+  .team { --edge: calc((100vw - var(--col)) / 2); --photo: max(128px, calc(183 * var(--k))); --text: max(196px, calc(207 * var(--k))); --gut: max(18px, calc(28 * var(--k)));
+    --card: calc(var(--photo) + var(--gut) + var(--text)); --shift: max(56px, calc(233 * var(--k)));
+    margin: calc(max(48px, calc(88 * var(--k))) - 12px) calc(var(--edge) * -1) 0; padding: 12px var(--edge); scroll-padding: 0 var(--edge);   /* room for the photo rings */
+    overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; cursor: grab; }
+  .team.dragging { cursor: grabbing; user-select: none; -webkit-user-select: none; }
+  .team img { -webkit-user-drag: none; }
+  .team::-webkit-scrollbar { display: none; }
+  .team:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
+  .crew { display: grid; grid-auto-flow: column; grid-template-rows: auto auto; grid-auto-columns: var(--card); column-gap: var(--shift); row-gap: max(36px, calc(63 * var(--k)));
+    width: max-content; margin: 0; padding: 0 var(--shift) 0 0; list-style: none; }
+  .mate { position: relative; display: flex; align-items: flex-start; gap: var(--gut); }
+  .mate:nth-child(even) { transform: translateX(var(--shift)); }               /* the second row sits a step to the right */
+  .mate img { flex: none; width: var(--photo); aspect-ratio: 4 / 5; height: auto; border-radius: max(18px, calc(30 * var(--k))); object-fit: cover;
+    outline: 1px solid rgba(36, 34, 34, .14); outline-offset: max(4px, calc(6 * var(--k)));   /* the film's hairline ring, a short gap out */   /* 4:5, as on the original site */ background: var(--band); }
+  .mate > div { width: var(--text); }
+  .mate .who { display: flex; flex-direction: column; margin: 0; font-size: max(.9375rem, calc(16 * var(--k))); line-height: 1.3; letter-spacing: -.01em; }
+  .mate .who b { font-weight: 600; }
+  .mate .who span { color: var(--mute); }                                       /* the role, in grey */
+  .mate .bio { margin: max(10px, calc(14 * var(--k))) 0 0; font-size: 1rem; line-height: 1.45; color: #5d5b5a; text-wrap: pretty; }
+  @media (max-width: 760px) {
+    .team { --photo: 96px; --text: 188px; --gut: 14px; --shift: 40px; }
+  }
+
+  /* ---- connect with us: the Mission & Vision layout (title and how to reach us on the left, the form on the right),
+     then a pile of links and the hero's little shapes that drops in and can be picked up and thrown; then the footer ---- */
+  main { overflow-x: clip; }                                                     /* the pile runs edge to edge */
+  .connect { --k: clamp(.72px, calc(100vw / 1728), 1.2px); --col: min(calc(908 * var(--k)), calc(100vw - 40px)); width: var(--col); margin: 0 auto; scroll-margin-top: 120px; }
+  .connect > .vm { margin-top: 0; }
+  .connect-title { grid-area: title; }
+  .reach { display: grid; gap: max(18px, calc(24 * var(--k))); margin: max(32px, calc(52 * var(--k))) 0 0; }
+  .reach dt { margin-bottom: 4px; font-size: .875rem; font-weight: 500; color: var(--mute); }
+  .reach dd { margin: 0; font-size: 1rem; line-height: 1.5; }
+  .reach a { color: inherit; text-decoration-color: var(--rule); text-decoration-thickness: 1px; text-underline-offset: .2em; }
+  .reach a:hover { text-decoration-color: currentColor; }
+  .cform { grid-area: story; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: max(20px, calc(26 * var(--k))) max(16px, calc(24 * var(--k))); align-content: start; }
+  .cform .wide { grid-column: 1 / -1; }
+  /* fields: a line to write on; the label sits on it and lifts up out of the way */
+  .f { position: relative; display: block; padding-top: 20px; }
+  .f input, .f textarea { display: block; width: 100%; margin: 0; padding: 6px 0 10px; border: 0; border-bottom: 1px solid rgba(36, 34, 34, .26); border-radius: 0; background: none; font: inherit; font-size: 1rem; line-height: 1.5; color: var(--ink); outline: none; transition: border-color .2s ease, box-shadow .2s ease; }
+  .f textarea { min-height: 7.5em; resize: none; field-sizing: content; }
+  .f > span { position: absolute; left: 0; top: 26px; font-size: 1rem; line-height: 1.5; color: var(--mute); pointer-events: none; transform-origin: 0 0; transition: transform .2s cubic-bezier(.2, .8, .2, 1), color .2s ease; }
+  .f > span i { font-style: normal; }
+  .f :is(input, textarea):is(:focus, :not(:placeholder-shown)) + span { transform: translateY(-25px) scale(.82); }
+  .f :is(input, textarea):focus { border-bottom-color: var(--ink); box-shadow: 0 1px 0 var(--ink); }
+  .f [aria-invalid="true"] { border-bottom-color: #b3261e; }
+  /* the message: a light filled box with rounded corners instead of a line; its label stays inside, shrinking into the
+     top-left corner, and the writing starts below it */
+  .f.box textarea { padding: 14px 18px; border: 0; border-radius: 16px; background: rgba(36, 34, 34, .05); transition: background-color .2s ease, box-shadow .2s ease, padding-top .2s cubic-bezier(.2, .8, .2, 1); }
+  .f.box textarea:is(:focus, :not(:placeholder-shown)) { padding-top: 36px; }
+  .f.box > span { left: 18px; top: 34px; }
+  .f.box textarea:is(:focus, :not(:placeholder-shown)) + span { transform: translateY(-4px) scale(.82); }
+  .f.box textarea:focus { background: rgba(36, 34, 34, .035); box-shadow: inset 0 0 0 1.5px var(--ink); }
+  .f.box textarea[aria-invalid="true"] { box-shadow: inset 0 0 0 1.5px #b3261e; }
+  @media (hover: hover) { .f.box textarea:hover:not(:focus) { background: rgba(36, 34, 34, .07); } }
+  .f .err { display: block; margin-top: 6px; font-size: .8125rem; line-height: 1.35; color: #b3261e; }
+  .topics { min-width: 0; margin: 4px 0 0; padding: 0; border: 0; }
+  .topics legend { margin-bottom: 12px; padding: 0; font-size: .875rem; font-weight: 500; color: var(--mute); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips label { position: relative; display: block; }
+  .chips input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .chips span { display: inline-flex; align-items: center; gap: 7px; height: 38px; padding: 0 16px 0 13px; border-radius: 999px; box-shadow: inset 0 0 0 1px rgba(36, 34, 34, .2); font-size: .9375rem; font-weight: 500; letter-spacing: -.005em; transition: background-color .2s ease, color .2s ease, box-shadow .2s ease; }
+  .chips svg { width: 18px; height: 18px; flex: none; fill: currentColor; color: rgba(36, 34, 34, .42); transition: color .2s ease; }   /* filled, in a lighter tone than the words; the details are cut out */
+  .chips input:checked + span svg { color: rgba(255, 255, 255, .6); }
+  .chips svg .ant { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; }
+  .chips input:checked + span { background: var(--ink); color: #fff; box-shadow: none; }
+  .chips input:focus-visible + span { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .opt { display: flex; align-items: flex-start; gap: 10px; line-height: 22px; width: max-content; max-width: 100%; font-size: .9375rem; color: #5d5b5a; cursor: pointer; }
+  .opt input { flex: none; width: 18px; height: 18px; margin: 2px 0 0;   /* sits on the first line when the label wraps */ border-radius: 5px; appearance: none; -webkit-appearance: none; box-shadow: inset 0 0 0 1.5px rgba(36, 34, 34, .32); background: center / 12px no-repeat; cursor: pointer; transition: background-color .15s ease, box-shadow .15s ease; }
+  .opt input:checked { background-color: var(--ink); box-shadow: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2 5 8.6l4.5-5' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+  .opt input:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .send { margin-top: 4px; }
+  .send .btn { border: 0; font: inherit; font-size: .9375rem; font-weight: 600; cursor: pointer; }
+  .sent { grid-area: story; padding-top: 20px; }
+  .sent:focus { outline: none; }                                                 /* focused only so it is read out */
+  .sent h3 { margin: 0 0 .5em; font-size: max(1.5rem, calc(30 * var(--k))); font-weight: 600; line-height: 1.15; letter-spacing: -.025em; }
+  .sent p { margin: 0; font-size: 1rem; line-height: 1.5; color: #5d5b5a; text-wrap: pretty; }
+  .sent .btn { margin-top: 24px; border: 0; background: var(--band); color: var(--ink); font: inherit; font-size: .9375rem; font-weight: 600; cursor: pointer; }
+  @media (hover: hover) {
+    .chips label:hover input:not(:checked) + span { background: var(--band); }
+    .opt:hover input:not(:checked) { box-shadow: inset 0 0 0 1.5px rgba(36, 34, 34, .55); }
+  }
+
+  /* the pile: edge to edge, its floor the footer's line. Without script (or the physics) it is a plain row on the floor. */
+  .pile { --edge: calc((100vw - var(--col)) / 2); position: relative; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: center; gap: 10px;
+    margin: max(56px, calc(88 * var(--k))) calc(var(--edge) * -1) 0; padding: 0 20px; }
+  .pile.phys { display: block; height: max(170px, calc(200 * var(--k))); padding: 0; }   /* just the room the settled pile needs; pops fly above it */
+  .pile.popping { clip-path: inset(-300vh -100vw 0 -100vw); }                  /* while popping: nothing shows below the footer's line */
+  .pile .bit { flex: none; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-user-drag: none; }
+  .pile.phys .bit { position: absolute; left: 0; top: 0; visibility: hidden; cursor: grab; will-change: transform; }
+  .pile.grabbing, .pile.grabbing .bit { cursor: grabbing; }
+  .pile .pill { display: flex; align-items: center; height: max(54px, calc(78 * var(--k))); padding: 0 .85em; border-radius: 999px; background: var(--paper); box-shadow: inset 0 0 0 1.5px rgba(36, 34, 34, .18);
+    color: var(--ink); font-size: max(1.25rem, calc(30 * var(--k))); font-weight: 500; letter-spacing: -.025em; white-space: nowrap; text-decoration: none; transition: background-color .2s ease; }
+  .pile .pill:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+  .pile .shape svg { display: block; width: 100%; height: 100%; }
+  .pile .disc { width: max(76px, calc(110 * var(--k))); height: max(76px, calc(110 * var(--k))); }
+  .pile .heart { width: max(64px, calc(92 * var(--k))); height: max(64px, calc(92 * var(--k))); }
+  .pile .note { width: max(54px, calc(78 * var(--k))); height: max(62px, calc(90 * var(--k))); }
+  .pile .flower { width: max(80px, calc(116 * var(--k))); height: max(80px, calc(116 * var(--k))); }
+  .pile .flower i { display: block; width: 100%; height: 100%; background: var(--ink); clip-path: url(#m-flower); -webkit-clip-path: url(#m-flower); }
+  @media (hover: hover) { .pile .pill:hover { background: #efeeec; } }
+  @media (max-width: 760px) {
+    .cform { grid-template-columns: minmax(0, 1fr); }
+    .pile.phys { height: 280px; }
+  }
+
+  .foot { padding: 26px 20px 30px; border-top: 1px solid var(--rule); text-align: center; }
+  .foot p { margin: 0; font-size: .875rem; line-height: 1.45; color: var(--mute); text-wrap: pretty; }
+
+  /* ---- how you can help: the Mission & Vision layout again, then a bento of the four ways in.
+     Each tile is one link; its drawing answers the pointer (the record spins, the empty row fills in, the seal stamps, the door swings wider). ---- */
+  .bento { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-areas: "give give vol" "law door door"; grid-auto-rows: minmax(calc(340 * var(--k)), auto);
+    gap: max(12px, calc(16 * var(--k))); margin-top: max(48px, calc(88 * var(--k))); }
+  .tile { position: relative; display: flex; flex-direction: column; justify-content: flex-start; gap: max(24px, calc(32 * var(--k))); padding: max(22px, calc(30 * var(--k)));
+    --bg: var(--band); border-radius: max(18px, calc(28 * var(--k))); background: var(--bg); color: var(--ink); text-decoration: none; transition: background-color .25s ease, transform .1s ease-out; }
+  .tile:active { transform: scale(.985); }
+  .tile:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+  /* with script the tile's colour and focus ring are drawn as layers in the smooth-corner shape (see "Smooth corners") */
+  .tile[data-smoothed] { background: none; isolation: isolate; }
+  .tile[data-smoothed]::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--bg); clip-path: var(--smooth); transition: background-color .25s ease; }
+  .tile[data-smoothed]::after { content: ""; position: absolute; inset: -7px; z-index: -1; background: var(--ink); clip-path: var(--smooth-ring); opacity: 0; pointer-events: none; }
+  .tile[data-smoothed]:focus-visible { outline: none; }
+  .tile[data-smoothed]:focus-visible::after { opacity: 1; }
+  .tile h4 { margin: 0; font-size: max(1.125rem, calc(24 * var(--k))); font-weight: 600; line-height: 1.15; letter-spacing: -.02em; }
+  .tile p { margin: .5em 0 0; max-width: 36ch; font-size: max(.9375rem, calc(16 * var(--k))); line-height: 1.45; color: #5d5b5a; text-wrap: pretty; }
+  .tile .art { display: block; align-self: flex-start; width: auto; max-width: 100%; height: max(104px, calc(140 * var(--k))); overflow: visible;
+    fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .tile .art * { vector-effect: non-scaling-stroke; }
+  .tile .art { color: #a5a3a0; }                                                 /* the drawings sit back: a soft grey, lighter than the text */
+  .tile-give .art { color: rgba(255, 255, 255, .5); }                            /* the same 2px line in every drawing, at every size */
+  .tile .art .solid { fill: var(--bg); transition: fill .25s ease; }             /* covers what it overlaps, in the tile's own colour */
+  .tile .go { position: absolute; top: max(18px, calc(24 * var(--k))); right: max(18px, calc(24 * var(--k))); display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--paper); }
+  .tile .go svg { width: 18px; height: 18px; transition: transform .3s cubic-bezier(.2, .8, .2, 1); }
+  .tile-give { grid-area: give; --bg: var(--ink); color: #fff; }
+  .tile-give p { color: rgba(255, 255, 255, .66); }
+  .tile-give .pill { display: inline-flex; align-items: center; height: 46px; margin-top: max(18px, calc(24 * var(--k))); padding: 0 24px; border-radius: 999px; background: #fff; color: #000; font-size: .9375rem; font-weight: 600; letter-spacing: -.01em; }
+  .tile-give .pill .ico { width: 1.35em; height: 1.35em; margin: 0 8px 0 -4px; }
+  .tile-vol { grid-area: vol; }
+  .tile-law { grid-area: law; }
+  .tile-door { grid-area: door; }
+  /* the drawings' moving parts */
+  .h-rec { transform-box: fill-box; transform-origin: center; }
+  .h-todo, .h-done, .h-tick { transition: opacity .35s ease, transform .45s cubic-bezier(.3, 1.4, .5, 1); }
+  .h-done { opacity: 0; }
+  .h-tick { opacity: 0; transform: scale(.4); transform-box: fill-box; transform-origin: center; }
+  .h-seal { transform-box: fill-box; transform-origin: center; transition: transform .45s cubic-bezier(.3, 1.5, .5, 1); }
+  .h-leaf { transform-box: view-box; transform-origin: 136px 0; transition: transform .6s cubic-bezier(.2, .8, .2, 1); }
+  .h-knob { transform-box: view-box; transition: transform .6s cubic-bezier(.2, .8, .2, 1); }   /* rides along with the door, staying round */
+  .tile:is(:hover, :focus-visible) .go svg { transform: translate(2px, -2px); }
+  .tile-give:is(:hover, :focus-visible) .h-rec { animation: spin 2.4s linear infinite; }
+  .tile-vol:is(:hover, :focus-visible) .h-todo { opacity: 0; }
+  .tile-vol:is(:hover, :focus-visible) .h-done { opacity: 1; }
+  .tile-vol:is(:hover, :focus-visible) .h-tick { opacity: 1; transform: none; }
+  .tile-law:is(:hover, :focus-visible) .h-seal { transform: rotate(-12deg) scale(1.08); }
+  .tile-door:is(:hover, :focus-visible) .h-leaf { transform: scaleX(1.5); }
+  .tile-door:is(:hover, :focus-visible) .h-knob { transform: translateX(-9px); }   /* 118 → 136 − 18 × 1.5 = 109, where the stretched door puts it */
+  @media (hover: hover) {
+    .tile:not(.tile-give):hover { --bg: #dfdedb; }
+    .tile-give:hover { --bg: #343131; }
+  }
+  @media (max-width: 1000px) {
+    .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "give give" "vol law" "door door"; }
+  }
+  @media (max-width: 760px) {
+    .bento { grid-template-columns: minmax(0, 1fr); grid-template-areas: "give" "vol" "law" "door"; grid-auto-rows: auto; }
+  }
+
+  /* partners: a quiet row of their logos in one grey, under the ways to help */
+  .partners { margin-top: max(56px, calc(96 * var(--k))); }
+  .partners-lab { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 0 0 max(20px, calc(28 * var(--k))); font-size: .875rem; font-weight: 500; line-height: 1.2; color: var(--mute); }
+  .partners-lab svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+  .logos { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; row-gap: 24px; margin: 0; padding: 0; list-style: none; }
+  .logos li { position: relative; padding: 0 25px; }                              /* logos 50px apart, a hairline halfway */
+  .logos li + li::before { content: ""; position: absolute; left: 0; top: 50%; width: 1px; height: 28px; margin-top: -14px; background: var(--rule); }
+  .logos img { display: block; width: auto; opacity: .5; }                     /* one ink, set back to a soft grey */
+  .logos .wide { height: max(18px, calc(24 * var(--k))); }                       /* sizes balance the wordmark against the round badges */
+  .logos .round { height: max(48px, calc(64 * var(--k))); }
+  .logos .twr { height: max(40px, calc(52 * var(--k))); }
+  @media (max-width: 760px) { .logos li + li::before { display: none; } }        /* the row wraps on phones: no hairlines at the line starts */
+
+  .toast { position: fixed; z-index: 30; left: 50%; bottom: 24px; transform: translateX(-50%); max-width: calc(100vw - 32px); padding: 12px 20px; border-radius: 14px; background: var(--ink); color: #fff; font-size: .9375rem; font-weight: 500; line-height: 1.35; }
+  .toast:empty { display: none; }
+
+  /* ---- narrower windows and phones: the stations stack, the slab moves down ---- */
+  @media (max-width: 1100px) {
+    .panels { flex-direction: column; height: auto; }
+    .antenna { right: 14%; height: 44px; }
+    .slab { width: 100%; height: 348px; transform: translateY(calc(var(--t) * 78px)); }
+    .panel { width: 100%; height: calc(78px + var(--w) * 270px); }
+    .panel + .panel { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08); }
+    .st-lab { transform: translate(20px, 24px); opacity: clamp(0, calc(var(--w) * 2.5 - 1.5), 1); }
+    .st-name { font-size: 1.25rem; transform: translate(calc(20px + var(--w) * 64px + (var(--logo) + var(--lgap)) * var(--w)), 17px); }
+    .panel { --logo: 24px; --lgap: 8px; --lh: 25px; }
+    .st-logo { transform: translate(calc(20px + var(--w) * 64px), calc(17px + (var(--lh) - var(--logo)) / 2)); }
+    .mini { left: 20px; top: 45px; width: calc(100% - 170px); font-size: .8125rem; }
+    .mini .lab, .mini span:last-child { display: none; }
+    .mini b { display: block; margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; opacity: .6; }
+    .rows { left: 20px; top: 76px; width: calc(100% - 40px); grid-template-columns: 64px minmax(0, 1fr); row-gap: 12px; }
+    .rows dd { max-width: none; font-size: 1.0625rem; }
+    .rows dt.song { margin-top: 5px; }
+    .rows dd.song { font-size: 2rem; }
+    .live { right: 20px; top: 16px; font-size: 1rem; line-height: 28px; }
+    .pp { top: calc(14px + var(--w) * 264px); right: calc(14px + var(--w) * 64px); width: calc(50px + var(--w) * 62px); height: 50px; border-radius: 16px; font-size: 1rem; }
+    .give { top: 278px; right: 20px; width: 50px; height: 50px; }
+    .radio[data-look="grille"] .panel { --bx: calc(14px + var(--w) * 64px); --by: calc(14px + var(--w) * 264px); --bw: calc(50px + var(--w) * 62px); --bh: 50px; }   /* the button's box, stacked */
+  }
+  @media (max-width: 760px) {                                                     /* the island steps to the left to make room for Donate */
+    .island { left: clamp(12px, 1.56vw, 27px); transform: none; padding: 0 8px 0 20px; }
+    .island a:not(.home) { display: none; }
+    .island .home { margin-right: 0; }
+  }
+  @media (max-width: 1100px) {
+    .radio:is([data-look="grey"], [data-look="line"], [data-look="duo"], [data-look="grille"]) .panel + .panel { box-shadow: inset 0 1px 0 var(--rule); }
+    .radio:is([data-look="grey"], [data-look="line"]) .mini b { opacity: 1; color: #8f8f8f; }
+  }
+  @media (max-width: 640px) { .radio[data-look="line"] .nm .full { display: none; } .radio[data-look="line"] .nm .short { display: inline; } }
+  @media (max-width: 640px) {                                                     /* phones: the tuned station's Play fills its row up to Donate */
+    .pp { width: calc(50px + var(--w) * (100% - 148px)); }
+  }
+  @media (max-width: 480px) { .live .txt { display: none; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ico .i-load, .wave i { animation: none; }
+    .points .rot span { transition: none; }
+    .cta, .pp, .give, .island a, .donate, .pin, .seek i, .btn, .film .chip, .film, .film img, .ring { transition: none; }
+    .film:has(.play:hover) img { transform: none; }
+    .disc svg { animation: none; }
+    .f input, .f textarea, .f.box textarea, .f > span, .chips span, .chips svg, .opt input, .pile .pill { transition: none; }
+    .tile, .tile::before, .tile .go svg, .h-todo, .h-done, .h-tick, .h-seal, .h-leaf, .h-knob { transition: none; }
+    .tile .h-rec { animation: none !important; }
+  }
+  @media (prefers-reduced-transparency: reduce) { .island { background: #ebeae7; -webkit-backdrop-filter: none; backdrop-filter: none; } }
+  @media (prefers-contrast: more) { .island { background: var(--paper); box-shadow: inset 0 0 0 2px var(--ink); } .kicker, .nm { color: var(--ink); } }
+</style>
+</head>
+<body data-state="idle">
+
+<nav class="island" aria-label="Main">
+  <a class="home" href="#top">Community Net Vision</a>
+  <a href="#listen">Listen</a>
+  <a href="#preservation">Preservation</a>
+  <a href="#team">Team</a>
+  <a href="#connect">Connect</a>
+</nav>
+<!-- giving icon: Material Symbols Light by Google, Apache 2.0 -->
+<a class="donate" href="#give"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.385 19.583v-6.737h2.08q.137 0 .283.028t.283.078l6.021 2.21q.446.163.736.536q.289.373.289.839q0 .275-.18.446t-.443.17h-1.202q-.51 0-.995-.06t-.951-.226l-1.792-.644l-.287.744l1.964.675q.472.16.976.22q.504.061 1.021.061h5.158q.685 0 1.17.45T21 19.5l-6.994 2.308zm-4 1.417v-8.154h3V21zm13.307-8.615l-3.765-3.608q-.66-.635-1.101-1.422q-.442-.788-.442-1.709q0-1.106.77-1.876T13.032 3q.819 0 1.49.443t1.171 1.076q.5-.633 1.172-1.076q.67-.443 1.49-.443q1.106 0 1.876.77T21 5.646q0 .921-.438 1.709t-1.099 1.422z"/></svg>Donate</a>
+
+<main id="top">
+  <section class="hero">
+    <canvas class="leaves" aria-hidden="true"></canvas>
+    <div class="trail" aria-hidden="true"></div>
+    <div class="drift" aria-hidden="true"><svg width="0" height="0" style="position:absolute"><defs><clipPath id="m-flower" clipPathUnits="objectBoundingBox"><path d="M0.493 0.1058C0.5044 0.1068 0.5148 0.0869 0.527 0.0778C0.5391 0.0686 0.5522 0.0585 0.5658 0.0507C0.5793 0.0429 0.5939 0.0357 0.6084 0.0309C0.6229 0.0261 0.6381 0.0227 0.6527 0.0219C0.6673 0.0211 0.6822 0.0223 0.6959 0.026C0.7095 0.0297 0.723 0.0358 0.7348 0.0439C0.7466 0.0521 0.7576 0.0628 0.7668 0.0748C0.7759 0.0869 0.7837 0.1013 0.7897 0.1163C0.7956 0.1314 0.7998 0.1483 0.8026 0.1651C0.8053 0.1819 0.8061 0.1999 0.8059 0.2172C0.8058 0.2344 0.8036 0.2523 0.8017 0.2686C0.7999 0.2849 0.7888 0.3049 0.7947 0.3152C0.8005 0.3255 0.8224 0.3245 0.8369 0.3305C0.8515 0.3365 0.8674 0.343 0.882 0.3513C0.8967 0.3596 0.9116 0.3691 0.9247 0.38C0.9378 0.391 0.9504 0.4034 0.9608 0.4168C0.9711 0.4302 0.9802 0.4451 0.9868 0.4604C0.9933 0.4756 0.998 0.4921 1 0.5083C1.002 0.5244 1.0017 0.5414 0.999 0.5573C0.9963 0.5733 0.9909 0.5895 0.9837 0.6042C0.9764 0.6189 0.9666 0.6331 0.9555 0.6456C0.9444 0.6582 0.931 0.6696 0.9172 0.6794C0.9035 0.6893 0.8877 0.6974 0.8728 0.7046C0.858 0.7118 0.8352 0.7118 0.8281 0.7227C0.821 0.7337 0.8303 0.7539 0.8304 0.7702C0.8305 0.7864 0.8305 0.8038 0.8286 0.8205C0.8268 0.8371 0.8238 0.8541 0.8192 0.8699C0.8146 0.8857 0.8085 0.9013 0.801 0.9152C0.7935 0.9291 0.7843 0.9422 0.774 0.9532C0.7638 0.9642 0.7519 0.9739 0.7393 0.9812C0.7267 0.9885 0.7128 0.994 0.6986 0.9971C0.6845 1.0003 0.6693 1.0012 0.6544 1C0.6396 0.9988 0.6241 0.9953 0.6094 0.9901C0.5948 0.9849 0.58 0.9774 0.5663 0.969C0.5525 0.9606 0.5392 0.9499 0.527 0.9397C0.5148 0.9296 0.5043 0.9086 0.493 0.9082C0.4817 0.9078 0.4712 0.928 0.4591 0.9374C0.447 0.9468 0.4339 0.9568 0.4204 0.9646C0.4069 0.9723 0.3924 0.9793 0.378 0.9839C0.3636 0.9886 0.3485 0.9917 0.334 0.9926C0.3194 0.9934 0.3046 0.9922 0.2908 0.9888C0.277 0.9855 0.2634 0.9798 0.2512 0.9724C0.239 0.9649 0.2275 0.9552 0.2177 0.9441C0.2078 0.933 0.199 0.9199 0.192 0.9059C0.1849 0.892 0.1793 0.8763 0.1752 0.8605C0.1712 0.8447 0.1688 0.8276 0.1675 0.811C0.1663 0.7943 0.167 0.7769 0.1677 0.7607C0.1685 0.7445 0.1785 0.7243 0.1722 0.7136C0.1658 0.7028 0.1437 0.7031 0.1295 0.6962C0.1153 0.6892 0.1001 0.6815 0.0868 0.6722C0.0734 0.6628 0.0604 0.652 0.0494 0.64C0.0384 0.6281 0.0286 0.6146 0.021 0.6005C0.0135 0.5865 0.0076 0.5711 0.0041 0.5557C0.0006 0.5403 -0.0008 0.524 0 0.5083C0.0008 0.4925 0.0039 0.4764 0.0087 0.4613C0.0136 0.4462 0.0208 0.4313 0.0292 0.4176C0.0376 0.404 0.048 0.391 0.0591 0.3794C0.0701 0.3678 0.0828 0.3573 0.0955 0.3479C0.1081 0.3385 0.1221 0.3307 0.135 0.3232C0.1479 0.3158 0.1681 0.3152 0.1727 0.3033C0.1774 0.2914 0.1653 0.2698 0.1627 0.2519C0.1601 0.234 0.1575 0.2146 0.1572 0.1959C0.1569 0.1773 0.1578 0.158 0.1609 0.1402C0.164 0.1223 0.1688 0.1046 0.1756 0.089C0.1823 0.0733 0.1911 0.0586 0.2013 0.0465C0.2115 0.0344 0.2237 0.024 0.2368 0.0163C0.2498 0.0087 0.2645 0.0033 0.2794 0.0006C0.2943 -0.0021 0.3104 -0.0022 0.3261 0C0.3418 0.0022 0.358 0.0071 0.3734 0.0136C0.3888 0.02 0.4041 0.0291 0.4183 0.0388C0.4325 0.0485 0.4461 0.0605 0.4585 0.0717C0.471 0.0829 0.4816 0.1048 0.493 0.1058Z"/></clipPath><clipPath id="m-cloud" clipPathUnits="objectBoundingBox"><path d="M0.4946 0.0009C0.5025 0.0002 0.5104 -0.0001 0.5183 0C0.5262 0.0001 0.5341 0.0007 0.542 0.0017C0.5498 0.0027 0.5577 0.0041 0.5654 0.0059C0.5732 0.0078 0.5809 0.0101 0.5886 0.0128C0.5962 0.0155 0.6037 0.0187 0.6111 0.0223C0.6185 0.0259 0.6259 0.03 0.633 0.0344C0.6401 0.0389 0.6471 0.0438 0.6539 0.0491C0.6606 0.0544 0.6673 0.0601 0.6736 0.0662C0.68 0.0723 0.6862 0.0789 0.6921 0.0857C0.698 0.0925 0.7036 0.0998 0.709 0.1073C0.7144 0.1148 0.7195 0.1227 0.7244 0.1309C0.7292 0.139 0.7337 0.1474 0.738 0.1561C0.7422 0.1647 0.7461 0.1737 0.7497 0.1827C0.7534 0.1918 0.7556 0.2026 0.7596 0.2105C0.7637 0.2184 0.7678 0.2255 0.7743 0.2302C0.7807 0.2348 0.7905 0.2351 0.7983 0.2384C0.8062 0.2418 0.8139 0.2458 0.8214 0.2503C0.8289 0.2548 0.8362 0.2599 0.8432 0.2655C0.8502 0.2711 0.857 0.2773 0.8635 0.2838C0.87 0.2904 0.8763 0.2975 0.8822 0.305C0.8881 0.3125 0.8937 0.3205 0.8989 0.3288C0.9042 0.3371 0.9091 0.3458 0.9136 0.3548C0.9181 0.3639 0.9223 0.3733 0.9261 0.3829C0.9298 0.3925 0.9331 0.4025 0.936 0.4126C0.9389 0.4227 0.9414 0.4331 0.9434 0.4436C0.9454 0.4541 0.947 0.4649 0.9481 0.4756C0.9491 0.4864 0.9497 0.4973 0.9498 0.5082C0.9499 0.519 0.9495 0.53 0.9486 0.5408C0.9477 0.5516 0.9423 0.5625 0.9443 0.5732C0.9463 0.5838 0.9544 0.5938 0.9605 0.6047C0.9665 0.6157 0.9752 0.6271 0.9807 0.6388C0.9861 0.6506 0.9902 0.6628 0.9934 0.6749C0.9965 0.6871 0.9985 0.6996 0.9996 0.7119C1.0007 0.7241 1.0008 0.7366 1 0.7486C0.9992 0.7607 0.9974 0.7727 0.9948 0.7843C0.9923 0.7958 0.9887 0.8072 0.9845 0.8179C0.9802 0.8287 0.975 0.8391 0.9691 0.8487C0.9631 0.8583 0.9564 0.8675 0.9489 0.8756C0.9413 0.8838 0.9331 0.8914 0.9239 0.8977C0.9148 0.9041 0.905 0.9097 0.894 0.9136C0.8831 0.9175 0.8719 0.921 0.8582 0.921C0.8445 0.921 0.8261 0.9159 0.812 0.9136C0.7978 0.9112 0.7822 0.9054 0.7734 0.9071C0.7646 0.9088 0.7642 0.9186 0.7592 0.9238C0.7542 0.9289 0.7489 0.9337 0.7435 0.938C0.738 0.9423 0.7323 0.9463 0.7265 0.9497C0.7207 0.9531 0.7146 0.9561 0.7085 0.9585C0.7023 0.9609 0.696 0.9628 0.6896 0.9642C0.6832 0.9655 0.6767 0.9664 0.6701 0.9666C0.6635 0.9667 0.6567 0.9664 0.65 0.9652C0.6433 0.9641 0.6365 0.9624 0.6297 0.9598C0.6229 0.9572 0.6148 0.9494 0.6092 0.9496C0.6037 0.9497 0.601 0.9572 0.5967 0.9608C0.5924 0.9643 0.588 0.9678 0.5835 0.971C0.579 0.9741 0.5744 0.9771 0.5697 0.9798C0.565 0.9825 0.5602 0.985 0.5553 0.9872C0.5505 0.9894 0.5455 0.9913 0.5405 0.9929C0.5356 0.9946 0.5305 0.9959 0.5254 0.997C0.5203 0.9981 0.5152 0.9989 0.5101 0.9994C0.5049 0.9999 0.4998 1.0001 0.4946 1C0.4895 0.9999 0.4843 0.9995 0.4792 0.9989C0.4741 0.9983 0.469 0.9973 0.4639 0.9962C0.4589 0.995 0.4538 0.9935 0.4489 0.9918C0.4439 0.9902 0.439 0.9882 0.4341 0.9861C0.4293 0.9839 0.4245 0.9815 0.4198 0.9789C0.4151 0.9763 0.4104 0.9735 0.4059 0.9706C0.4014 0.9676 0.3969 0.9644 0.3925 0.9611C0.3881 0.9578 0.3853 0.9506 0.3796 0.9508C0.374 0.9509 0.3657 0.959 0.3588 0.962C0.3518 0.9649 0.3448 0.967 0.3379 0.9684C0.331 0.9699 0.324 0.9706 0.3172 0.9707C0.3104 0.9708 0.3036 0.9702 0.297 0.9691C0.2904 0.968 0.2839 0.9662 0.2775 0.9639C0.2712 0.9616 0.265 0.9587 0.259 0.9553C0.253 0.9519 0.2472 0.9479 0.2417 0.9435C0.2362 0.9391 0.2327 0.9322 0.226 0.9288C0.2193 0.9253 0.2134 0.9215 0.2015 0.9228C0.1895 0.924 0.1681 0.9345 0.1542 0.9361C0.1402 0.9377 0.129 0.9353 0.1178 0.9325C0.1067 0.9298 0.0967 0.9251 0.0873 0.9198C0.0779 0.9144 0.0694 0.9077 0.0615 0.9003C0.0537 0.893 0.0466 0.8846 0.0402 0.8757C0.0339 0.8669 0.0282 0.8572 0.0233 0.8471C0.0185 0.837 0.0143 0.8262 0.0109 0.8153C0.0076 0.8043 0.0049 0.7928 0.0031 0.7812C0.0013 0.7695 0.0002 0.7575 0 0.7456C-0.0002 0.7336 0.0003 0.7214 0.0017 0.7093C0.0031 0.6972 0.0053 0.6851 0.0085 0.6732C0.0116 0.6613 0.0155 0.6494 0.0206 0.638C0.0256 0.6266 0.0314 0.6153 0.0386 0.6047C0.0458 0.5941 0.0554 0.584 0.0639 0.5745C0.0723 0.565 0.0849 0.5569 0.0893 0.5477C0.0936 0.5384 0.0895 0.5284 0.0901 0.5189C0.0907 0.5093 0.0916 0.4998 0.0929 0.4903C0.0942 0.4809 0.0958 0.4715 0.0977 0.4623C0.0996 0.453 0.1019 0.4439 0.1045 0.4349C0.1071 0.426 0.11 0.4172 0.1132 0.4086C0.1165 0.4001 0.12 0.3917 0.1239 0.3836C0.1278 0.3756 0.132 0.3677 0.1365 0.3603C0.141 0.3528 0.1458 0.3456 0.1508 0.3388C0.1559 0.3321 0.1613 0.3256 0.1669 0.3196C0.1725 0.3137 0.1784 0.308 0.1846 0.3029C0.1907 0.2978 0.1971 0.2932 0.2036 0.289C0.2102 0.2849 0.2171 0.2814 0.2238 0.2781C0.2306 0.2748 0.2398 0.2754 0.2441 0.2691C0.2484 0.2628 0.2475 0.2498 0.2497 0.2404C0.2519 0.2309 0.2545 0.2215 0.2574 0.2123C0.2603 0.2032 0.2636 0.1941 0.2672 0.1853C0.2707 0.1765 0.2746 0.1679 0.2788 0.1595C0.283 0.1512 0.2875 0.1431 0.2923 0.1352C0.2971 0.1274 0.3021 0.1198 0.3074 0.1126C0.3128 0.1054 0.3183 0.0984 0.3241 0.0918C0.3299 0.0851 0.336 0.0788 0.3422 0.0728C0.3485 0.0669 0.3549 0.0612 0.3615 0.056C0.3681 0.0507 0.375 0.0457 0.3819 0.0412C0.3889 0.0366 0.396 0.0324 0.4032 0.0285C0.4104 0.0247 0.4178 0.0212 0.4253 0.0181C0.4327 0.015 0.4403 0.0123 0.448 0.01C0.4556 0.0077 0.4634 0.0057 0.4711 0.0042C0.4789 0.0027 0.4868 0.0016 0.4946 0.0009Z"/></clipPath><clipPath id="m-blob" clipPathUnits="objectBoundingBox"><path d="M0.4635 0.0307C0.4882 0.0362 0.5113 0.0409 0.5349 0.0464C0.5585 0.0519 0.5819 0.0565 0.6051 0.0638C0.6284 0.0711 0.6518 0.0792 0.6744 0.0901C0.6969 0.101 0.7189 0.1142 0.7402 0.1291C0.7615 0.1439 0.7818 0.161 0.8021 0.1793C0.8224 0.1976 0.8423 0.2171 0.8621 0.2387C0.8818 0.2602 0.9024 0.283 0.9206 0.3088C0.9387 0.3346 0.9577 0.3628 0.9709 0.3933C0.9842 0.4238 0.9959 0.4581 1 0.4917C1.0041 0.5253 1.003 0.5621 0.9956 0.5949C0.9882 0.6277 0.9731 0.6607 0.9557 0.6887C0.9383 0.7168 0.914 0.7415 0.8911 0.7632C0.8682 0.785 0.8421 0.8021 0.8184 0.8192C0.7947 0.8363 0.7714 0.8505 0.749 0.8659C0.7266 0.8813 0.706 0.8967 0.684 0.9118C0.662 0.9268 0.6406 0.9431 0.6171 0.9559C0.5937 0.9687 0.5688 0.9813 0.5432 0.9887C0.5176 0.996 0.49 1.0002 0.4635 1C0.437 0.9998 0.4097 0.9946 0.384 0.9876C0.3583 0.9806 0.3333 0.9693 0.3092 0.9579C0.2851 0.9465 0.262 0.9331 0.2391 0.9191C0.2162 0.9051 0.1936 0.8906 0.1719 0.8738C0.1503 0.8571 0.1283 0.8393 0.1093 0.8186C0.0902 0.7979 0.0719 0.7746 0.0575 0.7495C0.0432 0.7244 0.0316 0.6962 0.0232 0.668C0.0147 0.6398 0.0103 0.6097 0.0067 0.5803C0.003 0.5509 0.0025 0.5215 0.0014 0.4917C0.0003 0.462 -0.0001 0.4326 0 0.4018C0.0001 0.3711 -0.0006 0.3394 0.0022 0.3071C0.005 0.2748 0.008 0.2401 0.0169 0.2081C0.0257 0.1761 0.0379 0.1425 0.0554 0.1152C0.0729 0.0878 0.0964 0.0622 0.1219 0.044C0.1474 0.0258 0.1787 0.0134 0.2085 0.0061C0.2383 -0.0013 0.2711 -0.0012 0.3008 0C0.3305 0.0012 0.3596 0.0079 0.3868 0.013C0.4139 0.0182 0.4388 0.0251 0.4635 0.0307Z"/></clipPath><clipPath id="m-daisy" clipPathUnits="objectBoundingBox"><path d="M0.4992 0C0.5094 -0.0014 0.5199 -0.0013 0.53 0.0003C0.5401 0.0018 0.5503 0.005 0.5599 0.0093C0.5695 0.0137 0.5789 0.0196 0.5876 0.0263C0.5964 0.033 0.6047 0.0412 0.6124 0.0496C0.62 0.0581 0.627 0.0678 0.6337 0.0769C0.6403 0.0861 0.6434 0.1018 0.6523 0.1045C0.6612 0.1071 0.6751 0.0963 0.687 0.0928C0.699 0.0894 0.7117 0.0858 0.7241 0.0838C0.7365 0.0818 0.7492 0.0805 0.7614 0.0808C0.7735 0.0811 0.7857 0.0825 0.7969 0.0854C0.8081 0.0883 0.819 0.0926 0.8287 0.0982C0.8384 0.1037 0.8474 0.1108 0.8551 0.1188C0.8628 0.1269 0.8695 0.1364 0.8748 0.1465C0.8802 0.1566 0.8843 0.1679 0.8872 0.1796C0.8901 0.1912 0.8916 0.2037 0.8922 0.2162C0.8928 0.2287 0.892 0.2417 0.8907 0.2544C0.8893 0.267 0.8866 0.2799 0.8842 0.2921C0.8817 0.3042 0.8724 0.3183 0.8761 0.3273C0.8797 0.3362 0.8962 0.3392 0.9063 0.3459C0.9164 0.3527 0.9273 0.3598 0.9369 0.3678C0.9465 0.3757 0.9559 0.3844 0.9639 0.3937C0.9718 0.403 0.979 0.413 0.9846 0.4234C0.9901 0.4338 0.9945 0.4449 0.9971 0.4561C0.9996 0.4672 1.0007 0.4788 1 0.4901C0.9993 0.5014 0.9969 0.5129 0.993 0.5239C0.9891 0.5348 0.9834 0.5456 0.9766 0.5557C0.9698 0.5657 0.9613 0.5753 0.9522 0.5841C0.943 0.5928 0.9324 0.6009 0.9218 0.6082C0.9111 0.6155 0.8992 0.6218 0.8882 0.6278C0.8771 0.6338 0.8598 0.6359 0.8554 0.644C0.851 0.6521 0.8597 0.6653 0.8617 0.6765C0.8636 0.6878 0.8659 0.6998 0.867 0.7116C0.8681 0.7234 0.8688 0.7356 0.8683 0.7473C0.8677 0.759 0.8663 0.7708 0.8637 0.7819C0.8611 0.7929 0.8575 0.8037 0.8527 0.8134C0.8479 0.8232 0.8419 0.8324 0.835 0.8403C0.8281 0.8483 0.82 0.8554 0.8112 0.8612C0.8025 0.867 0.7926 0.8717 0.7825 0.8751C0.7723 0.8786 0.7613 0.8808 0.7502 0.8819C0.7392 0.8831 0.7276 0.8829 0.7162 0.8821C0.7049 0.8813 0.6932 0.8791 0.6822 0.8771C0.6712 0.8751 0.6582 0.8659 0.6501 0.8701C0.642 0.8744 0.6396 0.8919 0.6335 0.9027C0.6274 0.9135 0.6209 0.925 0.6135 0.9351C0.6062 0.9452 0.5981 0.955 0.5894 0.9632C0.5808 0.9715 0.5713 0.9789 0.5616 0.9846C0.5519 0.9902 0.5415 0.9946 0.5311 0.9972C0.5207 0.9997 0.5098 1.0007 0.4992 1C0.4886 0.9993 0.4778 0.9968 0.4676 0.9929C0.4574 0.989 0.4472 0.9833 0.4378 0.9765C0.4284 0.9698 0.4193 0.9614 0.411 0.9525C0.4027 0.9435 0.3951 0.9332 0.388 0.9229C0.381 0.9126 0.3748 0.9012 0.3689 0.8907C0.3629 0.8801 0.3606 0.8633 0.3524 0.8598C0.3442 0.8563 0.3311 0.8666 0.3197 0.8697C0.3084 0.8728 0.2962 0.8764 0.2842 0.8786C0.2722 0.8807 0.2597 0.8824 0.2477 0.8827C0.2357 0.883 0.2235 0.8823 0.2122 0.8802C0.2009 0.8781 0.1897 0.8748 0.1797 0.8701C0.1696 0.8655 0.1602 0.8594 0.152 0.8523C0.1438 0.8451 0.1366 0.8365 0.1307 0.8272C0.1248 0.8179 0.1201 0.8072 0.1167 0.7962C0.1133 0.7852 0.1113 0.7732 0.1103 0.7612C0.1093 0.7491 0.1097 0.7364 0.1108 0.724C0.1119 0.7116 0.1145 0.6988 0.1168 0.6868C0.1192 0.6747 0.1286 0.6607 0.125 0.6518C0.1214 0.6428 0.1051 0.6399 0.0952 0.6332C0.0852 0.6264 0.0745 0.6193 0.0651 0.6114C0.0557 0.6035 0.0464 0.5949 0.0385 0.5857C0.0307 0.5765 0.0234 0.5665 0.0178 0.5562C0.0121 0.5459 0.0075 0.5349 0.0046 0.5239C0.0016 0.5129 0 0.5014 0 0.4901C-0 0.4788 0.0015 0.4673 0.0045 0.4563C0.0074 0.4452 0.0119 0.4343 0.0175 0.4239C0.0232 0.4136 0.0303 0.4037 0.0381 0.3944C0.046 0.3852 0.0551 0.3765 0.0645 0.3686C0.0739 0.3606 0.0844 0.3535 0.0944 0.3467C0.1043 0.34 0.1204 0.337 0.124 0.328C0.1276 0.319 0.1181 0.3049 0.1157 0.2928C0.1134 0.2808 0.1108 0.268 0.1098 0.2556C0.1087 0.2432 0.1083 0.2304 0.1094 0.2184C0.1105 0.2064 0.1127 0.1945 0.1163 0.1836C0.1199 0.1727 0.1248 0.1623 0.1309 0.1532C0.1371 0.1441 0.1446 0.1359 0.1531 0.1291C0.1616 0.1223 0.1714 0.1167 0.1818 0.1126C0.1922 0.1085 0.2038 0.1057 0.2154 0.1043C0.2271 0.1029 0.2397 0.103 0.252 0.1041C0.2643 0.1052 0.2771 0.1078 0.2893 0.1109C0.3016 0.114 0.314 0.1185 0.3255 0.1226C0.337 0.1267 0.3502 0.1379 0.3583 0.1353C0.3665 0.1327 0.3688 0.1168 0.3746 0.107C0.3803 0.0973 0.3863 0.0866 0.3931 0.0769C0.3998 0.0672 0.4072 0.0575 0.4151 0.0489C0.423 0.0403 0.4316 0.0321 0.4406 0.0254C0.4495 0.0187 0.4592 0.0129 0.469 0.0086C0.4787 0.0044 0.489 0.0014 0.4992 0Z"/></clipPath><clipPath id="m-pebble" clipPathUnits="objectBoundingBox"><path d="M0.5117 0.0251C0.538 0.0137 0.5673 0.0034 0.596 0C0.6248 -0.0034 0.6559 -0.0022 0.6843 0.0046C0.7128 0.0114 0.7414 0.0246 0.7668 0.0406C0.7923 0.0566 0.8159 0.0783 0.8373 0.1005C0.8586 0.1228 0.8776 0.1484 0.8951 0.1742C0.9126 0.2 0.9284 0.2272 0.9423 0.2553C0.9562 0.2834 0.9691 0.3126 0.9786 0.3427C0.9882 0.3728 0.996 0.4044 0.9996 0.4359C1.0031 0.4674 1.0034 0.5003 1 0.5314C0.9966 0.5626 0.9888 0.594 0.9792 0.623C0.9696 0.652 0.9561 0.6796 0.9424 0.7055C0.9287 0.7314 0.9128 0.7554 0.8969 0.7784C0.881 0.8015 0.8645 0.8232 0.847 0.8439C0.8296 0.8647 0.8117 0.8849 0.7922 0.9027C0.7727 0.9205 0.7519 0.9375 0.7298 0.951C0.7077 0.9644 0.6838 0.9754 0.6598 0.9833C0.6358 0.9911 0.6104 0.9951 0.5857 0.9979C0.5611 1.0007 0.5363 1 0.5117 1C0.487 1 0.4629 0.9985 0.4376 0.9977C0.4123 0.9969 0.3868 0.9968 0.3597 0.995C0.3326 0.9932 0.3038 0.9924 0.2749 0.9868C0.246 0.9813 0.2148 0.9746 0.1864 0.9619C0.1581 0.9491 0.1288 0.9321 0.1049 0.9105C0.081 0.8888 0.059 0.8612 0.0429 0.832C0.0268 0.8027 0.0153 0.7683 0.0081 0.735C0.001 0.7016 -0.0008 0.6655 0 0.6316C0.0008 0.5977 0.006 0.5635 0.0128 0.5314C0.0196 0.4994 0.0294 0.4682 0.0408 0.4392C0.0523 0.4103 0.0661 0.3826 0.0816 0.3576C0.0971 0.3326 0.115 0.3095 0.1337 0.2891C0.1524 0.2687 0.1734 0.2513 0.1939 0.2353C0.2143 0.2194 0.2359 0.2067 0.2563 0.1935C0.2768 0.1803 0.2967 0.1692 0.3165 0.156C0.3363 0.1429 0.3548 0.1293 0.3751 0.1147C0.3953 0.1001 0.4153 0.0831 0.4381 0.0682C0.4609 0.0532 0.4853 0.0364 0.5117 0.0251Z"/></clipPath></defs></svg></div>
+    <p class="kicker"><svg class="cross" viewBox="0 0 24 24" aria-hidden="true"><!-- cross icon: andrsrxn/icons by Andrés Raxón, see github.com/andrsrxn/icons --><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4.93 8.5h14.14m-7.02 13v-19"/></svg>Christian non-profit</p>
+    <h1 class="head" aria-label="Impact the World for Christ with Music and Love">
+      <span class="row" aria-hidden="true">Impact the<span class="gap"> </span>W<svg class="globe" viewBox="0 -780 558.5 800"><g fill="none" stroke="currentColor" stroke-width="76"><circle cx="290" cy="-262" r="224"/><ellipse cx="290" cy="-262" rx="90" ry="224"/><path stroke-linecap="round" d="M66 -262h448"/></g></svg>rld</span>
+      <span class="row" aria-hidden="true"><span class="w"><span class="for"><i class="sm">for</i></span>Christ<span class="hang"><i class="sm">with</i></span></span></span>
+      <span class="row" aria-hidden="true"><span class="w"><svg class="icon note" viewBox="0 0 24 24"><path d="M8 4.8 21 2.6V16a3.5 3.5 0 1 1-2.5-3.35V7.45L10.5 8.8V18a3.5 3.5 0 1 1-2.5-3.35z"/></svg>Music</span><span class="amp">&amp;</span><span class="w">Love<svg class="icon heart" viewBox="0 0 24 24"><path d="M12 21s-8-5-8-11.2A4.8 4.8 0 0 1 12 6.6a4.8 4.8 0 0 1 8 3.2C20 16 12 21 12 21z"/></svg></span></span>
+    </h1>
+    <button class="cta" type="button" id="cta">
+      <span class="ico" aria-hidden="true">
+        <svg class="i-radio" viewBox="0 0 24 24"><!-- IconOven by Appic Marketing, MIT --><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><rect width="18.5" height="12" x="2.75" y="8.25" rx="2.5"/><path d="M7.5 8.25L12.75 3"/><circle cx="16.25" cy="14.25" r="2.5"/><path d="M6.25 12.5h4.5M6.25 16h4.5"/></g></svg>
+      </span>
+      Play Christian music radio
+    </button>
+    <p class="points"><span class="vh">Every song enhanced for clarity. Commercial-free, always uplifting. Decades of songs, big names to indie.</span><span class="rot" aria-hidden="true"><span class="on">Every song enhanced for clarity</span><span>Commercial-free, always uplifting</span><span>Decades of songs, big names to indie</span></span></p>
+  </section>
+
+  <section class="radio" id="listen" aria-label="Radio stations" data-look="grille">
+    <div class="dial" id="dial">
+      <div role="radiogroup" aria-label="Tune to a station" id="names"></div>
+      <div class="ticks" aria-hidden="true"></div>
+      <div class="pin" id="pin" aria-hidden="true"></div>
+    </div>
+    <div class="panels" id="panels" data-move="fade">
+      <div class="slab" aria-hidden="true"></div>
+    </div>
+    <span class="antenna" aria-hidden="true"></span>
+  </section>
+
+  <section class="mission" id="preservation" aria-labelledby="pres-h">
+    <h2 class="vh" id="pres-h">Christian music preservation</h2>
+    <p class="statement">From the earliest biblical accounts, <span class="nw">music<span class="disc" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#242222"/><g fill="none" stroke="#fff" stroke-opacity=".16" stroke-width=".45"><circle cx="12" cy="12" r="10.4"/><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="7.6"/><circle cx="12" cy="12" r="6.2"/></g><path d="M5.2 6.4A9.4 9.4 0 0 1 9.4 3" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width=".9" stroke-linecap="round"/><circle cx="12" cy="12" r="4" fill="#e0283f"/><path d="M10 10.2h4" stroke="#f8f7f5" stroke-width=".8" stroke-linecap="round"/><circle cx="12" cy="12" r=".95" fill="#f8f7f5"/></svg></span></span> has been recognized as a profound and impactful expression of faith, playing a vital role in connecting <span class="nw">lives<span class="faces" aria-hidden="true"><svg viewBox="0 0 24 24"><!-- two smileys, redrawn after Streamline icons (CC BY 4.0) --><g transform="translate(.4 9.6) rotate(-16 7 7)" fill="none" stroke="#4a4fe0" stroke-linecap="round"><circle cx="7" cy="7" r="6.2" stroke-width="2.5"/><g stroke-width="2.05"><path d="M4.9 5.5h0M9.1 5.5h0"/><path d="M4.6 8.7Q7 10.5 9.4 8.7"/></g></g><g transform="translate(9.6 .4) rotate(14 7 7)"><circle cx="7" cy="7" r="8.3" fill="#f8f7f5"/><g fill="none" stroke="#242222" stroke-linecap="round"><circle cx="7" cy="7" r="6.2" stroke-width="2.5"/><g stroke-width="2.05"><path d="M4.9 5.2v.5M9.1 5.2v.5"/><path d="M4.4 8.5Q7 11.1 9.6 8.5"/></g></g></g></svg></span></span> with God’s purpose.</p>
+
+    <div class="film">
+      <div class="frame">
+      <img src="https://i.ytimg.com/vi/ecjQtOTnA_Q/maxresdefault.jpg" alt="" loading="lazy" decoding="async">
+      <a class="play" href="https://www.youtube.com/watch?v=ecjQtOTnA_Q" target="_blank" rel="noopener" aria-label="Play the film: Be part of the movement to preserve and share Christian music"><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>Watch the film</span></a>
+      </div>
+    </div>
+
+    <div class="vm">
+      <h3 class="vm-title">Mission<br><span class="and">&amp;</span> Vision</h3>
+      <div class="story">
+        <p><b>Our mission</b> is to protect, preserve, promote and share Christian music, much of which is no longer sold anywhere.</p>
+        <p><b>Our vision</b> is to make the world’s most inspiring music accessible to today’s listeners and future generations.</p>
+        <div class="about">
+          <p class="intro"><b>The Christian Music Preservation Project</b> (<a href="https://musicprez.org/">MusicPrez.org</a>) digitizes and archives Christian recordings, new and classic, for licensed radio and streams. It is a ministry of Community Net Vision, Inc., a <span class="nw">501(c)(3)</span> not-for-profit; gifts are tax-deductible as U.S. law allows.</p>
+          <div class="links"><a class="btn" href="#give"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.385 19.583v-6.737h2.08q.137 0 .283.028t.283.078l6.021 2.21q.446.163.736.536q.289.373.289.839q0 .275-.18.446t-.443.17h-1.202q-.51 0-.995-.06t-.951-.226l-1.792-.644l-.287.744l1.964.675q.472.16.976.22q.504.061 1.021.061h5.158q.685 0 1.17.45T21 19.5l-6.994 2.308zm-4 1.417v-8.154h3V21zm13.307-8.615l-3.765-3.608q-.66-.635-1.101-1.422q-.442-.788-.442-1.709q0-1.106.77-1.876T13.032 3q.819 0 1.49.443t1.171 1.076q.5-.633 1.172-1.076q.67-.443 1.49-.443q1.106 0 1.876.77T21 5.646q0 .921-.438 1.709t-1.099 1.422z"/></svg>Donate to preservation</a></div>
+        </div>
+      </div>
+    </div>
+    <div class="partners">
+      <p class="partners-lab"><svg viewBox="0 0 24 24" aria-hidden="true"><!-- handshake: Lucide (ISC) --><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></svg>Partnerships</p>
+      <ul class="logos">
+        <li><img class="wide" src="assets/partners/museum-of-the-bible.png" alt="Museum of the Bible"></li>
+        <li><img class="round" src="assets/partners/christian-life-radio.png" alt="Christian Life Radio"></li>
+        <li><img class="round" src="assets/partners/cape-christian-radio.png" alt="Cape Christian Radio"></li>
+        <li><img class="twr" src="assets/partners/twr360.png" alt="TWR360"></li>
+      </ul>
+    </div>
+
+
+    <div class="risk">
+      <h3>Christian music is at risk of <span class="perish">disappearing</span></h3>
+      <ul>
+        <li><b>Digital files get lost</b><span>Songs on old hard drives and forgotten accounts vanish when no one plans for them.</span></li>
+        <li><b>Streaming isn’t ownership</b><span>When a license lapses, whole libraries can disappear overnight.</span></li>
+        <li><b>Tapes, CDs and vinyl wear out</b><span>Many independent recordings survive only on media that is failing.</span></li>
+        <li><b>Vaults aren’t enough</b><span>In 2008, over 500,000 master recordings were lost in a single fire.</span></li>
+        <li><b>Platforms can fail</b><span>Outages and attacks can take whole libraries offline at once.</span></li>
+      </ul>
+      <p class="answer">We keep redundant copies, including on long-life M-DISC archives, so this music can still be heard by the next generation.</p>
+    </div>
+
+    <div class="vm help-head">
+      <h3 class="vm-title">How you<br>can help</h3>
+      <div class="story">
+        <p>Artist, label, longtime fan, or simply someone who believes this music should never be forgotten: there’s a part for you.</p>
+      </div>
+    </div>
+
+    <div class="bento">
+      <a class="tile tile-give" data-smooth="layer" href="#give">
+        <svg class="art" viewBox="5 0 118 128" aria-hidden="true">
+            <g class="h-rec"><circle cx="64" cy="64" r="58"/><circle cx="64" cy="64" r="47" opacity=".45"/><circle cx="64" cy="64" r="36" opacity=".45"/><circle cx="64" cy="64" r="18"/><circle cx="64" cy="64" r="3"/><path d="M27 42a44 44 0 0 1 15-15"/></g>
+          </svg>
+        <div><h4>Fund the work</h4><p>Each gift digitizes a fragile recording, restores its sound and keeps copies safe in more than one place.</p><span class="pill"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.385 19.583v-6.737h2.08q.137 0 .283.028t.283.078l6.021 2.21q.446.163.736.536q.289.373.289.839q0 .275-.18.446t-.443.17h-1.202q-.51 0-.995-.06t-.951-.226l-1.792-.644l-.287.744l1.964.675q.472.16.976.22q.504.061 1.021.061h5.158q.685 0 1.17.45T21 19.5l-6.994 2.308zm-4 1.417v-8.154h3V21zm13.307-8.615l-3.765-3.608q-.66-.635-1.101-1.422q-.442-.788-.442-1.709q0-1.106.77-1.876T13.032 3q.819 0 1.49.443t1.171 1.076q.5-.633 1.172-1.076q.67-.443 1.49-.443q1.106 0 1.876.77T21 5.646q0 .921-.438 1.709t-1.099 1.422z"/></svg>Donate to preservation</span></div>
+      </a>
+      <a class="tile tile-vol" data-smooth="layer" href="https://communitynetradio.org/christian-music-preservation/volunteer/">
+        <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+        <svg class="art" viewBox="16 0 168 140" aria-hidden="true">
+            <rect x="18" y="4" width="164" height="132" rx="16"/>
+            <rect x="34" y="18" width="26" height="26" rx="6"/><path d="M50 39.5v-12l6-1.5"/><circle cx="47.5" cy="39.5" r="2.5"/><path d="M72 26h54"/><path d="M72 36h34" opacity=".45"/><g><circle cx="158" cy="31" r="9"/><path d="M154 31l3 3 5-6"/></g>
+            <rect x="34" y="57" width="26" height="26" rx="6"/><circle cx="47" cy="70" r="7"/><circle cx="47" cy="70" r="1.5"/><path d="M72 65h54"/><path d="M72 75h34" opacity=".45"/><g><circle cx="158" cy="70" r="9"/><path d="M154 70l3 3 5-6"/></g>
+            <g class="h-todo" stroke-dasharray="3 4" opacity=".55"><rect x="34" y="96" width="26" height="26" rx="6"/><path d="M72 104h54M72 114h34"/></g>
+            <g class="h-done"><rect x="34" y="96" width="26" height="26" rx="6"/><path d="M41 116l6-7 4 4 3-3 4 6"/><path d="M72 104h54"/><path d="M72 114h34" opacity=".45"/></g><g class="h-tick"><circle cx="158" cy="109" r="9"/><path d="M154 109l3 3 5-6"/></g>
+          </svg>
+        <div><h4>Volunteer, from anywhere</h4><p>Tag songs, scan album covers, curate playlists, research catalogs or help with admin, nearby or online.</p></div>
+      </a>
+      <a class="tile tile-law" data-smooth="layer" href="https://communitynetradio.org/christian-music-preservation/volunteer/">
+        <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+        <svg class="art" viewBox="38 0 142 140" aria-hidden="true">
+            <g transform="rotate(-5 95 72)"><rect x="46" y="10" width="104" height="122" rx="12"/>
+              <path d="M62 30h54"/><path d="M62 46h70M62 58h62M62 70h66M62 82h44" opacity=".45"/>
+              <path d="M62 108c6-12 12-14 13-6s5 9 10 0 8-6 9 0 6 4 11-3"/><path d="M62 117h56" opacity=".45"/></g>
+            <g class="h-seal"><circle class="solid" cx="152" cy="104" r="24"/><circle cx="152" cy="104" r="17" stroke-dasharray="2.5 3.5" opacity=".55"/><path d="M149 111.5V95l9 3"/><circle cx="145.5" cy="111.5" r="3.5"/></g>
+          </svg>
+        <div><h4>Lend legal expertise</h4><p>Help shape fair licensing agreements that honor artists, labels, owners and broadcasters.</p></div>
+      </a>
+      <a class="tile tile-door" data-smooth="layer" href="https://communitynetradio.org/christian-music-preservation/volunteer/">
+        <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+        <svg class="art" viewBox="18 0 284 140" aria-hidden="true">
+            <defs><clipPath id="door-sky"><path d="M137 126V44a27 27 0 0 1 54 0v82z"/></clipPath></defs>
+            <g clip-path="url(#door-sky)"><circle cx="191" cy="50" r="10"/><path d="M187.1 64.5L183.2 79.0M180.4 60.6L169.8 71.2M176.5 53.9L162.0 57.8M176.5 46.1L162.0 42.2M180.4 39.4L169.8 28.8M187.1 35.5L183.2 21.0" stroke-dasharray="3 3.5"/><path class="solid" d="M116 86a8.4 8.4 0 0 1 2.8 -15.4a12.6 12.6 0 0 1 22.4 -5.6a9.8 9.8 0 0 1 16.8 9.8a7 7 0 0 1 0 11.2a11.2 11.2 0 0 1 -21 1.4a11.2 11.2 0 0 1 -21 -1.4z"/></g>
+            <path d="M136 126V44a28 28 0 0 1 56 0v82"/>
+            <path d="M20 126h92M192 126h108"/>
+            <path class="solid h-leaf" d="M136 126V44C136 14 112 22 112 55v79z"/><circle class="h-knob" cx="118" cy="86" r="2"/>
+          </svg>
+        <div><h4>Open doors</h4><p>Know an archive, museum or ministry that could partner with us? An introduction keeps copies safe in more places.</p></div>
+      </a>
+    </div>
+
+    <div class="vm team-head" id="team">
+      <div class="team-title">
+        <h3 class="vm-title">Our<br>volunteer<br>team</h3>
+        <div class="team-bar" aria-hidden="true"><i></i></div>
+      </div>
+      <div class="story">
+        <p>Everyone here gives their time freely: broadcasters, engineers, archivists and longtime listeners, serving from the U.S., the UK and Malaysia.</p>
+      </div>
+    </div>
+
+    <div class="team" tabindex="0" aria-label="The volunteer team">
+      <ul class="crew">
+        <li class="mate"><img src="assets/team/ron-maxwell.jpg" alt="" loading="lazy" decoding="async" data-smooth data-ring><div><p class="who"><b>Ron Maxwell</b><span>Founder &amp; President</span></p><p class="bio">In Christian radio since 1984, Ron founded Community Net Vision and its three stations, and leads the Christian Music Preservation Project.</p></div></li>
+        <li class="mate"><img src="assets/team/tony-cheng.jpg" alt="" loading="lazy" decoding="async" data-smooth data-ring><div><p class="who"><b>Tony Cheng</b><span>Co-founder &amp; Vice President</span></p><p class="bio">An infrastructure and cloud engineer, Tony built and runs the 24/7 systems behind the streams, from servers to security. He serves from Sunnyvale, California.</p></div></li>
+        <li class="mate"><img src="assets/team/mayda-cruz-maxwell.jpg" alt="" loading="lazy" decoding="async" data-smooth data-ring><div><p class="who"><b>Mayda Cruz-Maxwell</b><span>Treasurer</span></p><p class="bio">A founding board member with decades in mission work, Mayda posts the daily devotionals and helps program the music, from Hernando, Florida.</p></div></li>
+        <li class="mate"><img src="assets/team/pei-pei-khoo.jpg" alt="" loading="lazy" decoding="async" data-smooth data-ring><div><p class="who"><b>Pei Pei Khoo</b><span>Board Secretary</span></p><p class="bio">A listener in Malaysia since 2013, then an early donor, Pei Pei now organizes the preservation database and helps plan the ministry’s work.</p></div></li>
+        <li class="mate"><img src="assets/team/kate-bruington.jpg" alt="" loading="lazy" decoding="async" data-smooth data-ring><div><p class="who"><b>Kate Bruington</b><span>Board Member</span></p><p class="bio">A former TV news anchor and Moody Radio morning host, Kate is a founding board member and voices our streams from Redding, California.</p></div></li>
+        <li class="mate"><img src="assets/team/phil-stockdale.jpg" alt="" loading="lazy" decoding="async" data-smooth data-ring><div><p class="who"><b>Phil Stockdale</b><span>Web &amp; Royalties</span></p><p class="bio">Our longest-serving volunteer. A listener in the UK, Phil offered to help in 2012 and has kept the website, giving and royalty reports running since.</p></div></li>
+        <li class="mate"><img src="assets/team/dan-magnussen.jpg" alt="" loading="lazy" decoding="async" data-smooth data-ring><div><p class="who"><b>Dan Magnussen</b><span>On-Air Host</span></p><p class="bio">Once a station manager and program director at the WAY-FM Network, Dan hosts weekends on Christian Life Radio and Beyond Country from Dallas, Texas.</p></div></li>
+        <li class="mate"><img src="assets/team/jan-markowitz.jpg" alt="" loading="lazy" decoding="async" data-smooth data-ring><div><p class="who"><b>Jan Markowitz</b><span>On-Air Host</span></p><p class="bio">A 2014 Broadcaster Hall of Fame inductee, with years at Moody Radio and Salem behind her, Jan hosts Sunday Praise on Christian Life Radio.</p></div></li>
+        <li class="mate"><img src="assets/team/christian-szostak.jpg" alt="" loading="lazy" decoding="async" data-smooth data-ring><div><p class="who"><b>Christian Szostak</b><span>Intern</span></p><p class="bio">Christian has carefully copied more than 50,000 tracks from CD, and scanned and sorted the album art and inserts that belong with them.</p></div></li>
+        <li class="mate"><img src="assets/team/john-paul-mains.jpg" alt="" loading="lazy" decoding="async" data-smooth data-ring><div><p class="who"><b>John Paul Mains</b><span>Web Development</span></p><p class="bio">A digital marketer and app developer, John Paul donated the redesign of the ministry’s website and the sites of all three stations.</p></div></li>
+        <li class="mate"><img src="assets/team/dusty-rhodes.jpg" alt="" loading="lazy" decoding="async" data-smooth data-ring><div><p class="who"><b>Dusty Rhodes</b><span>Strategic Advisor</span></p><p class="bio">A mentor in nonprofit planning and fundraising, Dusty helped write the executive summary and case statement for Christian Music Preservation.</p></div></li>
+        <li class="mate"><img src="assets/team/jeramie-maxwell.jpg" alt="" loading="lazy" decoding="async" data-smooth data-ring><div><p class="who"><b>Jeramie Maxwell</b><span>Creative Design</span></p><p class="bio">A video, audio and graphics creator, Jeramie designed the station logos and brings independent artists to our streams, from Murfreesboro, Tennessee.</p></div></li>
+        <li class="mate"><img src="assets/team/karole-davis.jpg" alt="" loading="lazy" decoding="async" data-smooth data-ring><div><p class="who"><b>Karole Davis</b><span>Strategy Advisor</span></p><p class="bio">After years with Habitat for Humanity, Prison Fellowship and The Salvation Army, Karole helped shape our business and fundraising plan.</p></div></li>
+        <li class="mate"><img src="assets/team/art-ramos.jpg" alt="" loading="lazy" decoding="async" data-smooth data-ring><div><p class="who"><b>Art Ramos</b><span>Ministry Supporter</span></p><p class="bio">President of Kingdom FM in Fort Myers, Art brought in a team to sort thousands of CDs and has backed the project with airtime and gifts.</p></div></li>
+        <li class="mate"><img src="assets/team/phil-shappard.jpg" alt="" loading="lazy" decoding="async" data-smooth data-ring><div><p class="who"><b>Phil Shappard</b><span>Advisor</span></p><p class="bio">Once National Operations Manager for Moody Radio, Phil was a founding board member and still advises on how we digitize.</p></div></li>
+        <li class="mate"><img src="assets/team/whitcombs.jpg" alt="" loading="lazy" decoding="async" data-smooth data-ring><div><p class="who"><b>David &amp; Rebeca Whitcomb</b><span>Technical &amp; Research</span></p><p class="bio">Friends since a Moody Radio mission trip, David and Rebeca give computers, station statistics and technical counsel from Lakeland, Florida.</p></div></li>
+        <li class="mate"><img src="assets/team/jim-nuznoff.jpg" alt="" loading="lazy" decoding="async" data-smooth data-ring><div><p class="who"><b>Jim Nuznoff</b><span>Volunteer</span></p><p class="bio">Jim and Ron built a backyard radio station as teenagers. A founding board member, he helped keep our partnership with TWR strong.</p></div></li>
+        <li class="mate"><img src="assets/team/genevieve-owyang.jpg" alt="" loading="lazy" decoding="async" data-smooth data-ring><div><p class="who"><b>Genevieve Owyang</b><span>Marketing Advisor</span></p><p class="bio">VP of Marketing at Fitbod after senior roles at Realtor.com, Genevieve brings twenty years of growth and brand strategy.</p></div></li>
+        <li class="mate"><img src="assets/team/stephanie-fraschetti.jpg" alt="" loading="lazy" decoding="async" data-smooth data-ring><div><p class="who"><b>Stephanie Fraschetti</b><span>Voiceover</span></p><p class="bio">Longtime host of Praise in the Morning on Kingdom FM, Stephanie is a worship leader and recording artist who lends her voice to our streams.</p></div></li>
+        <li class="mate"><img src="assets/team/jet-cheng.jpg" alt="" loading="lazy" decoding="async" data-smooth data-ring><div><p class="who"><b>Jet Cheng</b><span>Intern</span></p><p class="bio">Jet writes down how the ministry’s systems and workflows run, the guides behind our volunteer training videos.</p></div></li>
+        <li class="mate"><img src="assets/team/bob-swatland.jpg" alt="" loading="lazy" decoding="async" data-smooth data-ring><div><p class="who"><b>Bob Swatland</b><span>In memory</span></p><p class="bio">From 2017 Bob helped organize and catalog more than 50,000 songs for the preservation project. His care is still its foundation.</p></div></li>
+        <li class="mate"><img src="assets/team/steve-swanson.jpg" alt="" loading="lazy" decoding="async" data-smooth data-ring><div><p class="who"><b>Steve Swanson</b><span>In memory</span></p><p class="bio">A station manager and host across Christian radio, Steve lent his voice to our streams and gave his own collection to be preserved.</p></div></li>
+      </ul>
+    </div>
+  </section>
+  <section class="connect" id="connect" aria-labelledby="connect-h">
+    <div class="vm">
+      <div class="connect-title">
+        <h2 class="vm-title" id="connect-h">Connect<br>with us</h2>
+        <dl class="reach">
+          <div><dt>Email</dt><dd><a href="mailto:helpdesk@communitynetradio.org">helpdesk@communitynetradio.org</a></dd></div>
+          <div><dt>Main office</dt><dd>Community Net Vision, Inc.<br>P.O. Box 222<br>Hernando, Florida 34441</dd></div>
+        </dl>
+      </div>
+      <form class="cform" novalidate>
+        <label class="f"><input name="first" autocomplete="given-name" required placeholder=" "><span>First name<i aria-hidden="true">*</i></span></label>
+        <label class="f"><input name="last" autocomplete="family-name" required placeholder=" "><span>Last name<i aria-hidden="true">*</i></span></label>
+        <label class="f wide"><input name="email" type="email" autocomplete="email" required placeholder=" "><span>Email<i aria-hidden="true">*</i></span></label>
+        <fieldset class="topics wide">
+          <legend>What is it about?</legend>
+          <div class="chips">
+            <label><input type="radio" name="topic" value="Christian Life Radio"><span><svg viewBox="0 0 24 24" aria-hidden="true"><!-- filled after IconOven by Appic Marketing, MIT --><path class="ant" d="M7.5 8.25 12.75 3"/><path fill-rule="evenodd" d="M5.25 8.25h13.5a2.5 2.5 0 0 1 2.5 2.5v7a2.5 2.5 0 0 1-2.5 2.5H5.25a2.5 2.5 0 0 1-2.5-2.5v-7a2.5 2.5 0 0 1 2.5-2.5zM16.25 12a2.25 2.25 0 1 0 0 4.5a2.25 2.25 0 1 0 0-4.5zM7 11.75h3a.75.75 0 0 1 0 1.5H7a.75.75 0 0 1 0-1.5zM7 15.25h3a.75.75 0 0 1 0 1.5H7a.75.75 0 0 1 0-1.5z"/></svg>Christian Life Radio</span></label>
+            <label><input type="radio" name="topic" value="Cape Christian Radio"><span><svg viewBox="0 0 24 24" aria-hidden="true"><!-- filled after IconOven by Appic Marketing, MIT --><path class="ant" d="M7.5 8.25 12.75 3"/><path fill-rule="evenodd" d="M5.25 8.25h13.5a2.5 2.5 0 0 1 2.5 2.5v7a2.5 2.5 0 0 1-2.5 2.5H5.25a2.5 2.5 0 0 1-2.5-2.5v-7a2.5 2.5 0 0 1 2.5-2.5zM16.25 12a2.25 2.25 0 1 0 0 4.5a2.25 2.25 0 1 0 0-4.5zM7 11.75h3a.75.75 0 0 1 0 1.5H7a.75.75 0 0 1 0-1.5zM7 15.25h3a.75.75 0 0 1 0 1.5H7a.75.75 0 0 1 0-1.5z"/></svg>Cape Christian Radio</span></label>
+            <label><input type="radio" name="topic" value="Beyond Country"><span><svg viewBox="0 0 24 24" aria-hidden="true"><!-- filled after IconOven by Appic Marketing, MIT --><path class="ant" d="M7.5 8.25 12.75 3"/><path fill-rule="evenodd" d="M5.25 8.25h13.5a2.5 2.5 0 0 1 2.5 2.5v7a2.5 2.5 0 0 1-2.5 2.5H5.25a2.5 2.5 0 0 1-2.5-2.5v-7a2.5 2.5 0 0 1 2.5-2.5zM16.25 12a2.25 2.25 0 1 0 0 4.5a2.25 2.25 0 1 0 0-4.5zM7 11.75h3a.75.75 0 0 1 0 1.5H7a.75.75 0 0 1 0-1.5zM7 15.25h3a.75.75 0 0 1 0 1.5H7a.75.75 0 0 1 0-1.5z"/></svg>Beyond Country</span></label>
+            <label><input type="radio" name="topic" value="Music preservation"><span><svg viewBox="0 0 24 24" aria-hidden="true"><!-- a record: the label ring and spindle hole cut out --><path fill-rule="evenodd" d="M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20zM12 7.3a4.7 4.7 0 1 0 0 9.4a4.7 4.7 0 1 0 0-9.4zM12 8.2a3.8 3.8 0 1 0 0 7.6a3.8 3.8 0 1 0 0-7.6zM12 10.7a1.3 1.3 0 1 0 0 2.6a1.3 1.3 0 1 0 0-2.6z"/></svg>Music preservation</span></label>
+            <label><input type="radio" name="topic" value="Something else"><span><svg viewBox="0 0 24 24" aria-hidden="true"><!-- filled after message-circle-more, Lucide (ISC) --><path fill-rule="evenodd" d="M2.99 16.34a2 2 0 0 1 .1 1.08l-1.07 3.29a1 1 0 0 0 1.24 1.24l3.4-1a2 2 0 0 1 .96.07A10 10 0 1 0 2.99 16.34zM8 10.85a1.15 1.15 0 1 0 0 2.3a1.15 1.15 0 1 0 0-2.3zM12 10.85a1.15 1.15 0 1 0 0 2.3a1.15 1.15 0 1 0 0-2.3zM16 10.85a1.15 1.15 0 1 0 0 2.3a1.15 1.15 0 1 0 0-2.3z"/></svg>Something else</span></label>
+          </div>
+        </fieldset>
+        <label class="f box wide"><textarea name="message" rows="3" required placeholder=" "></textarea><span>Message<i aria-hidden="true">*</i></span></label>
+        <label class="opt wide"><input type="checkbox" name="news"><span>Also subscribe to our newsletter and announcements</span></label>
+        <div class="send wide"><button class="btn" type="submit">Send message</button></div>
+      </form>
+    </div>
+
+    <!-- the pile: links and the hero's little shapes, dropped in when it comes into view; pick them up and throw them -->
+    <div class="pile" aria-label="More from Community Net Vision">
+      <a class="bit pill" href="https://communitynetradio.org/christian-life-radio/" draggable="false">Christian Life Radio</a>
+      <span class="bit shape disc" data-round aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#242222"/><g fill="none" stroke="#fff" stroke-opacity=".16" stroke-width=".45"><circle cx="12" cy="12" r="10.4"/><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="7.6"/><circle cx="12" cy="12" r="6.2"/></g><path d="M5.2 6.4A9.4 9.4 0 0 1 9.4 3" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width=".9" stroke-linecap="round"/><circle cx="12" cy="12" r="4" fill="#e0283f"/><circle cx="12" cy="12" r=".95" fill="#f8f7f5"/></svg></span>
+      <a class="bit pill" href="https://communitynetradio.org/cape-christian-radio/" draggable="false">Cape Christian Radio</a>
+      <a class="bit pill" href="#give" draggable="false">Donate</a>
+      <span class="bit shape heart" data-round aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#e0283f" d="M12 21s-8-5-8-11.2A4.8 4.8 0 0 1 12 6.6a4.8 4.8 0 0 1 8 3.2C20 16 12 21 12 21z"/></svg></span>
+      <a class="bit pill" href="https://communitynetradio.org/beyondcountry/" draggable="false">Beyond Country</a>
+      <a class="bit pill" href="https://communitynetradio.org/christian-music-preservation/volunteer/" draggable="false">Volunteer</a>
+      <span class="bit shape flower" data-round aria-hidden="true"><i></i></span>
+      <a class="bit pill" href="#team" draggable="false">Our team</a>
+      <span class="bit shape note" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#4a4fe0" d="M8 4.8 21 2.6V16a3.5 3.5 0 1 1-2.5-3.35V7.45L10.5 8.8V18a3.5 3.5 0 1 1-2.5-3.35z"/></svg></span>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>© 2024–2026 Community Net Vision, Inc., a <span class="nw">501(c)(3)</span> not-for-profit ministry</p>
+</footer>
+
+<p class="toast" id="toast" role="status"></p>
+
+<template id="panel">
+  <article class="panel" data-state="idle">
+    <div class="ink">
+      <span class="lab st-lab">Station</span>
+      <h2 class="st-name" data-name></h2>
+      <div class="mini mini-only">
+        <span class="lab">On now</span>
+        <b data-song></b>
+        <span data-artist></span>
+      </div>
+      <dl class="rows full-only">
+        <dt class="lab song">Song</dt><dd class="song" data-song></dd>
+        <dt class="lab">Artist</dt><dd data-artist></dd>
+        <dt class="lab">Album</dt><dd data-album></dd>
+        <dt class="lab time" data-time>–:–</dt><dd class="time"><span class="seek" aria-hidden="true"><i data-seek></i></span></dd>
+      </dl>
+      <div class="live full-only"><span class="wave" aria-hidden="true"><i></i><i></i><i></i></span><span class="txt">Live</span></div>
+      <button class="pp" type="button" data-state="idle">
+        <span class="ico" aria-hidden="true">
+          <svg class="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg>
+          <svg class="i-stop" viewBox="0 0 24 24"><rect x="5.5" y="5.5" width="13" height="13" rx="2.5"/></svg>
+          <svg class="i-load" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 1-9 9"/></svg>
+        </span>
+        <span data-pp>Play</span>
+      </button>
+      <a class="give full-only" href="#give" aria-label="Donate"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.385 19.583v-6.737h2.08q.137 0 .283.028t.283.078l6.021 2.21q.446.163.736.536q.289.373.289.839q0 .275-.18.446t-.443.17h-1.202q-.51 0-.995-.06t-.951-.226l-1.792-.644l-.287.744l1.964.675q.472.16.976.22q.504.061 1.021.061h5.158q.685 0 1.17.45T21 19.5l-6.994 2.308zm-4 1.417v-8.154h3V21zm13.307-8.615l-3.765-3.608q-.66-.635-1.101-1.422q-.442-.788-.442-1.709q0-1.106.77-1.876T13.032 3q.819 0 1.49.443t1.171 1.076q.5-.633 1.172-1.076q.67-.443 1.49-.443q1.106 0 1.876.77T21 5.646q0 .921-.438 1.709t-1.099 1.422z"/></svg></a>
+    </div>
+    <img class="st-logo" alt="" data-logo>
+  </article>
+</template>
+
+<script>
+(() => {
+  /* Positions are fractions of the dial's width, taken from the wireframe. */
+  const STATIONS = [
+    { name: 'Christian Life Radio', short: 'Life', pos: 19 / 144, logo: 'assets/stations/christian-life-radio.png',
+      stream: 'https://ice3.securenetsystems.net/CLR1', feed: 'https://streamdb5web.securenetsystems.net/player_status_update/CLR1.xml' },
+    { name: 'Cape Christian Radio', short: 'Cape', pos: 72 / 144, logo: 'assets/stations/cape-christian-radio.png',
+      stream: 'https://ice3.securenetsystems.net/CCR1', feed: 'https://streamdb5web.securenetsystems.net/player_status_update/CCR1.xml' },
+    { name: 'Beyond Country', short: 'Country', pos: 125 / 144, logo: 'assets/stations/beyond-country.png',
+      stream: 'https://ice64.securenetsystems.net/BC01', feed: 'https://streamdb6web.securenetsystems.net/player_status_update/BC01.xml' }
+  ];
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const query = new URLSearchParams(location.search), body = document.body;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches || query.has('still');
+  const POS = STATIONS.map(s => s.pos), SPAN = POS[1] - POS[0], LAST = STATIONS.length - 1;
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const nearest = x => clamp(Math.round((x - POS[0]) / SPAN), 0, LAST);
+  const songs = STATIONS.map(() => null);
+
+  /* ---------- build the dial names and the three panels ---------- */
+  const dial = $('#dial'), pin = $('#pin'), host = $('#panels'), toast = $('#toast'), cta = $('#cta');
+  const names = STATIONS.map((s, i) => {
+    const b = document.createElement('button');
+    b.className = 'nm'; b.type = 'button'; b.setAttribute('role', 'radio'); b.style.setProperty('--x', s.pos);
+    b.innerHTML = '<span class="full"></span><span class="short"></span>';
+    b.firstChild.textContent = s.name; b.lastChild.textContent = s.short; b.setAttribute('aria-label', s.name);
+    $('#names').append(b); return b;
+  });
+  const panels = STATIONS.map((s, i) => {
+    const el = $('#panel').content.firstElementChild.cloneNode(true);
+    el.setAttribute('aria-label', s.name); $('[data-name]', el).textContent = s.name; $('[data-logo]', el).src = s.logo;
+    host.append(el); return el;
+  });
+
+  /* ---------- player ---------- */
+  const stored = localStorage.getItem('cnv-station');
+  let cur = ['0', '1', '2'].includes(stored) ? Number(stored) : 0;
+  if (['0', '1', '2'].includes(query.get('station'))) cur = Number(query.get('station'));
+  let state = 'idle', wanted = false, attempt = 0, shown = -1, toastTimer = 0;
+
+  const audio = new Audio(); audio.preload = 'none';
+  function setState(s) { state = s; paint(); }
+  function say(msg) { toast.textContent = msg; clearTimeout(toastTimer); if (msg) toastTimer = setTimeout(() => toast.textContent = '', 7000); }
+  function start() {
+    // switching station interrupts the previous attempt; only the latest one may report a failure
+    const mine = ++attempt; wanted = true; say(''); setState('loading'); audio.src = STATIONS[cur].stream;
+    audio.play().catch(() => { if (wanted && mine === attempt) fail(); });
+  }
+  function stop() { wanted = false; audio.pause(); audio.removeAttribute('src'); audio.load(); setState('idle'); }
+  function fail() { wanted = false; setState('idle'); say('The station did not start. Check your connection, then press Play again.'); }
+  audio.addEventListener('playing', () => wanted && setState('playing'));
+  audio.addEventListener('waiting', () => wanted && setState('loading'));
+  audio.addEventListener('error', () => { if (wanted && audio.error && audio.error.code !== 1) fail(); });
+
+  const put = (el, text) => { if (el.textContent !== text) el.textContent = text; };
+  function paint() {
+    body.dataset.state = state;
+    panels.forEach((el, i) => {
+      const now = songs[i], st = i === cur ? state : 'idle', pp = $('.pp', el);
+      el.dataset.state = pp.dataset.state = st;
+      $$('[data-song]', el).forEach(n => put(n, now ? now.title : 'Live broadcast'));
+      $$('[data-artist]', el).forEach(n => put(n, now && now.artist || '–'));
+      put($('[data-album]', el), now && now.album || '–');
+      put($('[data-pp]', el), st === 'idle' ? 'Play' : 'Stop');
+      pp.setAttribute('aria-label', (st === 'idle' ? 'Play ' : 'Stop ') + STATIONS[i].name);
+    });
+    if ('mediaSession' in navigator && state === 'playing') {
+      const live = songs[cur], st = STATIONS[cur];
+      navigator.mediaSession.metadata = new MediaMetadata({ title: live ? live.title : st.name, artist: live && live.artist || st.name, album: st.name });
+    }
+  }
+
+  /* ---------- the pin: a spring that can be caught mid-flight ---------- */
+  let x = POS[cur], vel = 0, target = x, zeta = 1, resp = 0.42, running = false, last = 0, W = dial.clientWidth || 1, settle = 0;
+  function render() {
+    const t = (clamp(x, POS[0], POS[LAST]) - POS[0]) / SPAN;            // 0..2, the tuning as a continuous station index
+    host.style.setProperty('--t', t.toFixed(4));
+    panels.forEach((el, i) => { const w = Math.max(0, 1 - Math.abs(t - i)); el.style.setProperty('--w', w.toFixed(4)); el.classList.toggle('on', w > 0.5); });
+    pin.style.transform = 'translate3d(' + (x * W).toFixed(2) + 'px,0,0)';
+    const near = Math.round(t);
+    if (near !== shown) { shown = near; names.forEach((b, k) => { b.setAttribute('aria-checked', k === near); b.tabIndex = k === near ? 0 : -1; }); }
+  }
+  function step(now) {
+    if (!running) return;
+    const dt = clamp((now - last) / 1000, 0, 0.064); last = now;
+    const om = 2 * Math.PI / resp, k = om * om, c = 2 * zeta * om;
+    for (let n = Math.ceil(dt / 0.004), h = dt / n; n-- > 0;) { vel += (-k * (x - target) - c * vel) * h; x += vel * h; }
+    if (Math.abs(x - target) < 0.0003 && Math.abs(vel) < 0.002) finish(); else requestAnimationFrame(step);
+    render();
+  }
+  function finish() { x = target; vel = 0; running = false; clearTimeout(settle); render(); }
+  function go() {
+    if (calm) return finish();
+    clearTimeout(settle); settle = setTimeout(finish, 1400);              // a page in the background gets no frames; land anyway
+    if (!running) { running = true; last = performance.now(); requestAnimationFrame(step); }
+  }
+  function tune(i, opt = {}) {
+    const changed = i !== cur; cur = i; localStorage.setItem('cnv-station', i);
+    target = POS[i]; zeta = opt.zeta || 1; resp = opt.resp || 0.42; if (opt.vel !== undefined) vel = opt.vel;
+    go(); paint();
+    if (changed && wanted) start();
+  }
+
+  // Apple's momentum projection: where a flick would come to rest
+  const project = (v, d = 0.998) => (v / 1000) * d / (1 - d);
+  // past the first or last station the pin follows less and less
+  const band = raw => {
+    const lo = POS[0], hi = POS[LAST], over = raw < lo ? raw - lo : raw > hi ? raw - hi : 0;
+    if (!over) return raw;
+    const px = over * W, soft = (px * W * 0.55) / (W + 0.55 * Math.abs(px));
+    return clamp((over < 0 ? lo : hi) + soft / W * 0.5, 0.015, 0.985);
+  };
+  let drag = null;
+  dial.addEventListener('pointerdown', e => {
+    if (e.button || e.target.closest('.nm')) return;
+    try { dial.setPointerCapture(e.pointerId); } catch {}                 // keeps tracking when the pointer leaves the strip
+    dial.classList.add('held');
+    running = false; clearTimeout(settle); vel = 0;                        // catch it where it is on screen
+    drag = { id: e.pointerId, x0: e.clientX, p0: x, moved: false, onPin: e.target === pin, hist: [{ t: e.timeStamp, x: e.clientX }] };
+  });
+  dial.addEventListener('pointermove', e => {
+    if (!drag || e.pointerId !== drag.id) return;
+    drag.hist.push({ t: e.timeStamp, x: e.clientX }); if (drag.hist.length > 8) drag.hist.shift();
+    if (!drag.moved) { if (Math.abs(e.clientX - drag.x0) < 6) return; drag.moved = true; drag.x0 = e.clientX; }
+    x = band(drag.p0 + (e.clientX - drag.x0) / W); render();
+  });
+  const drop = e => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const d = drag; drag = null; dial.classList.remove('held');
+    if (!d.moved) {
+      const r = dial.getBoundingClientRect();
+      return tune(d.onPin || e.type === 'pointercancel' ? nearest(x) : nearest((e.clientX - r.left) / W));
+    }
+    const recent = d.hist.filter(h => e.timeStamp - h.t < 100), a = recent[0], b = recent[recent.length - 1];
+    const v = a && b && b.t > a.t && e.type !== 'pointercancel' ? (b.x - a.x) / (b.t - a.t) * 1000 : 0;   // px per second
+    tune(nearest(x + project(v) / W), { vel: v / W, zeta: Math.abs(v) > 300 ? 0.8 : 1, resp: 0.4 });
+  };
+  dial.addEventListener('pointerup', drop); dial.addEventListener('pointercancel', drop);
+  new ResizeObserver(() => { W = dial.clientWidth || 1; render(); }).observe(dial);
+
+  /* ---------- controls ---------- */
+  names.forEach((b, i) => {
+    b.addEventListener('click', () => tune(i));
+    b.addEventListener('keydown', e => {
+      const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+      if (!d) return; e.preventDefault();
+      const k = (i + d + STATIONS.length) % STATIONS.length; tune(k); names[k].focus();
+    });
+  });
+  panels.forEach((el, i) => {
+    el.addEventListener('click', e => { if (!e.target.closest('button, a') && i !== cur) tune(i); });
+    $('.pp', el).addEventListener('click', () => { if (i === cur) return wanted ? stop() : start(); tune(i); if (!wanted) start(); });
+  });
+  // the hero button: bring the radio into view (centred, clear of the navigation) and play the first station
+  cta.addEventListener('click', () => {
+    const r = $('#listen').getBoundingClientRect(), room = innerHeight - r.height;
+    scrollTo({ top: scrollY + r.top - Math.max(96, room / 2), behavior: calm ? 'auto' : 'smooth' });
+    if (cur !== 0) tune(0);                                                       // tuning while on restarts on the new station
+    if (!wanted) start();
+  });
+  document.addEventListener('radio:stop', () => wanted && stop());               // the film asks for quiet before it plays
+
+
+  /* ---------- what each station is playing ---------- */
+  // the feed gives the song's start as "08 Dec 2026 06:50:57" in UTC, and its length in seconds
+  const MONTHS = 'JanFebMarAprMayJunJulAugSepOctNovDec';
+  function startTime(ts) {
+    const m = /(\d+) (\w{3}) (\d{4}) (\d+):(\d+):(\d+)/.exec(ts); if (!m) return 0;
+    const mo = MONTHS.indexOf(m[2]) / 3; if (mo < 0 || mo % 1) return 0;
+    return Date.UTC(+m[3], mo, +m[1], +m[4], +m[5], +m[6]);
+  }
+  const clock = sec => Math.floor(sec / 60) + ':' + String(Math.floor(sec % 60)).padStart(2, '0');
+  // elapsed time and the bar, once a second; a song past its length holds at the end until the feed moves on
+  function tick() {
+    panels.forEach((el, i) => {
+      const now = songs[i], time = $('[data-time]', el), bar = $('[data-seek]', el);
+      if (!now || !now.length || !now.start) { put(time, '–:–'); bar.style.setProperty('--p', 0); return; }
+      const gone = Math.min(now.length, Math.max(0, (Date.now() - now.start) / 1000));
+      put(time, clock(gone));
+      bar.style.setProperty('--p', (gone / now.length).toFixed(4));
+    });
+  }
+  setInterval(tick, 1000);
+
+  async function readFeed(i) {
+    try {
+      const res = await fetch(STATIONS[i].feed + '?t=' + Date.now(), { cache: 'no-store' });
+      const xml = new DOMParser().parseFromString(await res.text(), 'text/xml');
+      const get = tag => (xml.querySelector(tag)?.textContent || '').trim();
+      const title = get('title');
+      songs[i] = title && title !== 'Error' ? { title, artist: get('artist'), album: get('album'), length: Number(get('duration')) || 0, start: startTime(get('programStartTS')) } : null;
+    } catch { songs[i] = null; }
+    paint(); tick();
+  }
+  const poll = () => STATIONS.forEach((_, i) => readFeed(i));
+  poll(); setInterval(poll, 20000);
+
+  window.cnvPlayer = { stations: STATIONS, tune, get cur() { return cur; }, get state() { return state; }, peek(v) { running = false; clearTimeout(settle); x = v; render(); } };
+  render(); paint();
+})();
+</script>
+<script>
+/* Dappled sunlight on the hero. The hero sits in faint shade; a patch of sun, broken into slanted spots by the
+   leaves it passes through, is cut out of that shade. The patch trails the mouse with a soft lag and the
+   spots drift and shimmer. Drawn at a quarter size on a canvas that CSS blurs up. Holds still for reduced
+   motion and pauses when off screen. */
+(() => {
+  const cv = document.querySelector('.leaves'); if (!cv || !cv.getContext) return;
+  const ctx = cv.getContext('2d'), hero = cv.parentElement;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches || new URLSearchParams(location.search).has('still');
+  const SHADE = '64, 50, 36', DEPTH = .12, SLANT = -.62, LAG = .9;           // shade colour and strength; every spot leans the same way
+  const REST = { x: .7, y: .34 };                                             // where the sun sits when no mouse is near
+  let seed = 5; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  const spots = Array.from({ length: 210 }, () => ({
+    x: rnd() * 1.3 - .15, y: rnd() * 1.3 - .15, len: .018 + rnd() * rnd() * .085, wide: .2 + rnd() * .18,
+    tilt: (rnd() - .5) * .35, ph: rnd() * 6.283, sp: .3 + rnd() * .6
+  }));
+  spots.forEach((p, i) => p.few = i % 9 < 5);                                  // the share used site-wide
+  const sun = { ...REST }, aim = { ...REST };
+  let W = 1, H = 1, clock = 0, site = false;
+  const PAR = calm ? 0 : .32;                                                 // site-wide: the light scrolls at a third of the page's speed
+  cv.style.filter = 'blur(clamp(4.8px, .55vw, 10.9px))';
+  function draw(t) {
+    const S = Math.max(W, H), R = .3 * S, sx = sun.x * W, sy = sun.y * H;
+    ctx.globalCompositeOperation = 'source-over'; ctx.clearRect(0, 0, W, H);
+    const fade = ctx.createLinearGradient(0, 0, 0, H);                         // the shade thins out before the radio (site-wide: even)
+    fade.addColorStop(0, `rgba(${SHADE},${DEPTH})`); fade.addColorStop(.5, `rgba(${SHADE},${DEPTH})`); fade.addColorStop(1, `rgba(${SHADE},${site ? DEPTH : 0})`);
+    ctx.fillStyle = fade; ctx.fillRect(0, 0, W, H);
+    ctx.globalCompositeOperation = 'destination-out';                          // everything below lets sun through
+    const core = ctx.createRadialGradient(sx, sy, 0, sx, sy, R * .55);
+    core.addColorStop(0, 'rgba(0,0,0,.45)'); core.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = core; ctx.fillRect(0, 0, W, H);
+    const dx = Math.sin(t * .11) * S * .02, dy = Math.cos(t * .09) * S * .012;   // the whole canopy drifts
+    const T = H * 1.3, lift = scrollY / 4 * PAR;                               // site-wide: the canopy is a band 1.3 screens tall, repeating
+    for (const p of spots) {
+      const x = p.x * W + dx + Math.sin(t * p.sp * .5 + p.ph) * S * .006;
+      let y = p.y * H + dy + Math.cos(t * p.sp * .4 + p.ph) * S * .005;
+      if (site) y = ((p.y * T - lift) % T + T) % T - .15 * H;
+      const d = Math.hypot(x - sx, (y - sy) * 1.2) / R;                         // spots fade out away from the sun
+      if (d > 1.8 && !site) continue;
+      if (site && !p.few) continue;                                             // site-wide: about half the spots, so the page isn't busy
+      const shimmer = .7 + .3 * Math.sin(t * p.sp * 1.6 + p.ph);
+      const glow = site ? .24 + Math.exp(-d * d * 1.3) * .6 : Math.exp(-d * d * 1.3) * 1.2;   // site-wide: soft light everywhere, brighter near the sun
+      ctx.fillStyle = `rgba(0,0,0,${Math.min(1, glow * shimmer)})`;
+      ctx.beginPath();
+      ctx.ellipse(x, y, p.len * S, p.len * S * p.wide, SLANT + p.tilt + Math.sin(t * p.sp + p.ph) * .04, 0, 6.283);
+      ctx.fill();
+    }
+    ctx.globalCompositeOperation = 'source-over';
+  }
+  function size() {
+    const r = site ? { width: innerWidth + 48, height: innerHeight + 48 } : hero.getBoundingClientRect();
+    W = cv.width = Math.max(1, Math.round(r.width / 4)); H = cv.height = Math.max(1, Math.round(r.height / 4));
+    draw(clock);
+  }
+  new ResizeObserver(size).observe(hero); size();
+  addEventListener('resize', () => site && size());
+  // the review switch can spread the light over the whole page (a fixed layer on the body) or bring it back to the hero
+  hero.addEventListener('hero:version', () => {
+    const on = hero.dataset.version === 'light'; if (on === site) return; site = on;
+    if (on) { document.body.append(cv); cv.classList.add('site'); } else { cv.classList.remove('site'); hero.prepend(cv); }
+    aim.x = sun.x = REST.x; aim.y = sun.y = REST.y; size();
+  });
+  if (calm) return;
+  // a mouse steers the sun; touch screens and keyboards leave it at rest
+  hero.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse' || site) return;
+    const r = hero.getBoundingClientRect();
+    aim.x = (e.clientX - r.left) / r.width; aim.y = (e.clientY - r.top) / r.height;
+  });
+  hero.addEventListener('pointerleave', () => { if (!site) { aim.x = REST.x; aim.y = REST.y; } });
+  addEventListener('pointermove', e => { if (site && e.pointerType === 'mouse') { aim.x = e.clientX / innerWidth; aim.y = e.clientY / innerHeight; } });   // site-wide: the sun follows the mouse anywhere
+  document.documentElement.addEventListener('pointerleave', () => { if (site) { aim.x = REST.x; aim.y = REST.y; } });
+  let seen = true, last = 0, prev = performance.now();
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; }).observe(hero);
+  (function loop(now) {
+    requestAnimationFrame(loop);
+    const dt = Math.min(.1, (now - prev) / 1000); prev = now;
+    const k = 1 - Math.exp(-dt / LAG);                                         // soft lag behind the mouse
+    sun.x += (aim.x - sun.x) * k; sun.y += (aim.y - sun.y) * k;
+    if ((!seen && !site) || document.hidden) return;
+    clock += dt;
+    if (now - last < 33) return;                                             // about 30 frames a second is plenty
+    last = now; draw(clock);
+  })(prev);
+})();
+
+/* Smooth corners, as on iOS: a rounded rectangle whose curve eases into the straight edge instead of meeting it at
+   a hard join (Figma's "corner smoothing", here at 60%, the iOS value). Anything marked data-smooth is clipped to that
+   shape at its own CSS border-radius, and the film also gets its hairline ring in the same shape a gap further out.
+   Redrawn whenever they change size. Without script they keep plain rounded corners. */
+(() => {
+  const SMOOTH = .6, rad = d => d * Math.PI / 180, n = v => +v.toFixed(2);
+  function corner(r, budget) {                                                   // after figma-squircle (MIT), smoothing kept within the side
+    const s = Math.max(0, Math.min(SMOOTH, budget / r - 1)), p = Math.min((1 + SMOOTH) * r, budget);
+    const arc = 90 * (1 - s), L = Math.sin(rad(arc / 2)) * r * Math.SQRT2;
+    const c = r * Math.tan(rad((90 - arc) / 4)) * Math.cos(rad(45 * s)), d = c * Math.tan(rad(45 * s));
+    const b = (p - L - c - d) / 3;
+    return { r: n(r), a: n(2 * b), ab: n(3 * b), abc: n(3 * b + c), bc: n(b + c), c: n(c), d: n(d), p, L: n(L) };
+  }
+  function shape(w, h, r, x = 0, y = 0) {
+    r = Math.min(r, w / 2, h / 2);
+    if (r <= 0) return `M${x} ${y}h${w}v${h}h${-w}z`;
+    const k = corner(r, Math.min(w, h) / 2), { a, ab, abc, bc, c, d, L } = k; r = k.r;
+    return `M${n(x + w - k.p)} ${n(y)}` +
+      `c${a} 0 ${ab} 0 ${abc} ${d}a${r} ${r} 0 0 1 ${L} ${L}c${d} ${c} ${d} ${bc} ${d} ${abc}` +
+      `L${n(x + w)} ${n(y + h - k.p)}` +
+      `c0 ${a} 0 ${ab} ${-d} ${abc}a${r} ${r} 0 0 1 ${-L} ${L}c${-c} ${d} ${-bc} ${d} ${-abc} ${d}` +
+      `L${n(x + k.p)} ${n(y + h)}` +
+      `c${-a} 0 ${-ab} 0 ${-abc} ${-d}a${r} ${r} 0 0 1 ${-L} ${-L}c${-d} ${-c} ${-d} ${-bc} ${-d} ${-abc}` +
+      `L${n(x)} ${n(y + k.p)}` +
+      `c0 ${-a} 0 ${-ab} ${d} ${-abc}a${r} ${r} 0 0 1 ${L} ${-L}c${c} ${-d} ${bc} ${-d} ${abc} ${-d}z`;
+  }
+  const radius = el => {                                                         // the CSS radius (read with our own override lifted)
+    if (el._r === undefined) { el.style.borderRadius = ''; el._r = parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0; }
+    return el._r;
+  };
+  function clip(el, w, h) {
+    if (!w || !h) return;
+    const r = radius(el);
+    if (el.dataset.smooth === 'layer') {                                         // the bento tiles: their background and focus ring are pseudo-layers
+      el.style.setProperty('--smooth', `path("${shape(w, h, r)}")`);              // (clipping the tile itself would cut off the focus ring)
+      el.style.setProperty('--smooth-ring', `path(evenodd, "${shape(w + 14, h + 14, r + 7)} ${shape(w + 8, h + 8, r + 4, 3, 3)}")`);   // 3px, 4px out
+      el.dataset.smoothed = ''; return;
+    }
+    el.style.clipPath = `path("${shape(w, h, r)}")`;
+    el.style.borderRadius = '0';                                                 // the path does the rounding now
+  }
+  const ro = new ResizeObserver(es => es.forEach(e => {
+    const el = e.target, { inlineSize: w, blockSize: h } = e.borderBoxSize?.[0] || { inlineSize: el.offsetWidth, blockSize: el.offsetHeight };
+    clip(el, w, h);
+    if (el._ring) {                                                              // the ring, `gap` outside, half a pixel in so the line is crisp
+      const g = el._gap ??= parseFloat(getComputedStyle(el._host).outlineOffset) || 6, W = w + 2 * g, H = h + 2 * g;
+      el._ring.style.left = `${el.offsetLeft - g}px`; el._ring.style.top = `${el.offsetTop - g}px`;
+      el._ring.setAttribute('width', W); el._ring.setAttribute('height', H); el._ring.setAttribute('viewBox', `0 0 ${W} ${H}`);
+      el._ring.firstChild.setAttribute('d', shape(W - 1, H - 1, radius(el) + g - .5, .5, .5));
+    }
+  }));
+  // the hairline ring a gap outside: drawn as an SVG next to the shape, since the clip would cut off a CSS outline.
+  // The gap is the CSS outline-offset of the host (the film, or the photo itself), which is the fallback without script.
+  function ring(el, host) {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('class', 'ring'); svg.setAttribute('aria-hidden', 'true');
+    svg.append(document.createElementNS('http://www.w3.org/2000/svg', 'path'));
+    el.parentNode.append(svg); el._ring = svg; el._host = host; host.dataset.ringed = '';
+  }
+  document.querySelectorAll('.film').forEach(film => { const frame = film.querySelector('.frame'); if (frame) ring(frame, film); });
+  document.querySelectorAll('[data-ring]').forEach(el => ring(el, el));
+  document.querySelectorAll('[data-smooth], .film .frame').forEach(el => ro.observe(el));
+  addEventListener('resize', () => document.querySelectorAll('[data-smooth], .film .frame').forEach(el => { el._r = el._gap = undefined; }));   // radii and gaps scale with the window
+})();
+
+/* The volunteer team row.
+   - The bar under the title shows how much of the row is in view and where.
+   - Dragging with the mouse anywhere on the row scrolls it, and it coasts a little when let go.
+   - The wheel over a photo turns into sideways scrolling, eased; at either end of the row the page scrolls on as usual.
+     Once it is going it keeps hold while the row slides under the pointer, so a bio passing under it doesn't stop it.
+   Trackpads, touch and the keyboard scroll it natively. */
+(() => {
+  const box = document.querySelector('.team'); if (!box) return;
+  const bar = document.querySelector('.team-bar'), thumb = bar && bar.firstElementChild;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const max = () => box.scrollWidth - box.clientWidth, clamp = v => Math.max(0, Math.min(max(), v));
+
+  const sync = () => {
+    if (!thumb) return;
+    const W = bar.clientWidth, m = max(), tw = m > 0 ? Math.max(24, W * box.clientWidth / box.scrollWidth) : W;
+    thumb.style.width = `${tw}px`;
+    thumb.style.transform = `translateX(${m > 0 ? (W - tw) * box.scrollLeft / m : 0}px)`;
+  };
+  box.addEventListener('scroll', sync, { passive: true }); new ResizeObserver(sync).observe(box); sync();
+
+  // one motion loop: glide toward a target (the wheel), or coast on a velocity (after a drag). Tracks its own position,
+  // since scrollLeft may round to whole pixels and stall a slow glide.
+  let raf = 0, pos = 0, target = null, vel = 0;
+  const loop = () => {
+    raf = 0;
+    if (target !== null) {
+      pos += (target - pos) * .18;
+      if (Math.abs(target - pos) < .5) { pos = target; target = null; }
+    } else if (vel) {
+      const next = clamp(pos + vel); vel = next === pos + vel ? vel * .94 : 0; pos = next;
+      if (Math.abs(vel) < .2) vel = 0;
+    }
+    box.scrollLeft = pos;
+    if (target !== null || vel) raf = requestAnimationFrame(loop);
+  };
+  const run = () => { if (!raf) raf = requestAnimationFrame(loop); };
+  const halt = () => { target = null; vel = 0; };
+
+  let held = -1e9;                                                               // when the wheel last moved the row
+  box.addEventListener('wheel', e => {
+    // it starts over a photo; once going it holds on while the row slides under the pointer (bios pass under it too)
+    if (!e.target.closest('.mate img') && e.timeStamp - held > 350) return;
+    if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;                        // sideways swipes scroll natively
+    const k = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? box.clientWidth : 1;
+    const from = target ?? box.scrollLeft, to = clamp(from + e.deltaY * k);
+    if (Math.abs(to - from) < .5) return;                                        // at either end: let the page scroll
+    e.preventDefault(); held = e.timeStamp;
+    if (calm) { box.scrollLeft = to; return; }
+    if (target === null) pos = box.scrollLeft;
+    vel = 0; target = to; run();
+  }, { passive: false });
+
+  let drag = null;
+  box.addEventListener('pointerdown', e => {
+    if (e.pointerType !== 'mouse' || e.button !== 0) return;                     // touch pans natively
+    halt(); drag = { id: e.pointerId, x: e.clientX, left: box.scrollLeft, lx: e.clientX, t: e.timeStamp, v: 0, moved: false };
+  });
+  addEventListener('pointermove', e => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const dx = e.clientX - drag.x;
+    if (!drag.moved) {
+      if (Math.abs(dx) < 4) return;                                              // a click or a text selection, not a drag yet
+      drag.moved = true; box.classList.add('dragging'); getSelection().removeAllRanges();
+    }
+    box.scrollLeft = drag.left - dx;
+    const dt = Math.max(1, e.timeStamp - drag.t);
+    drag.v = .7 * ((drag.lx - e.clientX) / dt * 16.7) + .3 * drag.v;             // px per frame, smoothed
+    drag.lx = e.clientX; drag.t = e.timeStamp;
+  });
+  const end = e => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const d = drag; drag = null; box.classList.remove('dragging');
+    if (d.moved && !calm && e.timeStamp - d.t < 90 && Math.abs(d.v) > 1) { pos = box.scrollLeft; vel = d.v; run(); }   // let it coast
+  };
+  addEventListener('pointerup', end); addEventListener('pointercancel', end);
+  box.addEventListener('dragstart', e => e.preventDefault());                    // no ghost images of the photos
+})();
+
+/* Preservation: the statement fills in word by word as it scrolls up the screen, and the film plays in place */
+(() => {
+  const sec = document.getElementById('preservation'), $ = (q, el) => el.querySelector(q);
+  if (!sec) return;
+
+  // the film: on a served page it plays here (youtube-nocookie); opened from disk it follows the link to YouTube instead,
+  // since YouTube refuses embeds on pages without an address
+  const film = $('.film', sec), link = $('.play', film);
+  if (location.protocol !== 'file:') link.addEventListener('click', e => {
+    e.preventDefault();
+    document.dispatchEvent(new Event('radio:stop'));                            // one sound at a time: stop the radio
+    const f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/ecjQtOTnA_Q?autoplay=1&rel=0&playsinline=1';
+    f.title = 'Be part of the movement to preserve and share Christian music';
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+    link.replaceWith(f); f.focus();
+  });
+
+  // split the statement into words; the record (inside .nw, with "music") counts as one step
+  const st = $('.statement', sec), steps = [];
+  [...st.childNodes].forEach(n => {
+    if (n.nodeType === 1) { n.classList.add('wd'); steps.push(n); return; }
+    const frag = document.createDocumentFragment();
+    n.textContent.split(/(\s+)/).forEach(part => {
+      if (!part) return;
+      if (/^\s+$/.test(part)) return frag.append(part);
+      const w = document.createElement('span'); w.className = 'wd'; w.textContent = part; frag.append(w); steps.push(w);
+    });
+    n.replaceWith(frag);
+  });
+
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches || new URLSearchParams(location.search).has('still');
+  if (calm) return;                                                              // every word at full strength, the record still
+
+  // starts as the paragraph's top passes 88% of the screen, done as its bottom reaches about the middle
+  let raf = 0;
+  function fill() {
+    raf = 0;
+    const r = st.getBoundingClientRect(), vh = innerHeight;
+    const x = Math.min(1, Math.max(0, (vh * .88 - r.top) / (r.height + vh * .38))) * (steps.length + 2);
+    steps.forEach((w, i) => w.style.setProperty('--o', Math.min(1, Math.max(0, x - i)).toFixed(3)));
+  }
+  const ask = () => { if (!raf) raf = requestAnimationFrame(fill); };
+  addEventListener('scroll', ask, { passive: true });
+  addEventListener('resize', ask);
+  fill();
+  new IntersectionObserver(([e]) => sec.classList.toggle('seen', e.isIntersecting)).observe(st);
+})();
+
+/* "disappearing": the tops of its letters dissolve, more toward the end of the word, and the lost bits rise off
+   them as dust and fade. Drawn on a canvas laid over the heading; each word is placed where the
+   browser laid it out, so wrapping always matches. Holds still for reduced motion and pauses off screen. */
+(() => {
+  const h = document.querySelector('.risk h3'), word = h && h.querySelector('.perish'), node = word && word.firstChild;
+  if (!node || node.nodeType !== 3) return;
+  const cv = document.createElement('canvas'), ctx = cv.getContext('2d');
+  if (!ctx || matchMedia('(prefers-contrast: more), (forced-colors: active)').matches) return;
+  cv.className = 'dust'; cv.setAttribute('aria-hidden', 'true');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches || new URLSearchParams(location.search).has('still');
+  const RISE = 160, INK = '36, 34, 34';
+  const EAT = .04, EAT_END = .4, SOFT = .26;   // where the dissolve is half done (share of cap height from the top), start and end of the line, and how soft it is
+  let W = 0, H = 0, dpr = 1, txt = null, gone = [], parts = [], raf = 0, seen = false, last = 0;
+
+  // smooth value noise, for a crumbly (not straight) edge
+  const hash = (x, y) => { let n = Math.imul(x, 374761393) + Math.imul(y, 668265263); n = Math.imul(n ^ (n >>> 13), 1274126177); return ((n ^ (n >>> 16)) >>> 0) / 4294967295; };
+  const noise = (x, y) => {
+    const xi = Math.floor(x), yi = Math.floor(y), u = x - xi, v = y - yi, su = u * u * (3 - 2 * u), sv = v * v * (3 - 2 * v);
+    const a = hash(xi, yi), b = hash(xi + 1, yi), c = hash(xi, yi + 1), d = hash(xi + 1, yi + 1);
+    return a + (b - a) * su + (c - a) * sv + (a - b - c + d) * su * sv;
+  };
+
+  function build() {
+    const r = h.getBoundingClientRect(), cs = getComputedStyle(h);
+    dpr = Math.min(2, devicePixelRatio || 1); W = Math.ceil(r.width); H = Math.ceil(r.height) + RISE;
+    cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + 'px'; cv.style.height = H + 'px';
+    const off = document.createElement('canvas'); off.width = cv.width; off.height = cv.height;
+    const o = off.getContext('2d', { willReadFrequently: true });
+    o.scale(dpr, dpr); o.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`; o.fillStyle = `rgb(${INK})`;
+    if ('letterSpacing' in o) o.letterSpacing = cs.letterSpacing;
+    const m = o.measureText('H'), asc = m.fontBoundingBoxAscent, cap = m.actualBoundingBoxAscent;
+
+    // every word where the browser put it
+    const words = [], text = node.textContent, re = /\S+/g, range = document.createRange(); let w;
+    while ((w = re.exec(text))) {
+      range.setStart(node, w.index); range.setEnd(node, w.index + w[0].length);
+      const b = range.getClientRects()[0]; if (!b) continue;
+      const x = b.left - r.left, base = b.top - r.top + RISE + asc;
+      o.fillText(w[0], x, base); words.push({ x, w: b.width, base });
+    }
+    // dissolve the tops: the higher a pixel sits, the likelier it falls away as grain; the line sinks lower toward the end
+    const img = o.getImageData(0, 0, off.width, off.height), d = img.data, n = words.length; gone = [];
+    words.forEach((wd, i) => {
+      const x0 = Math.floor(wd.x * dpr), x1 = Math.ceil((wd.x + wd.w) * dpr), y0 = Math.floor((wd.base - asc) * dpr), y1 = Math.ceil(wd.base * dpr);
+      for (let y = Math.max(0, y0); y < y1; y++) for (let x = Math.max(0, x0); x < Math.min(off.width, x1); x++) {
+        const k = (y * off.width + x) * 4 + 3; if (!d[k]) continue;
+        const cx = x / dpr, cy = y / dpr, v = (cy - (wd.base - cap)) / cap;               // 0 at cap height, 1 at the baseline
+        const along = (i + (cx - wd.x) / wd.w) / n, mid = EAT + (EAT_END - EAT) * along;
+        const fall = Math.min(.85, Math.max(0, (mid + SOFT - v) / (2 * SOFT)));           // chance of losing the pixel; capped so no part of a letter goes entirely
+        const grain = noise(cx / 1.7, cy / 1.7) * .55 + hash(x, y) * .45;                  // clumpy grain, so it reads as dust
+        if (grain >= fall) continue;
+        if (hash(x + 7, y) < .45) gone.push(cx, cy);
+        d[k] = 0;
+      }
+    });
+    o.putImageData(img, 0, 0); txt = off;
+    const count = Math.min(420, Math.round(gone.length / 2 / (3 * dpr)));
+    parts = Array.from({ length: count }, () => spawn({}, true));
+    word.classList.add('dusted');
+  }
+
+  function spawn(p, fresh) {
+    const g = 2 * Math.floor(Math.random() * (gone.length / 2));
+    p.x = gone[g]; p.y = gone[g + 1]; p.life = 2.6 + Math.random() * 3.6; p.t = fresh ? Math.random() * p.life : 0;
+    p.vy = 9 + Math.random() * 24; p.drift = (Math.random() - .35) * 6; p.wob = 1.5 + Math.random() * 5; p.ph = Math.random() * 6.28;
+    p.size = .6 + Math.random() * 1.1; p.a = .3 + Math.random() * .6; return p;
+  }
+
+  function draw(dt) {
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height);
+    if (!txt) return; ctx.drawImage(txt, 0, 0); ctx.fillStyle = `rgb(${INK})`;
+    for (const p of parts) {
+      p.t += dt; if (p.t > p.life) spawn(p, false);
+      const k = p.t / p.life, x = p.x + p.drift * p.t + Math.sin(p.ph + p.t * 1.4) * p.wob * k, y = p.y - p.vy * p.t - 10 * k * k;
+      ctx.globalAlpha = p.a * Math.pow(1 - k, 1.4) * Math.min(1, p.t * 5);
+      const s = p.size * dpr * (1 - .4 * k); ctx.fillRect(x * dpr - s / 2, y * dpr - s / 2, s, s);
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  function loop(now) { raf = 0; const dt = Math.min(.05, (now - last) / 1000 || 0); last = now; draw(dt); if (seen && !document.hidden) raf = requestAnimationFrame(loop); }
+  const go = () => { if (calm) return draw(0); if (!raf && seen && !document.hidden) { last = performance.now(); raf = requestAnimationFrame(loop); } };
+
+  h.append(cv);
+  const ready = document.fonts ? document.fonts.ready : Promise.resolve();
+  ready.then(() => {
+    build(); draw(0); go();
+    new IntersectionObserver(([e]) => { seen = e.isIntersecting; go(); }, { rootMargin: '160px 0px' }).observe(h);
+    document.addEventListener('visibilitychange', go);
+    let t = 0; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => { build(); draw(0); }, 150); });
+  });
+})();
+
+/* Review switch: the hero photos drifting down the sides, or popping up along the cursor's path, or drifting with the
+   dappled light spread over the whole site (scrolling slower than the page). Local copies only
+   (disk, localhost or ?lab), never with ?nolab. Runs before the photos are placed, so a saved choice holds on reload. */
+(() => {
+  const q = new URLSearchParams(location.search), hero = document.querySelector('.hero');
+  const local = location.protocol === 'file:' || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+  if (!hero || q.has('nolab') || !(local || q.has('lab'))) return;
+  const KEY = 'cnv-hero-photos', box = document.createElement('div');
+  box.className = 'photo-switch'; box.setAttribute('role', 'group'); box.setAttribute('aria-label', 'Hero photos (review only)');
+  box.innerHTML = '<button type="button" data-v="drift">Drifting photos</button><button type="button" data-v="trail">Cursor trail</button><button type="button" data-v="light">Light everywhere</button>';
+  const set = (v, redraw) => {
+    if (v === 'drift') delete hero.dataset.version; else hero.dataset.version = v;
+    box.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === v)));
+    try { localStorage.setItem(KEY, v); } catch {}
+    hero.dispatchEvent(new Event('hero:version'));                               // the light moves out to the whole page, or back
+    if (redraw) hero.dispatchEvent(new Event('drift:rebuild'));
+  };
+  box.addEventListener('click', e => { const b = e.target.closest('button'); if (b) set(b.dataset.v, true); });
+  hero.append(box);
+  let saved = 'drift'; try { saved = localStorage.getItem(KEY) || 'drift'; } catch {}
+  set(['drift', 'trail', 'light'].includes(q.get('v')) ? q.get('v') : saved, false);   // ?v=drift, ?v=trail or ?v=light picks one for a link
+})();
+
+/* Photos drifting down the sides of the hero, one now and then, each in a hand-drawn shape. They start where the
+   design put them (left middle, top right, lower right), sink slowly with a little sway and turn, and new ones
+   come in from above. Pauses off screen and in background tabs; holds still for reduced motion and ?still. */
+(() => {
+  const hero = document.querySelector('.hero'), box = hero && hero.querySelector('.drift');
+  if (!box) return;
+  const fine = matchMedia('(hover: hover) and (pointer: fine)'), phone = () => innerWidth <= 760;
+  const trailOn = () => hero.dataset.version === 'trail' && fine.matches && !phone();   // phones and touch screens always drift
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches || new URLSearchParams(location.search).has('still');
+  const PHOTOS = [                                                                 // file, where the face or subject sits
+    ['raised-hand', '52% 30%'], ['singer', '52% 40%'], ['sparrow', '50% 52%'],
+    ['guitarist', '42% 34%'], ['crowd', '42% 52%'], ['guitar-hands', '58% 62%']
+  ];
+  const SHAPES = [['flower', 1], ['cloud', 1.32], ['blob', 1], ['daisy', 1], ['pebble', .94]];   // name, width : height
+  const SPEED = 30;                                                               // px a second at 1728 wide: slow
+  let pi = 0, si = 0, live = [], timers = [], running = false;
+
+  const unit = () => Math.min(innerWidth / 1728, hero.offsetHeight / 864.5);   // the hero is 864.5 tall at 1728
+  const lane = (side, u) => phone()
+    ? (side ? innerWidth - 12 - Math.random() * 26 : 12 + Math.random() * 26)                     // phones: half off the edge
+    : (side ? innerWidth - (150 + Math.random() * 190) * u : (100 + Math.random() * 190) * u);   // centre x, in the side margins
+
+  function make(side, startY, at) {
+    const u = unit(), [name, pos] = PHOTOS[pi++ % PHOTOS.length], [shape, ar] = SHAPES[si++ % SHAPES.length];
+    const h = phone() ? 104 + Math.random() * 24 : (270 + Math.random() * 60) * u, w = h * ar, H = hero.offsetHeight;
+    const el = document.createElement('div'); el.className = 'pic';
+    el.style.cssText = `width:${w}px;height:${h}px`;
+    el.innerHTML = `<div class="mag" style="clip-path:url(#m-${shape});-webkit-clip-path:url(#m-${shape})"><img src="assets/photos/${name}.jpg" alt="" decoding="async" style="object-position:${pos}"></div>`;
+    box.append(el);
+    const x = (at !== undefined && !phone() ? at * u : lane(side, u)) - w / 2, sway = (phone() ? 8 : (14 + Math.random() * 16) * u) * (Math.random() < .5 ? -1 : 1);
+    const r0 = Math.random() * 16 - 8, r1 = r0 + (Math.random() * 14 - 7);
+    const y0 = -h - 40, y1 = H + 40, ms = (y1 - y0) / (phone() ? 16 : SPEED * u) * 1000;
+    const a = el.animate([
+      { transform: `translate(${x}px, ${y0}px) rotate(${r0}deg)` },
+      { transform: `translate(${x + sway}px, ${y0 + (y1 - y0) * .5}px) rotate(${(r0 + r1) / 2}deg)`, offset: .5 },
+      { transform: `translate(${x}px, ${y1}px) rotate(${r1}deg)` }
+    ], { duration: ms, easing: 'linear', fill: 'both' });
+    if (startY !== undefined) a.currentTime = (startY - y0) / (y1 - y0) * ms;   // start part-way down
+    a.onfinish = () => { el.remove(); live = live.filter(l => l !== a); };
+    live.push(a);
+    if (calm) a.pause();
+    return a;
+  }
+
+  // the design's three: left middle, top right, lower right (positions at 1728 x 1117)
+  const first = () => {
+    if (trailOn()) return;                                                       // the trail version has no drifting photos
+    const H = hero.offsetHeight;                                                 // left middle, top right, lower right, as in the design
+    make(0, .666 * H, 400); make(1, .145 * H); make(1, .795 * H);                // on wide screens the left one sits a little closer to the title
+  };
+  // now and then another, alternating sides, each lane given room to clear
+  let side = 0;
+  const next = () => { timers.push(setTimeout(() => { if (running && !trailOn()) { make(side); side ^= 1; } next(); }, 9000 + Math.random() * 7000)); };
+
+  const go = on => {
+    if (calm || on === running) return; running = on;
+    live.forEach(a => on ? a.play() : a.pause());
+  };
+  first();
+  // start over with the current version: after a resize, or when the review switch changes it
+  const rebuild = () => { live.forEach(a => a.effect.target.remove()); live = []; pi = si = 0; first(); if (!calm) live.forEach(a => running ? a.play() : a.pause()); };
+  hero.addEventListener('drift:rebuild', rebuild);
+  // "light everywhere": the photos lag the page a little as it scrolls (the light lags more), so the hero reads in layers
+  const DEPTH = .35;
+  let sraf = 0;
+  const lag = () => { sraf = 0; box.style.transform = hero.dataset.version === 'light' && !calm ? `translate3d(0, ${(scrollY * DEPTH).toFixed(1)}px, 0)` : ''; };
+  addEventListener('scroll', () => { if (!sraf) sraf = requestAnimationFrame(lag); }, { passive: true });
+  hero.addEventListener('hero:version', lag); lag();
+  if (calm) return;
+  // magnetic: within reach of the pointer a photo eases toward it (at most 18px), and settles back when it leaves.
+  // Mouse and trackpad only; not with reduced motion.
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    const PULL = 18, EASE = .12;
+    let px = -1e5, py = -1e5, raf = 0;
+    const tick = () => {
+      raf = 0; let busy = false;
+      box.querySelectorAll('.mag').forEach(m => {
+        const r = m.parentNode.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+        const dx = px - cx, dy = py - cy, d = Math.hypot(dx, dy) || 1, reach = r.width * .5 + 220;
+        let f = Math.max(0, 1 - d / reach); f = f * f * (3 - 2 * f);                 // smooth falloff to the edge of its reach
+        const k = Math.min(1, d / 120);                                             // gentler right on top of it
+        const tx = dx / d * PULL * f * k, ty = dy / d * PULL * f * k;
+        m._x = (m._x || 0) + (tx - (m._x || 0)) * EASE; m._y = (m._y || 0) + (ty - (m._y || 0)) * EASE;
+        if (Math.abs(tx - m._x) > .05 || Math.abs(ty - m._y) > .05) busy = true;
+        m.style.transform = `translate(${m._x.toFixed(2)}px, ${m._y.toFixed(2)}px)`;
+      });
+      if (busy || px > -1e4) raf = requestAnimationFrame(tick);                   // keep following while the photos drift under the pointer
+    };
+    const wake = () => { if (!raf) raf = requestAnimationFrame(tick); };
+    hero.addEventListener('pointermove', e => { px = e.clientX; py = e.clientY; wake(); });
+    hero.addEventListener('pointerleave', () => { px = py = -1e5; wake(); });
+  }
+  next();
+  let seen = true;
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; go(seen && !document.hidden); }).observe(hero);
+  document.addEventListener('visibilitychange', () => go(seen && !document.hidden));
+  go(true);
+  let t = 0; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(rebuild, 200); });
+})();
+
+/* The trail version: as the cursor moves over the hero, a photo pops up under it (and under the title) every so often (every ~110px of
+   travel), in one of the hand-drawn shapes, holds for a moment, then shrinks and fades. Mouse and trackpad only;
+   none over the buttons and links, none with reduced motion. */
+(() => {
+  const hero = document.querySelector('.hero'), layer = hero && hero.querySelector('.trail');
+  if (!layer || !matchMedia('(hover: hover) and (pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const PHOTOS = [['raised-hand', '52% 30%'], ['singer', '52% 40%'], ['sparrow', '50% 52%'], ['guitarist', '42% 34%'], ['crowd', '42% 52%'], ['guitar-hands', '58% 62%']];
+  const SHAPES = [['flower', 1], ['blob', 1], ['cloud', 1.32], ['daisy', 1], ['pebble', .94]];
+  PHOTOS.forEach(([n]) => { const i = new Image(); i.src = `assets/photos/${n}.jpg`; });   // ready before the first pop
+  let pi = 0, si = 0, lx = null, ly = null, run = 0, live = 0;
+  const unit = () => Math.min(innerWidth / 1728, hero.offsetHeight / 864.5);
+
+  function pop(x, y) {
+    const u = unit(), [name, pos] = PHOTOS[pi++ % PHOTOS.length], [shape, ar] = SHAPES[si++ % SHAPES.length];
+    const h = Math.max(130, 210 * u), w = h * ar, r = Math.random() * 16 - 8;
+    const el = document.createElement('div'); el.className = 'pop';
+    el.style.cssText = `width:${w}px;height:${h}px;clip-path:url(#m-${shape});-webkit-clip-path:url(#m-${shape})`;
+    el.innerHTML = `<img src="assets/photos/${name}.jpg" alt="" style="object-position:${pos}">`;
+    layer.append(el); live++;
+    const at = (sc, rot) => `translate(${x - w / 2}px, ${y - h / 2}px) rotate(${rot}deg) scale(${sc})`;
+    el.animate([
+      { transform: at(.35, r - 10), opacity: 0, easing: 'cubic-bezier(.2, 1.4, .4, 1)' },   // pops in, a touch past full size
+      { transform: at(1, r), opacity: 1, offset: .22 },
+      { transform: at(1, r), opacity: 1, offset: .55, easing: 'cubic-bezier(.5, 0, .75, .3)' },
+      { transform: at(.7, r + 6), opacity: 0 }                                     // then shrinks away
+    ], { duration: 1400, fill: 'forwards' }).onfinish = () => { el.remove(); live--; };
+  }
+
+  hero.addEventListener('pointermove', e => {
+    if (hero.dataset.version !== 'trail') return;
+    const r = hero.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+    if (e.target.closest('a, button, .photo-switch')) { lx = x; ly = y; return; }   // leave the controls clear
+    if (lx === null) { lx = x; ly = y; return; }
+    run += Math.hypot(x - lx, y - ly); lx = x; ly = y;
+    if (run > Math.max(70, 110 * unit()) && live < 10) { run = 0; pop(x, y); }
+  });
+  hero.addEventListener('pointerleave', () => { lx = ly = null; run = 0; });
+})();
+
+/* Selling points under the CTA: one at a time; the current one slides out to the left as the next slides in from the right. Pauses while pointed at or focused,
+   off screen, or in a background tab; holds the first with ?still. */
+(() => {
+  const box = document.querySelector('.points'), lines = box ? [...box.querySelectorAll('.rot span')] : [];
+  if (lines.length < 2 || new URLSearchParams(location.search).has('still')) return;
+  const EVERY = matchMedia('(prefers-reduced-motion: reduce)').matches ? 6000 : 3600;
+  let i = 0, held = false, seen = true;
+  setInterval(() => {
+    if (held || !seen || document.hidden) return;
+    const old = lines[i]; old.classList.replace('on', 'out'); setTimeout(() => old.classList.remove('out'), 600);   // back to its place on the right, unseen
+    i = (i + 1) % lines.length; lines[i].classList.add('on');
+  }, EVERY);
+  const hero = document.querySelector('.hero');
+  box.addEventListener('pointerenter', () => held = true); box.addEventListener('pointerleave', () => held = false);
+  if (hero) new IntersectionObserver(([e]) => seen = e.isIntersecting).observe(hero);
+})();
+
+/* Version lab: panels for comparing the radio section's layouts and how the tuned colour moves. It only loads on local copies (opened
+   from disk, localhost, or with ?lab) and never with ?nolab. Press ` to open it, [ and ] to step. */
+(() => {
+  const q = new URLSearchParams(location.search), radio = document.querySelector('.radio');
+  const local = location.protocol === 'file:' || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+  if (q.has('nolab') || !(local || q.has('lab')) || !radio) return;
+  const tag = document.createElement('script');
+  tag.src = 'dev/version-lab.js';
+  tag.onload = () => {
+  VersionLab.create({
+    app: 'cnv-radio-look', title: 'Radio layout', spots: false, params: [], current: 'grille',
+    versions: [
+      { id: 'line', label: 'v1 · Full width', desc: 'The first layout: edge to edge, station names on the top rule, a black slab for the tuned station on light grey.', defaults: {}, uses: [] },
+      { id: 'grey', label: 'v2 · Grey card', desc: 'A rounded light grey card with a slim cream dial bar (ticks and pin only); black slab, light grey side panels.', defaults: {}, uses: [] },
+      { id: 'dark', label: 'v3 · Dark card', desc: 'The same card in the dark primary colour; the tuned station is cream, the side panels dark.', defaults: {}, uses: [] },
+      { id: 'duo', label: 'v4 · Dark card, light sides', desc: 'The dark card with a cream tuned station, and the untuned stations in the light grey of v1.', defaults: {}, uses: [] },
+      { id: 'grille', label: 'v5 · Speaker grille', desc: 'v4 with a fine honeycomb of speaker perforations on a lighter grey for the untuned stations; the tuned station stays plain cream.', defaults: {}, uses: [] }
+    ],
+    onChange({ version }) { radio.dataset.look = version; }
+  });
+  };
+  document.body.appendChild(tag);
+})();
+</script>
+<script src="vendor/matter.min.js"></script>
+<script>
+/* Connect: the form. It checks itself (a note under each field that needs it, in plain words) and, sent, steps aside
+   for a thank-you. A prototype: nothing leaves the page yet; wire the submit to the help desk's form service. */
+(() => {
+  const form = document.querySelector('.cform'); if (!form) return;
+  const NOTES = { first: 'Add your first name.', last: 'Add your last name.', email: 'Add an email address we can reply to.', message: 'Write a message.' };
+  const nb = t => t.replace(/ (\S+)$/, ' $1');                              // no widows in notes made here
+  function note(f) {
+    const box = f.closest('.f'), id = `${f.name}-note`; let el = document.getElementById(id);
+    const bad = !f.value.trim() ? NOTES[f.name] : f.type === 'email' && !f.validity.valid ? 'That email address looks incomplete.' : '';
+    f.setAttribute('aria-invalid', bad ? 'true' : 'false');
+    if (!bad) { el && el.remove(); f.removeAttribute('aria-describedby'); return true; }
+    if (!el) { el = document.createElement('small'); el.className = 'err'; el.id = id; box.append(el); f.setAttribute('aria-describedby', id); }
+    el.textContent = nb(bad); return false;
+  }
+  const fields = [...form.querySelectorAll('[required]')];
+  fields.forEach(f => f.addEventListener('blur', () => { if (f.value || f.getAttribute('aria-invalid')) note(f); }));
+  fields.forEach(f => f.addEventListener('input', () => { if (f.getAttribute('aria-invalid') === 'true') note(f); }));
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const bad = fields.filter(f => !note(f));
+    if (bad.length) { bad[0].focus(); return; }
+    const d = new FormData(form), sent = document.createElement('div');
+    sent.className = 'sent'; sent.setAttribute('role', 'status'); sent.tabIndex = -1;
+    sent.innerHTML = `<h3></h3><p></p><button class="btn" type="button">Write another message</button>`;
+    sent.querySelector('h3').textContent = nb(`Thank you, ${d.get('first').trim()}.`);
+    sent.querySelector('p').textContent = nb(`Your message is on its way to our help desk. We'll reply to ${d.get('email').trim()}.`);
+    sent.querySelector('button').addEventListener('click', () => { form.reset(); sent.replaceWith(form); form.querySelector('input').focus(); });
+    form.replaceWith(sent); sent.focus();
+  });
+})();
+
+/* Connect: the pile. When it comes into view, the links and the hero's little shapes (the record, the heart, the note,
+   a flower) pop up one by one from the footer's line, like popcorn, and land in a heap on it. Pick any of them up and throw it; a click without a drag
+   still follows the link. Physics by Matter.js (MIT, vendor/matter.min.js). With reduced motion (or ?still) the pile is
+   simply there, settled. It sleeps when everything is at rest or out of view. */
+(() => {
+  const pile = document.querySelector('.pile');
+  if (!pile || !window.Matter) return;                                           // no physics: a plain row of links
+  const { Engine, Bodies, Body, Composite, Constraint, Sleeping, Query } = Matter;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches || new URLSearchParams(location.search).has('still');
+  const START = [.14, .3, .46, .7, .58, .86, .22, .78, .38, .94];                 // where each piece drops in, across the width
+  const TILT = [-6, 14, 4, -10, 0, 8, -3, 18, -14, 10];
+  const FLOOR = 2, WALL = 4, ALL = 0xFFFFFFFF;                                  // a popping piece passes through the floor and the heap
+  const STEP_G = 1.15 * .001 * (1000 / 60) ** 2;                                 // gravity per frame, for aiming the pops
+  pile.classList.add('phys');                                                   // (not .live: that is the radio's badge)
+  const bits = [...pile.querySelectorAll('.bit')];
+  let engine, items = [], W = 0, H = 0, raf = 0, drag = null, seen = false, dropped = false, queue = [];
+
+  function build() {
+    W = pile.clientWidth; H = pile.clientHeight;
+    engine = Engine.create({ enableSleeping: true }); engine.gravity.y = 1.15;
+    const t = 400, wall = { isStatic: true, friction: .7 };
+    Composite.add(engine.world, [
+      Bodies.rectangle(W / 2, H + t / 2, W + 2 * t, t, { ...wall, collisionFilter: { category: FLOOR } }),   // the floor: the footer's line
+      Bodies.rectangle(-t / 2, H - 2000, t, 4000, { ...wall, collisionFilter: { category: WALL } }), Bodies.rectangle(W + t / 2, H - 2000, t, 4000, { ...wall, collisionFilter: { category: WALL } })
+    ]);
+    items = bits.map((el, i) => ({ el, i, w: el.offsetWidth, h: el.offsetHeight, b: null }));
+  }
+  function spawn(it, y) {
+    const x = Math.min(W - it.w / 2 - 2, Math.max(it.w / 2 + 2, START[it.i % START.length] * W));
+    const o = { restitution: .25, friction: .55, frictionAir: .015, density: .0015 };
+    it.b = it.el.hasAttribute('data-round') ? Bodies.circle(x, y, Math.min(it.w, it.h) * .47, o)
+      : Bodies.rectangle(x, y, it.w, it.h, { ...o, chamfer: { radius: Math.min(it.w, it.h) / 2 - .5 } });
+    Body.setAngle(it.b, TILT[it.i % TILT.length] * Math.PI / 180);
+    Composite.add(engine.world, it.b); it.el.style.visibility = 'visible';
+  }
+  function draw() {
+    for (const it of items) if (it.b) {
+      const { x, y } = it.b.position;
+      it.el.style.transform = `translate(${(x - it.w / 2).toFixed(1)}px, ${(y - it.h / 2).toFixed(1)}px) rotate(${it.b.angle.toFixed(4)}rad)`;
+    }
+  }
+  function settle() {                                                            // all of it at once, run ahead to rest
+    pile.classList.remove('popping'); build(); items.forEach((it, n) => spawn(it, -it.h - n * 110));
+    for (let n = 0; n < 1200; n++) Engine.update(engine, 1000 / 60);
+    draw(); dropped = true;
+  }
+  // a pop: the piece starts just under the footer's line and is shot up with a spin, passing through the heap; on its
+  // way down, once it is clear of the line and of the other pieces, it becomes solid again and lands
+  function pop(it) {
+    const r = Math.max(it.w, it.h) / 2, k = Math.min(1.2, Math.max(.72, innerWidth / 1728));
+    spawn(it, H + r + 2);
+    const b = it.b, rise = (160 + Math.random() * 150) * k + r * 2;             // how far above the line it peaks
+    b.collisionFilter.mask = WALL; b.frictionAir = .004; it.rising = true;
+    Body.setVelocity(b, { x: (Math.random() - .5) * 4, y: -Math.sqrt(2 * STEP_G * rise) * 1.06 });
+    Body.setAngularVelocity(b, (Math.random() - .5) * .05);                       // a gentle turn, so the words land the right way up
+  }
+  function landing() {                                                           // pieces that have cleared the line can land
+    let up = false;
+    for (const it of items) if (it.rising) {
+      const b = it.b;
+      const others = items.filter(o => o !== it && o.b && !o.rising).map(o => o.b);
+      if (b.velocity.y > 0 && b.bounds.max.y < H - 1 && !Query.collides(b, others).length) { b.collisionFilter.mask = ALL; b.frictionAir = .015; it.rising = false; }
+      else if (b.velocity.y > 0 && b.bounds.min.y > H) { Composite.remove(engine.world, b); pop(it); up = true; }   // fell short: again
+      else up = true;
+    }
+    if (!up && !queue.length) pile.classList.remove('popping');
+  }
+  const resting = () => !drag && !queue.length && items.every(it => !it.b || (!it.rising && it.b.isSleeping));
+  function tick() {
+    raf = 0; Engine.update(engine, 1000 / 60); landing(); draw();
+    if (seen && !resting()) raf = requestAnimationFrame(tick);
+  }
+  const run = () => { if (!raf && seen) raf = requestAnimationFrame(tick); };
+  function drop() {
+    dropped = true; build(); queue = items.slice(); pile.classList.add('popping');
+    const next = () => { const it = queue.shift(); if (!it) return; pop(it); run(); if (queue.length) setTimeout(next, 90 + Math.random() * 150); };
+    next();
+  }
+
+  new IntersectionObserver(([e]) => {
+    seen = e.isIntersecting;
+    if (seen && !dropped) (calm ? settle : drop)(); else run();
+  }, { threshold: .3 }).observe(pile);
+
+  // pick up and throw: a spring from the pointer to the point that was grabbed
+  pile.addEventListener('pointerdown', e => {
+    const el = e.target.closest('.bit'), it = el && items.find(i => i.el === el);
+    if (!it || !it.b || e.button > 0) return;
+    e.preventDefault();
+    const r = pile.getBoundingClientRect(), p = { x: e.clientX - r.left, y: e.clientY - r.top };
+    const c = Constraint.create({ pointA: p, bodyB: it.b, pointB: { x: p.x - it.b.position.x, y: p.y - it.b.position.y }, stiffness: .18, damping: .12, length: 0 });
+    Composite.add(engine.world, c); Sleeping.set(it.b, false);
+    drag = { c, it, id: e.pointerId, x: e.clientX, y: e.clientY, moved: false };
+    el.setPointerCapture(e.pointerId); pile.classList.add('grabbing'); seen = true; run();
+  });
+  pile.addEventListener('pointermove', e => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const r = pile.getBoundingClientRect();
+    drag.c.pointA = { x: e.clientX - r.left, y: e.clientY - r.top };
+    if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) > 6) drag.moved = true;
+    Sleeping.set(drag.it.b, false); run();
+  });
+  const let_go = e => {
+    if (!drag || e.pointerId !== drag.id) return;
+    Composite.remove(engine.world, drag.c);
+    if (drag.moved) drag.it.el.dataset.thrown = '';                              // a throw is not a click
+    drag = null; pile.classList.remove('grabbing'); run();
+  };
+  pile.addEventListener('pointerup', let_go); pile.addEventListener('pointercancel', let_go);
+  pile.addEventListener('click', e => {
+    const el = e.target.closest('.bit');
+    if (el && el.hasAttribute('data-thrown')) { e.preventDefault(); el.removeAttribute('data-thrown'); }
+  }, true);
+  pile.addEventListener('focusin', e => { if (e.target.closest('.bit') && !dropped) settle(); });   // tabbing in before it has dropped
+
+  // a new width: build it again, settled
+  let lastW = pile.clientWidth, timer = 0;
+  new ResizeObserver(() => {
+    if (!dropped || Math.abs(pile.clientWidth - lastW) < 2) return;
+    clearTimeout(timer); timer = setTimeout(() => { lastW = pile.clientWidth; cancelAnimationFrame(raf); raf = 0; queue = []; drag = null; settle(); }, 150);
+  }).observe(pile);
+})();
+</script>
+<script>
+/* No widows: in paragraphs, small headings, bios and roles the last two words are joined by a no-break space, so a
+   single word never sits alone on the last line. The big display titles are left alone (their breaks are set by hand).
+   Runs last, after the statement has been split into words. */
+(() => {
+  const SEL = 'main p:not(.kicker, .points, .toast, .partners-lab, .who), footer p, .opt > span, .who > b, .who > span, .risk li > b, .risk li > span, .tile h4';
+  const gap = c => c === ' ' || c === '\n' || c === '\t' || c === '\r';
+  document.querySelectorAll(SEL).forEach(el => {
+    const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nodes = [];
+    while (walk.nextNode()) nodes.push(walk.currentNode);
+    let word = false;
+    for (let i = nodes.length - 1; i >= 0; i--) {
+      const t = nodes[i].data;
+      for (let j = t.length - 1; j >= 0; j--) {
+        if (!gap(t[j])) { word = true; continue; }
+        if (!word) continue;                                                     // trailing space after the last word
+        let k = j; while (k > 0 && gap(t[k - 1])) k--;                           // the whole run of spaces becomes one no-break space
+        nodes[i].data = t.slice(0, k) + '\u00a0' + t.slice(j + 1);
+        if (k === 0 && i > 0) nodes[i - 1].data = nodes[i - 1].data.replace(/[ \n\t\r]+$/, '');
+        return;
+      }
+    }
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Community Net Vision: moodboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;700&family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Fraunces:opsz,wght,SOFT@9..144,300..900,0..100&family=Work+Sans:wght@400;500;600&family=Young+Serif&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #e9eaec; color: #1c1e22; font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  a:focus-visible, button:focus-visible { outline: 3px solid #1565d8; outline-offset: 2px; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 40px 24px 80px; }
+  .intro h1 { font-size: 30px; line-height: 1.15; margin: 0 0 8px; letter-spacing: -0.01em; }
+  .intro p { margin: 0 0 8px; max-width: 70ch; color: #454a53; }
+  .jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; padding: 0; list-style: none; }
+  .jump a { display: block; text-decoration: none; background: #fff; border-radius: 999px; padding: 8px 16px; font-weight: 600; font-size: 15px; }
+  .jump a:hover { background: #1c1e22; color: #fff; }
+
+  .dir { background: #fff; border-radius: 20px; margin-top: 32px; overflow: hidden; }
+  .dir-head { padding: 28px 32px 8px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px 40px; }
+  .dir-head h2 { margin: 0; font-size: 26px; line-height: 1.15; }
+  .dir-head .idea { margin: 6px 0 0; font-size: 17px; color: #2c3037; }
+  .dir-head dl { margin: 0; font-size: 15px; }
+  .dir-head dt { font-weight: 700; margin-top: 8px; } .dir-head dt:first-child { margin-top: 0; }
+  .dir-head dd { margin: 0; color: #454a53; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; padding: 20px 32px 32px; }
+  .block h3 { font-size: 14px; font-weight: 700; margin: 0 0 10px; color: #5a606b; }
+  .sw { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+  .sw div { border-radius: 10px; height: 84px; padding: 8px; font-size: 11.5px; line-height: 1.25; display: flex; flex-direction: column; justify-content: flex-end; }
+  .sw b { font-weight: 600; }
+  .spec { border: 1px solid #dcdee2; border-radius: 12px; padding: 18px 20px; }
+  .dir .spec p.cap { font: 13px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #5a606b; margin: 12px 0 0; padding-top: 10px; border-top: 1px solid #dcdee2; }
+  .sample { grid-column: 1 / -1; border-radius: 16px; overflow: hidden; }
+  .lists { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .lists ul { margin: 0; padding-left: 18px; font-size: 15px; color: #2c3037; } .lists li { margin-bottom: 6px; }
+  .lists a { font-weight: 600; text-underline-offset: 3px; }
+  .lists span { color: #5a606b; }
+
+  /* ---------- Direction 1: Dial ---------- */
+  .d1 .spec h4 { font: 700 44px/1 "Bricolage Grotesque", sans-serif; letter-spacing: -0.02em; margin: 0 0 10px; color: #0b1f3f; }
+  .d1 .spec p { font: 400 17px/1.5 "Atkinson Hyperlegible", sans-serif; margin: 0; color: #0b1f3f; }
+  .d1 .sample { background: #0b1f3f; color: #fff; padding: 36px 36px 28px; font-family: "Atkinson Hyperlegible", sans-serif; }
+  .d1 .sample h4 { font: 700 clamp(34px, 5vw, 58px)/1 "Bricolage Grotesque", sans-serif; letter-spacing: -0.025em; margin: 0 0 28px; max-width: 14ch; }
+  .dial { position: relative; height: 96px; margin: 0 8px; }
+  .dial .scale { position: absolute; left: 0; right: 0; top: 34px; height: 22px; background: repeating-linear-gradient(90deg, rgba(255,255,255,.55) 0 2px, transparent 2px 14px); }
+  .dial .scale::after { content: ""; position: absolute; left: 0; right: 0; bottom: -6px; border-top: 2px solid #fff; }
+  .dial .stop { position: absolute; top: 0; transform: translateX(-50%); text-align: center; font-weight: 700; font-size: 16px; white-space: nowrap; background: none; border: 0; color: #dcebfb; font-family: inherit; cursor: pointer; padding: 0 0 70px; }
+  .dial .stop.on { color: #ffd23f; }
+  .dial .needle { position: absolute; top: 26px; width: 4px; height: 44px; background: #ffd23f; border-radius: 2px; transform: translateX(-50%); box-shadow: 0 0 18px rgba(255,210,63,.8); transition: left .35s cubic-bezier(.3,.8,.3,1); }
+  @media (prefers-reduced-motion: reduce) { .dial .needle { transition: none; } }
+  .d1 .now { display: flex; align-items: center; gap: 16px; margin-top: 18px; background: #fff; color: #0b1f3f; border-radius: 14px; padding: 12px 16px; }
+  .d1 .play { width: 48px; height: 48px; border-radius: 50%; background: #1565d8; flex: none; display: grid; place-items: center; }
+  .d1 .play::after { content: ""; border-left: 15px solid #fff; border-top: 9px solid transparent; border-bottom: 9px solid transparent; margin-left: 4px; }
+  .d1 .now b { display: block; font-size: 17px; } .d1 .now span { font-size: 15px; color: #40506b; }
+  .d1 .live { margin-left: auto; font-weight: 700; font-size: 14px; display: flex; align-items: center; gap: 6px; }
+  .d1 .live::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: #e5484d; }
+  .d1 .give { background: #ffd23f; color: #0b1f3f; font-weight: 700; border-radius: 10px; padding: 12px 20px; font-size: 16px; }
+
+  /* ---------- Direction 2: Sleeve ---------- */
+  .d2 .spec h4 { font: 800 44px/0.98 "Fraunces", serif; font-variation-settings: "SOFT" 100, "opsz" 144; letter-spacing: -0.02em; margin: 0 0 10px; color: #2b1d16; }
+  .d2 .spec p { font: 400 17px/1.55 "Work Sans", sans-serif; margin: 0; color: #2b1d16; }
+  .d2 .sample { background: #f3e9d2; color: #2b1d16; padding: 32px; font-family: "Work Sans", sans-serif; display: grid; grid-template-columns: repeat(3, 1fr) 1.25fr; gap: 18px 36px; align-items: stretch; }
+  .sleeve { aspect-ratio: 1; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; position: relative; box-shadow: 6px 6px 0 rgba(43,29,22,.18); }
+  .sleeve::after { content: ""; position: absolute; right: -11%; top: 12%; width: 76%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, #2b1d16 0 12%, transparent 12.5%), repeating-radial-gradient(circle, #1b120d 0 2px, #2b1d16 2px 4px); z-index: -1; }
+  .sleeve h4 { font: 800 clamp(20px, 2.5vw, 30px)/0.95 "Fraunces", serif; font-variation-settings: "SOFT" 100, "opsz" 144; margin: 0; }
+  .sleeve p { margin: 0; font-size: 13.5px; font-weight: 500; line-height: 1.3; }
+  .sleeve-wrap { position: relative; z-index: 0; }
+  .s-a { background: #d4482f; color: #fff6e6; } .s-b { background: #1c6e7d; color: #f3e9d2; } .s-c { background: #e2a72e; color: #2b1d16; }
+  .tracks h4 { font: 800 22px/1 "Fraunces", serif; font-variation-settings: "SOFT" 100; margin: 0 0 8px; }
+  .tracks ol { margin: 0; padding: 0; list-style: none; counter-reset: t; border-top: 2px solid #2b1d16; }
+  .tracks li { counter-increment: t; display: grid; grid-template-columns: 22px 1fr auto; gap: 6px; padding: 7px 0; border-bottom: 1px solid rgba(43,29,22,.3); font-size: 14.5px; }
+  .tracks li::before { content: counter(t); font-weight: 600; }
+  .tracks li span { color: #6a5546; }
+  .tracks .give { display: inline-block; margin-top: 12px; background: #2b1d16; color: #f3e9d2; font-weight: 600; padding: 10px 18px; border-radius: 999px; font-size: 15px; }
+
+  /* ---------- Direction 3: Window ---------- */
+  .d3 .spec h4 { font: 400 42px/1.05 "Young Serif", serif; margin: 0 0 10px; color: #2a1a3a; }
+  .d3 .spec p { font: 400 17px/1.55 "Albert Sans", sans-serif; margin: 0; color: #2a1a3a; }
+  .d3 .sample { background: #fff; border: 1px solid #dcdee2; color: #2a1a3a; font-family: "Albert Sans", sans-serif; display: grid; grid-template-columns: 1.05fr 1fr; }
+  .glass { background: #2a1a3a; padding: 6px; display: grid; gap: 6px; grid-template-columns: repeat(6, 1fr); grid-template-rows: repeat(4, 62px); }
+  .glass i { border-radius: 2px; }
+  .g1 { grid-area: 1 / 1 / 3 / 3; background: #2b59c3; border-top-left-radius: 120px !important; }
+  .g2 { grid-area: 1 / 3 / 2 / 5; background: #f5c04a; }
+  .g3 { grid-area: 1 / 5 / 3 / 7; background: #2b59c3; border-top-right-radius: 120px !important; }
+  .g4 { grid-area: 2 / 3 / 4 / 5; background: #f2a7a0; border-radius: 50% 50% 2px 2px / 40% 40% 2px 2px !important; }
+  .g5 { grid-area: 3 / 1 / 5 / 2; background: #2f8f6b; } .g6 { grid-area: 3 / 2 / 5 / 3; background: #f5c04a; }
+  .g7 { grid-area: 3 / 5 / 5 / 6; background: #f5c04a; } .g8 { grid-area: 3 / 6 / 5 / 7; background: #2f8f6b; }
+  .g9 { grid-area: 4 / 3 / 5 / 5; background: #2b59c3; }
+  .d3 .copy { padding: 30px 32px; display: flex; flex-direction: column; justify-content: center; }
+  .d3 .copy h4 { font: 400 clamp(28px, 3.6vw, 42px)/1.08 "Young Serif", serif; margin: 0 0 12px; }
+  .d3 .copy p { margin: 0 0 18px; font-size: 16.5px; max-width: 34ch; }
+  .panes { display: flex; gap: 6px; }
+  .panes span { flex: 1; padding: 12px 10px; font-weight: 700; font-size: 14px; line-height: 1.2; border-radius: 4px; }
+  .p-a { background: #f2a7a0; } .p-b { background: #2b59c3; color: #fff; } .p-c { background: #2f8f6b; color: #fff; }
+  .d3 .give { align-self: flex-start; margin-top: 14px; background: #f5c04a; font-weight: 700; padding: 11px 20px; border-radius: 4px; font-size: 16px; }
+
+  /* resources */
+  .res { background: #fff; border-radius: 20px; margin-top: 32px; padding: 28px 32px 32px; }
+  .res h2 { margin: 0 0 4px; font-size: 24px; } .res > p { margin: 0 0 18px; color: #454a53; max-width: 70ch; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  th, td { text-align: left; padding: 9px 12px 9px 0; border-top: 1px solid #dcdee2; vertical-align: top; }
+  th { font-size: 13.5px; color: #5a606b; border-top: 0; }
+  td a { font-weight: 600; text-underline-offset: 3px; }
+  .pick { background: #1c1e22; color: #fff; border-radius: 20px; margin-top: 32px; padding: 28px 32px; }
+  .pick h2 { margin: 0 0 8px; font-size: 24px; } .pick p { margin: 0 0 8px; max-width: 72ch; color: #d9dce1; } .pick b { color: #fff; }
+
+  @media (max-width: 820px) {
+    .dir-head, .grid, .lists, .d3 .sample { grid-template-columns: 1fr; }
+    .sw { grid-template-columns: repeat(3, 1fr); }
+    .d2 .sample { grid-template-columns: 1fr 1fr; } .tracks { grid-column: 1 / -1; }
+    .dial .stop { font-size: 13px; white-space: normal; width: 90px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="intro">
+    <h1>Moodboard: three art directions</h1>
+    <p>Each direction starts from something real in this ministry's world: the radio set, the record collection, and the church window. They share the same structure and the same custom player. What changes is the feeling.</p>
+    <p>The samples are sketches of mood, not page designs. Photographs are not included yet. Each direction lists what imagery to collect and where to look.</p>
+    <ul class="jump">
+      <li><a href="#dial">1. Dial</a></li><li><a href="#sleeve">2. Sleeve</a></li><li><a href="#window">3. Window</a></li><li><a href="#resources">Resources to scan</a></li><li><a href="#pick">My recommendation</a></li>
+    </ul>
+  </header>
+
+  <!-- ============ 1 ============ -->
+  <section class="dir d1" id="dial">
+    <div class="dir-head">
+      <div>
+        <h2>1. Dial</h2>
+        <p class="idea">The site behaves like a radio. Choosing a station feels like turning a tuner, and listening is always one press away.</p>
+      </div>
+      <dl>
+        <dt>Where it comes from</dt><dd>Tuning scales and glowing needles on radio sets, and the blue already in the Community Net Vision logo.</dd>
+        <dt>Feels like</dt><dd>Clear, bright, dependable. Daytime radio in the kitchen.</dd>
+        <dt>Risk</dt><dd>Can turn cold or corporate if the photography isn't warm and human.</dd>
+      </dl>
+    </div>
+    <div class="grid">
+      <div class="block">
+        <h3>Colour</h3>
+        <div class="sw">
+          <div style="background:#0b1f3f;color:#fff"><b>Night air</b>#0B1F3F</div>
+          <div style="background:#1565d8;color:#fff"><b>Broadcast blue</b>#1565D8</div>
+          <div style="background:#dcebfb"><b>Sky</b>#DCEBFB</div>
+          <div style="background:#ffd23f"><b>Needle glow</b>#FFD23F</div>
+          <div style="background:#e5484d;color:#fff"><b>On air</b>#E5484D</div>
+          <div style="background:#fff;border:1px solid #dcdee2"><b>White</b>#FFFFFF</div>
+        </div>
+      </div>
+      <div class="block">
+        <h3>Type</h3>
+        <div class="spec">
+          <h4>Hope, on every hour</h4>
+          <p>Three stations of Christian music, free of commercials, playing right now wherever you are.</p>
+          <p class="cap">Bricolage Grotesque for headlines. Atkinson Hyperlegible for reading, a typeface drawn for readers with low vision, which suits an older audience.</p>
+        </div>
+      </div>
+      <div class="sample">
+        <h4>Turn it on. Stay a while.</h4>
+        <div class="dial" id="dialDemo">
+          <div class="scale"></div>
+          <button class="stop" style="left:16%" data-pos="16" data-song="I Will Walk" data-artist="Robin Mark">Christian Life Radio</button>
+          <button class="stop on" style="left:50%" data-pos="50" data-song="Love Thing" data-artist="Paul Good">Cape Christian Radio</button>
+          <button class="stop" style="left:84%" data-pos="84" data-song="In This House" data-artist="Granger Smith">Beyond Country</button>
+          <div class="needle" style="left:50%"></div>
+        </div>
+        <div class="now">
+          <span class="play" role="img" aria-label="Play"></span>
+          <div><b id="dSong">Love Thing</b><span id="dArtist">Paul Good</span></div>
+          <span class="live">Live</span>
+          <span class="give">Give</span>
+        </div>
+      </div>
+      <div class="lists">
+        <div><h3>Imagery to collect</h3><ul>
+          <li>Close-ups of radio dials, tuning scales and indicator lamps</li>
+          <li>People listening in ordinary places: kitchen, car, porch, workshop</li>
+          <li>Daylight, blue skies, open horizons</li>
+        </ul></div>
+        <div><h3>Sites to scan</h3><ul>
+          <li><a href="https://radio.garden">Radio Garden</a> <span>tuning as the whole interface</span></li>
+          <li><a href="https://www.bbc.co.uk/sounds">BBC Sounds</a> <span>row of stations, player that stays put</span></li>
+          <li><a href="https://www.nts.live">NTS</a> <span>two live channels always in the header</span></li>
+          <li><a href="https://www.kexp.org">KEXP</a> <span>listener-funded station, donation prominent</span></li>
+          <li><a href="https://www.pinterest.com/search/pins/?q=vintage%20radio%20dial%20graphic%20design">Pinterest: vintage radio dial graphic design</a></li>
+        </ul></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 2 ============ -->
+  <section class="dir d2" id="sleeve">
+    <div class="dir-head">
+      <div>
+        <h2>2. Sleeve</h2>
+        <p class="idea">The site looks like a well-loved record collection. Each station is a sleeve, and the preservation project is the shelf they all sit on.</p>
+      </div>
+      <dl>
+        <dt>Where it comes from</dt><dd>Gospel and Christian LP covers from the 1970s to 1990s: bold colour fields, soft heavy serifs, track lists on the back.</dd>
+        <dt>Feels like</dt><dd>Warm, nostalgic, proud of the music. Puts the preservation story at the centre.</dd>
+        <dt>Risk</dt><dd>Can read as "oldies only" and undersell the contemporary station.</dd>
+      </dl>
+    </div>
+    <div class="grid">
+      <div class="block">
+        <h3>Colour</h3>
+        <div class="sw">
+          <div style="background:#d4482f;color:#fff"><b>Tomato</b>#D4482F</div>
+          <div style="background:#1c6e7d;color:#fff"><b>Teal</b>#1C6E7D</div>
+          <div style="background:#e2a72e"><b>Mustard</b>#E2A72E</div>
+          <div style="background:#6e7b3a;color:#fff"><b>Olive</b>#6E7B3A</div>
+          <div style="background:#f3e9d2"><b>Sleeve card</b>#F3E9D2</div>
+          <div style="background:#2b1d16;color:#fff"><b>Vinyl</b>#2B1D16</div>
+        </div>
+      </div>
+      <div class="block">
+        <h3>Type</h3>
+        <div class="spec">
+          <h4>Songs worth keeping</h4>
+          <p>Fifty thousand recordings saved so far, on the way to one million. Every one of them still gets played.</p>
+          <p class="cap">Fraunces at its softest, heaviest setting, close to the lettering on period album covers. Work Sans for reading.</p>
+        </div>
+      </div>
+      <div class="sample">
+        <div class="sleeve-wrap"><div class="sleeve s-a"><h4>Christian Life Radio</h4><p>Light and easy favourites from five decades</p></div></div>
+        <div class="sleeve-wrap"><div class="sleeve s-b"><h4>Cape Christian Radio</h4><p>Contemporary Christian, praise and worship</p></div></div>
+        <div class="sleeve-wrap"><div class="sleeve s-c"><h4>Beyond Country</h4><p>Where faith and country music meet</p></div></div>
+        <div class="tracks">
+          <h4>Just played</h4>
+          <ol>
+            <li>I Will Walk <span>Robin Mark</span></li>
+            <li>Love Thing <span>Paul Good</span></li>
+            <li>In This House <span>Granger Smith</span></li>
+          </ol>
+          <span class="give">Give to keep it playing</span>
+        </div>
+      </div>
+      <div class="lists">
+        <div><h3>Imagery to collect</h3><ul>
+          <li>Scans of real album covers, labels and cassette inlays from the ministry's own archive</li>
+          <li>Hands handling records, CDs and tape; shelves and boxes of media</li>
+          <li>Volunteers at work digitising</li>
+        </ul></div>
+        <div><h3>Sites to scan</h3><ul>
+          <li><a href="https://great78.archive.org">The Great 78 Project</a> <span>a preservation project told well</span></li>
+          <li><a href="https://folkways.si.edu">Smithsonian Folkways</a> <span>archive label, sleeves as navigation</span></li>
+          <li><a href="https://numerogroup.com">Numero Group</a> <span>reissue label with strong sleeve design</span></li>
+          <li><a href="https://radiooooo.com">Radiooooo</a> <span>browsing music by decade</span></li>
+          <li><a href="https://www.pinterest.com/search/pins/?q=1970s%20gospel%20album%20cover">Pinterest: 1970s gospel album cover</a></li>
+        </ul></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 3 ============ -->
+  <section class="dir d3" id="window">
+    <div class="dir-head">
+      <div>
+        <h2>3. Window</h2>
+        <p class="idea">The site is built from panes of coloured light, like a modern church window. Each station is a pane, and together they make one picture.</p>
+      </div>
+      <dl>
+        <dt>Where it comes from</dt><dd>Stained glass: flat jewel colours held by dark lead lines, and morning light coming through.</dd>
+        <dt>Feels like</dt><dd>Hopeful, devotional, calm. The most openly about faith of the three.</dd>
+        <dt>Risk</dt><dd>Says "church" more than "radio", so the player needs extra emphasis.</dd>
+      </dl>
+    </div>
+    <div class="grid">
+      <div class="block">
+        <h3>Colour</h3>
+        <div class="sw">
+          <div style="background:#2b59c3;color:#fff"><b>Glass blue</b>#2B59C3</div>
+          <div style="background:#f5c04a"><b>Gold</b>#F5C04A</div>
+          <div style="background:#f2a7a0"><b>Rose</b>#F2A7A0</div>
+          <div style="background:#2f8f6b;color:#fff"><b>Leaf</b>#2F8F6B</div>
+          <div style="background:#2a1a3a;color:#fff"><b>Lead</b>#2A1A3A</div>
+          <div style="background:#fff;border:1px solid #dcdee2"><b>Daylight</b>#FFFFFF</div>
+        </div>
+      </div>
+      <div class="block">
+        <h3>Type</h3>
+        <div class="spec">
+          <h4>Music that lifts the day</h4>
+          <p>Short words of hope between the songs, from people who have been on air for forty years.</p>
+          <p class="cap">Young Serif for headlines, warm and bookish. Albert Sans for reading.</p>
+        </div>
+      </div>
+      <div class="sample">
+        <div class="glass" role="img" aria-label="Abstract stained glass window made of blue, gold, rose and green panes">
+          <i class="g1"></i><i class="g2"></i><i class="g3"></i><i class="g4"></i><i class="g5"></i><i class="g6"></i><i class="g7"></i><i class="g8"></i><i class="g9"></i>
+        </div>
+        <div class="copy">
+          <h4>Hope and encouragement, all day</h4>
+          <p>Pick a station and let it play.</p>
+          <div class="panes"><span class="p-a">Christian Life Radio</span><span class="p-b">Cape Christian Radio</span><span class="p-c">Beyond Country</span></div>
+          <span class="give">Give</span>
+        </div>
+      </div>
+      <div class="lists">
+        <div><h3>Imagery to collect</h3><ul>
+          <li>Modern and mid-century stained glass, especially abstract designs</li>
+          <li>Light falling through windows onto floors, pews and hands</li>
+          <li>Early morning scenes: sunrise, a first coffee, an open Bible</li>
+        </ul></div>
+        <div><h3>Sites to scan</h3><ul>
+          <li><a href="https://bibleproject.com">BibleProject</a> <span>modern faith nonprofit with a strong visual system</span></li>
+          <li><a href="https://www.charitywater.org">charity: water</a> <span>hopeful tone and a benchmark giving flow</span></li>
+          <li><a href="https://www.museumofthebible.org">Museum of the Bible</a> <span>a current partner of the ministry</span></li>
+          <li><a href="https://www.pinterest.com/search/pins/?q=modern%20stained%20glass%20graphic%20design">Pinterest: modern stained glass graphic design</a></li>
+        </ul></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ resources ============ -->
+  <section class="res" id="resources">
+    <h2>Resources to scan</h2>
+    <p>Save anything that feels right, even if you can't say why yet. Twenty to thirty images across these is enough to see a pattern.</p>
+    <table>
+      <thead><tr><th>Where</th><th>Good for</th><th>Try searching</th></tr></thead>
+      <tbody>
+        <tr><td><a href="https://www.klove.com">K-LOVE</a>, <a href="https://www.air1.com">Air1</a>, <a href="https://www.moodyradio.org">Moody Radio</a></td><td>What this audience already sees from larger Christian broadcasters</td><td>Note what feels the same on all three, so we can avoid it</td></tr>
+        <tr><td><a href="https://www.thelotradio.com">The Lot Radio</a>, <a href="https://www.wnyc.org">WNYC</a></td><td>Small and public stations with a clear listen and support flow</td><td>How they ask for money</td></tr>
+        <tr><td><a href="https://fontsinuse.com">Fonts In Use</a></td><td>Real typography on record sleeves, posters and broadcast graphics</td><td>gospel, radio, hymnal, record sleeve</td></tr>
+        <tr><td><a href="https://www.discogs.com">Discogs</a></td><td>Scans of actual Christian album covers by year and label</td><td>Word Records, Maranatha! Music, Sparrow Records</td></tr>
+        <tr><td><a href="https://www.pinterest.com">Pinterest</a>, <a href="https://www.cosmos.so">Cosmos</a>, <a href="https://savee.it">Savee</a></td><td>Collecting images quickly into one board</td><td>radio station branding, hymnal design, Hatch Show Print (for Beyond Country)</td></tr>
+        <tr><td><a href="https://www.are.na">Are.na</a></td><td>Curated collections by designers, less commercial than Pinterest</td><td>radio, broadcast graphics, archive</td></tr>
+        <tr><td><a href="https://godly.website">Godly</a>, <a href="https://land-book.com">Land-book</a>, <a href="https://www.siteinspire.com">Siteinspire</a></td><td>Current website design, filterable by type</td><td>nonprofit, music, audio, editorial</td></tr>
+        <tr><td><a href="https://mobbin.com">Mobbin</a></td><td>Real app screens, useful for the player and the giving form</td><td>audio player, donation, checkout</td></tr>
+        <tr><td><a href="https://www.typewolf.com">Typewolf</a>, <a href="https://fonts.google.com">Google Fonts</a></td><td>Choosing typefaces and seeing them in use</td><td>The six typefaces named on this board</td></tr>
+        <tr><td><a href="https://unsplash.com">Unsplash</a></td><td>Free photography to stand in until the ministry's own photos arrive</td><td>morning light window, listening radio, vinyl collection</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="pick" id="pick">
+    <h2>My recommendation</h2>
+    <p><b>Dial as the main direction, with Sleeve used inside the Preservation section.</b></p>
+    <p>Dial matches the first priority in the structure we agreed, which is listening. It keeps the logo's blue, so it works whether or not the logo changes, and its type choices favour legibility for older listeners.</p>
+    <p>Sleeve is the right voice for the archive story, and the ministry's own album scans would give that section imagery nobody else has. Window is the strongest on faith, but it puts the radio second.</p>
+  </section>
+</div>
+
+<script>
+  // Dial demo: move the needle and update the song when a station is chosen.
+  const demo = document.getElementById('dialDemo');
+  demo.querySelectorAll('.stop').forEach(btn => btn.addEventListener('click', () => {
+    demo.querySelectorAll('.stop').forEach(b => b.classList.toggle('on', b === btn));
+    demo.querySelector('.needle').style.left = btn.dataset.pos + '%';
+    document.getElementById('dSong').textContent = btn.dataset.song;
+    document.getElementById('dArtist').textContent = btn.dataset.artist;
+  }));
+</script>
+</body>
+</html>
