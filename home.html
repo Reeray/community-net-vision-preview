@@ -92,6 +92,13 @@
   .points .rot span.out { opacity: 0; transform: translateX(-10px); transition: opacity .24s cubic-bezier(.55, 0, .75, .2), transform .3s cubic-bezier(.55, 0, .75, .2); }   /* leaves first, with an ease-in */
   .kicker .cross { display: inline-block; width: 1.2em; height: 1.2em; margin-right: .25em; vertical-align: -.24em; }
   .head { margin: .12em 0 0; font-size: var(--h); font-weight: 700; line-height: 1.04; letter-spacing: -.022em; }
+  /* phones: the hero takes the first screen, leaving the top of the radio in view below, with more air between its parts */
+  @media (max-width: 760px) {
+    .hero { min-height: max(540px, calc(100svh - 120px)); padding: 112px 20px 96px; }
+    .head { margin-top: .32em; line-height: 1.1; }
+    .cta { margin-top: 3rem; }
+    .points { margin-top: 16px; }
+  }
   .row { display: block; white-space: nowrap; }
   .w { position: relative; display: inline-block; }
 
