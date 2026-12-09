@@ -51,7 +51,7 @@
 
   /* ---- section one: the headline ----
      Small enough to take in at a glance; the space around it does the rest. */
-  .hero { position: relative; isolation: isolate; overflow: hidden; --u: min(calc(100vw / 1728), calc(100svh / 1117)); --h: min(clamp(2.75rem, 6.075vw, 7.5rem), 11.9svh);
+  .hero { position: relative; isolation: isolate; overflow-x: clip; --u: min(calc(100vw / 1728), calc(100svh / 1117)); --h: min(clamp(2.75rem, 6.075vw, 7.5rem), 11.9svh);
     display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
     --air: max(32px, calc(88 * var(--u)));                                       /* extra room under the content, before the radio */
     min-height: calc(864.5 * var(--u) + var(--air)); padding: 104px 16px calc(56px + var(--air)); }
@@ -63,7 +63,7 @@
   @media (prefers-contrast: more) { .leaves { display: none; } }
   /* photos drifting down the hero's sides, each clipped to a hand-drawn shape (flower, cloud, daisy, blobs).
      Behind the title, under the light; script places and moves them. */
-  .drift { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+  .drift { position: absolute; inset: 0 0 calc(-1 * var(--under, 0px)); z-index: -1; pointer-events: none; clip-path: inset(0); }   /* reaches down behind the radio card */
   /* review switch for the photos (local copies only, added by script) */
   .photo-switch { position: absolute; z-index: 4; left: 24px; bottom: 24px; display: flex; gap: 2px; padding: 3px; border-radius: 999px; background: var(--band); font: 500 12px/1 var(--font); color: var(--ink); }
   .photo-switch button { height: 28px; padding: 0 12px; border: 0; border-radius: 999px; background: none; font: inherit; color: inherit; cursor: pointer; }
@@ -75,7 +75,7 @@
   .hero[data-version="trail"] .head .sm { text-shadow: var(--ring); }
   .hero[data-version="trail"] .globe { filter: drop-shadow(.05em 0 0 var(--paper)) drop-shadow(-.05em 0 0 var(--paper)) drop-shadow(0 .05em 0 var(--paper)) drop-shadow(0 -.05em 0 var(--paper)); }
   /* the trail version: photos pop up where the cursor passes, under the title, then shrink away */
-  .trail { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }   /* under the title and button, like the drifting photos */
+  .trail { position: absolute; inset: 0 0 calc(-1 * var(--under, 0px)); z-index: -1; overflow: hidden; pointer-events: none; }   /* under the title and button, like the drifting photos */
   .trail .pop { position: absolute; left: 0; top: 0; will-change: transform, opacity; }
   .trail .pop img { display: block; width: 100%; height: 100%; object-fit: cover; }
   .drift .pic { position: absolute; left: 0; top: 0; will-change: transform; }
@@ -392,8 +392,18 @@
   .mate .who b { font-weight: 600; }
   .mate .who span { color: var(--mute); }                                       /* the role, in grey */
   .mate .bio { margin: max(10px, calc(14 * var(--k))) 0 0; font-size: 1rem; line-height: 1.45; color: #5d5b5a; text-wrap: pretty; }
+  /* phones: one row, one person at a time: a big photo with the name, role and bio under it, the next card peeking in */
   @media (max-width: 760px) {
-    .team { --photo: 96px; --text: 188px; --gut: 14px; --shift: 40px; }
+    .team { --card: min(320px, calc(100vw - 88px)); --gut: 16px; }
+    .crew { grid-template-rows: auto; column-gap: var(--gut); padding-right: 0; }
+    .mate { flex-direction: column; gap: 18px; }
+    .mate:nth-child(even) { transform: none; }
+    .mate img { width: 100%; border-radius: 28px; }
+    .mate > div { width: 100%; }
+  }
+  @media (max-width: 760px) and (pointer: coarse) {                               /* a swipe lands on a whole card */
+    .team { scroll-snap-type: x mandatory; }
+    .mate { scroll-snap-align: start; }
   }
 
   /* ---- connect with us: the Mission & Vision layout (title and how to reach us on the left, the form on the right),
@@ -550,7 +560,11 @@
   .logos .wide { height: max(18px, calc(24 * var(--k))); }                       /* sizes balance the wordmark against the round badges */
   .logos .round { height: max(48px, calc(64 * var(--k))); }
   .logos .twr { height: max(40px, calc(52 * var(--k))); }
-  @media (max-width: 760px) { .logos li + li::before { display: none; } }        /* the row wraps on phones: no hairlines at the line starts */
+  @media (max-width: 760px) {                                                     /* phones: two per row, a hairline between the pair */
+    .logos { display: grid; grid-template-columns: repeat(2, auto); justify-content: center; justify-items: center; }
+    .logos li { padding: 0 20px; }
+    .logos li:nth-child(odd)::before { display: none; }
+  }
 
   .toast { position: fixed; z-index: 30; left: 50%; bottom: 24px; transform: translateX(-50%); max-width: calc(100vw - 32px); padding: 12px 20px; border-radius: 14px; background: var(--ink); color: #fff; font-size: .9375rem; font-weight: 500; line-height: 1.35; }
   .toast:empty { display: none; }
@@ -1477,6 +1491,10 @@
    come in from above. Pauses off screen and in background tabs; holds still for reduced motion and ?still. */
 (() => {
   const hero = document.querySelector('.hero'), box = hero && hero.querySelector('.drift');
+  // the photo layers reach down behind the radio card (its height), so a photo leaving the hero slides under the card
+  // instead of being cut by the hero's edge
+  const radio = document.getElementById('listen');
+  if (hero && radio) new ResizeObserver(() => hero.style.setProperty('--under', radio.offsetHeight + 'px')).observe(radio);
   if (!box) return;
   const fine = matchMedia('(hover: hover) and (pointer: fine)'), phone = () => innerWidth <= 760;
   const trailOn = () => hero.dataset.version === 'trail' && fine.matches && !phone();   // phones and touch screens always drift
@@ -1537,7 +1555,11 @@
   // "light everywhere": the photos lag the page a little as it scrolls (the light lags more), so the hero reads in layers
   const DEPTH = .35;
   let sraf = 0;
-  const lag = () => { sraf = 0; box.style.transform = hero.dataset.version === 'light' && !calm ? `translate3d(0, ${(scrollY * DEPTH).toFixed(1)}px, 0)` : ''; };
+  const lag = () => {
+    sraf = 0; const s = hero.dataset.version === 'light' && !calm ? scrollY * DEPTH : 0;
+    box.style.transform = s ? `translate3d(0, ${s.toFixed(1)}px, 0)` : '';
+    box.style.clipPath = `inset(${(-s).toFixed(1)}px 0 ${s.toFixed(1)}px 0)`;     // the clip stays put while the photos lag: top of the page to the radio's foot
+  };
   addEventListener('scroll', () => { if (!sraf) sraf = requestAnimationFrame(lag); }, { passive: true });
   hero.addEventListener('hero:version', lag); lag();
   if (calm) return;
