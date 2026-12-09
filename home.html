@@ -264,6 +264,7 @@
   .i-stop { transform: scale(.82); }                                          /* a slightly smaller square balances the play triangle */
   .give { position: absolute; top: calc(283 * var(--k)); right: calc(31 * var(--k)); display: grid; place-items: center; width: calc(70.5 * var(--k)); height: calc(70.5 * var(--k)); border-radius: 50%; box-shadow: inset 0 0 0 1.5px #fff; transition: transform .1s ease-out; }
   .give svg { width: 44%; height: 44%; fill: #fff; }                            /* the giving-hand icon, as on the top Donate button */
+  .give .heart-red { fill: #18cfb6; }                                           /* the radio's text layer inverts colours over the cream panel: this comes out red */
 
   /* ---- earlier radio looks, kept so the version lab can compare them (data-look on .radio) ----
      grey: the rounded card in light grey with a black slab. line: the first full-width layout, with the
@@ -531,7 +532,8 @@
   .tile .art * { vector-effect: non-scaling-stroke; }
   .tile .art { color: #a5a3a0; }                                                 /* the drawings sit back: a soft grey, lighter than the text */
   .tile-give .art { color: rgba(255, 255, 255, .5); }                            /* the same 2px line in every drawing, at every size */
-  .tile .art .solid { fill: var(--bg); transition: fill .25s ease; }             /* covers what it overlaps, in the tile's own colour */
+  .tile .art .solid { fill: var(--bg); transition: fill .25s ease; }
+  .tile .art .glint { stroke: #e0283f; }                                          /* the record's shine, in the hero's red */             /* covers what it overlaps, in the tile's own colour */
   .tile .go { position: absolute; top: max(18px, calc(24 * var(--k))); right: max(18px, calc(24 * var(--k))); display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--paper); }
   .tile .go svg { width: 18px; height: 18px; transition: transform .3s cubic-bezier(.2, .8, .2, 1); }
   .tile-give { grid-area: give; --bg: var(--ink); color: #fff; }
@@ -650,7 +652,7 @@
   <a href="#connect">Connect</a>
 </nav>
 <!-- giving icon: Material Symbols Light by Google, Apache 2.0 -->
-<a class="donate" href="#give"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.385 19.583v-6.737h2.08q.137 0 .283.028t.283.078l6.021 2.21q.446.163.736.536q.289.373.289.839q0 .275-.18.446t-.443.17h-1.202q-.51 0-.995-.06t-.951-.226l-1.792-.644l-.287.744l1.964.675q.472.16.976.22q.504.061 1.021.061h5.158q.685 0 1.17.45T21 19.5l-6.994 2.308zm-4 1.417v-8.154h3V21zm13.307-8.615l-3.765-3.608q-.66-.635-1.101-1.422q-.442-.788-.442-1.709q0-1.106.77-1.876T13.032 3q.819 0 1.49.443t1.171 1.076q.5-.633 1.172-1.076q.67-.443 1.49-.443q1.106 0 1.876.77T21 5.646q0 .921-.438 1.709t-1.099 1.422z"/></svg>Donate</a>
+<a class="donate" href="#give"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.385 19.583v-6.737h2.08q.137 0 .283.028t.283.078l6.021 2.21q.446.163.736.536q.289.373.289.839q0 .275-.18.446t-.443.17h-1.202q-.51 0-.995-.06t-.951-.226l-1.792-.644l-.287.744l1.964.675q.472.16.976.22q.504.061 1.021.061h5.158q.685 0 1.17.45T21 19.5l-6.994 2.308zm-4 1.417v-8.154h3V21z"/><path class="heart-red" fill="#e0283f" d="M15.692 12.385l-3.765-3.608q-.66-.635-1.101-1.422q-.442-.788-.442-1.709q0-1.106.77-1.876T13.032 3q.819 0 1.49.443t1.171 1.076q.5-.633 1.172-1.076q.67-.443 1.49-.443q1.106 0 1.876.77T21 5.646q0 .921-.438 1.709t-1.099 1.422z"/></svg>Donate</a>
 
 <main id="top">
   <section class="hero" data-version="trail">
@@ -702,7 +704,7 @@
         <p><b>Our vision</b> is to make the world’s most inspiring music accessible to today’s listeners and future generations.</p>
         <div class="about">
           <p class="intro"><b>The Christian Music Preservation Project</b> (<a href="https://musicprez.org/">MusicPrez.org</a>) digitizes and archives Christian recordings, new and classic, for licensed radio and streams. It is a ministry of Community Net Vision, Inc., a <span class="nw">501(c)(3)</span> not-for-profit; gifts are tax-deductible as U.S. law allows.</p>
-          <div class="links"><a class="btn" href="#give"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.385 19.583v-6.737h2.08q.137 0 .283.028t.283.078l6.021 2.21q.446.163.736.536q.289.373.289.839q0 .275-.18.446t-.443.17h-1.202q-.51 0-.995-.06t-.951-.226l-1.792-.644l-.287.744l1.964.675q.472.16.976.22q.504.061 1.021.061h5.158q.685 0 1.17.45T21 19.5l-6.994 2.308zm-4 1.417v-8.154h3V21zm13.307-8.615l-3.765-3.608q-.66-.635-1.101-1.422q-.442-.788-.442-1.709q0-1.106.77-1.876T13.032 3q.819 0 1.49.443t1.171 1.076q.5-.633 1.172-1.076q.67-.443 1.49-.443q1.106 0 1.876.77T21 5.646q0 .921-.438 1.709t-1.099 1.422z"/></svg>Donate to preservation</a></div>
+          <div class="links"><a class="btn" href="#give"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.385 19.583v-6.737h2.08q.137 0 .283.028t.283.078l6.021 2.21q.446.163.736.536q.289.373.289.839q0 .275-.18.446t-.443.17h-1.202q-.51 0-.995-.06t-.951-.226l-1.792-.644l-.287.744l1.964.675q.472.16.976.22q.504.061 1.021.061h5.158q.685 0 1.17.45T21 19.5l-6.994 2.308zm-4 1.417v-8.154h3V21z"/><path class="heart-red" fill="#e0283f" d="M15.692 12.385l-3.765-3.608q-.66-.635-1.101-1.422q-.442-.788-.442-1.709q0-1.106.77-1.876T13.032 3q.819 0 1.49.443t1.171 1.076q.5-.633 1.172-1.076q.67-.443 1.49-.443q1.106 0 1.876.77T21 5.646q0 .921-.438 1.709t-1.099 1.422z"/></svg>Donate to preservation</a></div>
         </div>
       </div>
     </div>
@@ -739,9 +741,9 @@
     <div class="bento">
       <a class="tile tile-give" data-smooth="layer" href="#give">
         <svg class="art" viewBox="5 0 118 128" aria-hidden="true">
-            <g class="h-rec"><circle cx="64" cy="64" r="58"/><circle cx="64" cy="64" r="47" opacity=".45"/><circle cx="64" cy="64" r="36" opacity=".45"/><circle cx="64" cy="64" r="18"/><circle cx="64" cy="64" r="3"/><path d="M27 42a44 44 0 0 1 15-15"/></g>
+            <g class="h-rec"><circle cx="64" cy="64" r="58"/><circle cx="64" cy="64" r="47" opacity=".45"/><circle cx="64" cy="64" r="36" opacity=".45"/><circle cx="64" cy="64" r="18"/><circle cx="64" cy="64" r="3"/><path class="glint" d="M27 42a44 44 0 0 1 15-15"/></g>
           </svg>
-        <div><h4>Fund the work</h4><p>Each gift digitizes a fragile recording, restores its sound and keeps copies safe in more than one place.</p><span class="pill"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.385 19.583v-6.737h2.08q.137 0 .283.028t.283.078l6.021 2.21q.446.163.736.536q.289.373.289.839q0 .275-.18.446t-.443.17h-1.202q-.51 0-.995-.06t-.951-.226l-1.792-.644l-.287.744l1.964.675q.472.16.976.22q.504.061 1.021.061h5.158q.685 0 1.17.45T21 19.5l-6.994 2.308zm-4 1.417v-8.154h3V21zm13.307-8.615l-3.765-3.608q-.66-.635-1.101-1.422q-.442-.788-.442-1.709q0-1.106.77-1.876T13.032 3q.819 0 1.49.443t1.171 1.076q.5-.633 1.172-1.076q.67-.443 1.49-.443q1.106 0 1.876.77T21 5.646q0 .921-.438 1.709t-1.099 1.422z"/></svg>Donate to preservation</span></div>
+        <div><h4>Fund the work</h4><p>Each gift digitizes a fragile recording, restores its sound and keeps copies safe in more than one place.</p><span class="pill"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.385 19.583v-6.737h2.08q.137 0 .283.028t.283.078l6.021 2.21q.446.163.736.536q.289.373.289.839q0 .275-.18.446t-.443.17h-1.202q-.51 0-.995-.06t-.951-.226l-1.792-.644l-.287.744l1.964.675q.472.16.976.22q.504.061 1.021.061h5.158q.685 0 1.17.45T21 19.5l-6.994 2.308zm-4 1.417v-8.154h3V21z"/><path class="heart-red" fill="#e0283f" d="M15.692 12.385l-3.765-3.608q-.66-.635-1.101-1.422q-.442-.788-.442-1.709q0-1.106.77-1.876T13.032 3q.819 0 1.49.443t1.171 1.076q.5-.633 1.172-1.076q.67-.443 1.49-.443q1.106 0 1.876.77T21 5.646q0 .921-.438 1.709t-1.099 1.422z"/></svg>Donate to preservation</span></div>
       </a>
       <a class="tile tile-vol" data-smooth="layer" href="https://communitynetradio.org/christian-music-preservation/volunteer/">
         <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
@@ -890,7 +892,7 @@
         </span>
         <span data-pp>Play</span>
       </button>
-      <a class="give full-only" href="#give" aria-label="Donate"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.385 19.583v-6.737h2.08q.137 0 .283.028t.283.078l6.021 2.21q.446.163.736.536q.289.373.289.839q0 .275-.18.446t-.443.17h-1.202q-.51 0-.995-.06t-.951-.226l-1.792-.644l-.287.744l1.964.675q.472.16.976.22q.504.061 1.021.061h5.158q.685 0 1.17.45T21 19.5l-6.994 2.308zm-4 1.417v-8.154h3V21zm13.307-8.615l-3.765-3.608q-.66-.635-1.101-1.422q-.442-.788-.442-1.709q0-1.106.77-1.876T13.032 3q.819 0 1.49.443t1.171 1.076q.5-.633 1.172-1.076q.67-.443 1.49-.443q1.106 0 1.876.77T21 5.646q0 .921-.438 1.709t-1.099 1.422z"/></svg></a>
+      <a class="give full-only" href="#give" aria-label="Donate"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.385 19.583v-6.737h2.08q.137 0 .283.028t.283.078l6.021 2.21q.446.163.736.536q.289.373.289.839q0 .275-.18.446t-.443.17h-1.202q-.51 0-.995-.06t-.951-.226l-1.792-.644l-.287.744l1.964.675q.472.16.976.22q.504.061 1.021.061h5.158q.685 0 1.17.45T21 19.5l-6.994 2.308zm-4 1.417v-8.154h3V21z"/><path class="heart-red" fill="#e0283f" d="M15.692 12.385l-3.765-3.608q-.66-.635-1.101-1.422q-.442-.788-.442-1.709q0-1.106.77-1.876T13.032 3q.819 0 1.49.443t1.171 1.076q.5-.633 1.172-1.076q.67-.443 1.49-.443q1.106 0 1.876.77T21 5.646q0 .921-.438 1.709t-1.099 1.422z"/></svg></a>
     </div>
     <img class="st-logo" alt="" data-logo>
   </article>
