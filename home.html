@@ -131,8 +131,9 @@
   [data-state="loading"] > .ico .i-play, [data-state="loading"] > .ico .i-stop { visibility: hidden; }
 
   /* ---- section two: the radio, set in a rounded dark card ---- */
-  .radio { --k: clamp(.72px, calc(100vw / 1728), 1.2px); --side: #353231; --slab: var(--paper); --hover: rgba(255, 255, 255, .06); --pad: max(8px, calc(14 * var(--k))); padding: var(--pad);   /* one gutter: all four sides and between dial and panels */
+  .radio { --max: 1440px; --k: clamp(.72px, calc(min(100vw, var(--max)) / 1728), 1.2px); max-width: var(--max); margin-inline: auto; --side: #353231; --slab: var(--paper); --hover: rgba(255, 255, 255, .06); --pad: max(8px, calc(14 * var(--k))); padding: var(--pad);   /* one gutter: all four sides and between dial and panels */
     position: relative; border-radius: max(16px, calc(22 * var(--k))); background: var(--ink); }
+  /* past 1440 wide the radio stops growing and sits centred; inside, it scales as it does at 1440 */
 
   /* the antenna: a thin rod on a small mount, leaning back off the top of the card */
   .antenna { position: absolute; right: 13%; bottom: 100%; width: calc(26 * var(--k)); height: calc(92 * var(--k)); pointer-events: none; }
