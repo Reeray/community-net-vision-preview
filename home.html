@@ -1435,6 +1435,19 @@
   });
 })();
 
+/* Phones get the "light everywhere" version: the dappled light spreads over the whole site, and the light and the
+   hero photos scroll slower than the page. Wider screens keep the cursor trail. Follows the width if it changes. */
+(() => {
+  const hero = document.querySelector('.hero'), phone = matchMedia('(max-width: 760px)');
+  if (!hero || ['drift', 'trail', 'light'].includes(new URLSearchParams(location.search).get('v'))) return;   // a ?v= link wins
+  const pick = redraw => {
+    const v = phone.matches ? 'light' : 'trail'; if (hero.dataset.version === v) return;
+    hero.dataset.version = v; hero.dispatchEvent(new Event('hero:version'));
+    if (redraw) hero.dispatchEvent(new Event('drift:rebuild'));
+  };
+  pick(false); phone.addEventListener('change', () => pick(true));
+})();
+
 /* Review switch: the hero photos drifting down the sides, or popping up along the cursor's path, or drifting with the
    dappled light spread over the whole site (scrolling slower than the page). Local copies only
    (disk, localhost or ?lab), never with ?nolab. Runs before the photos are placed, so a saved choice holds on reload. */
@@ -1455,7 +1468,8 @@
   box.addEventListener('click', e => { const b = e.target.closest('button'); if (b) set(b.dataset.v, true); });
   hero.append(box);
   let saved = 'trail'; try { saved = localStorage.getItem(KEY) || 'trail'; } catch {}   // the cursor trail is the default
-  set(['drift', 'trail', 'light'].includes(q.get('v')) ? q.get('v') : saved, false);   // ?v=drift, ?v=trail or ?v=light picks one for a link
+  const pin = ['drift', 'trail', 'light'].includes(q.get('v')) ? q.get('v') : '';   // ?v=drift, ?v=trail or ?v=light picks one for a link
+  if (pin || !matchMedia('(max-width: 760px)').matches) set(pin || saved, false);   // phones keep their own version (the switch is hidden there)
 })();
 
 /* Photos drifting down the sides of the hero, one now and then, each in a hand-drawn shape. They start where the
