@@ -59,11 +59,19 @@
      It lies over the content and multiplies, so the shade falls on the title, its outlines and the icons
      alike and an outline always matches the ground around it. */
   .leaves { position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; pointer-events: none; mix-blend-mode: multiply; }
-  .leaves.site { position: fixed; z-index: -1; inset: -24px; width: calc(100% + 48px); height: calc(100% + 48px); }   /* past the edges, so the blur never shows a pale rim */                               /* "light everywhere": the lowest layer, on the page's ground under every section */
+  .leaves.site { position: fixed; z-index: -1; inset: -24px auto auto -24px; width: calc(100% + 48px); height: calc(100lvh + 48px); }   /* past the edges, so the blur never shows a pale rim */                               /* "light everywhere": the lowest layer, on the page's ground under every section */
   @media (prefers-contrast: more) { .leaves { display: none; } }
   /* photos drifting down the hero's sides, each clipped to a hand-drawn shape (flower, cloud, daisy, blobs).
      Behind the title, under the light; script places and moves them. */
-  .drift { position: absolute; inset: 0 0 calc(-1 * var(--under, 0px)); z-index: -1; pointer-events: none; clip-path: inset(0); }   /* reaches down behind the radio card */
+  .drift { position: absolute; inset: 0 0 calc(-1 * var(--under, 0px)); z-index: -1; pointer-events: none; overflow: clip; }   /* reaches down behind the radio card */
+  /* "light everywhere": the photos lag the page as it scrolls (35% of its speed), tied to the scroll itself so they never jitter.
+     Their own drift runs on transform; the lag uses the separate translate property. Older browsers: the script sets --lag. */
+  .drift .pic { translate: 0 var(--lag, 0px); }
+  @keyframes lag { to { translate: 0 700px; } }
+  @supports (animation-timeline: scroll()) {
+    .hero[data-version="light"] .drift .pic { animation: lag linear both; animation-timeline: scroll(root block); animation-range: 0px 2000px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .hero .drift .pic { animation: none; translate: none; } }
   /* review switch for the photos (local copies only, added by script) */
   .photo-switch { position: absolute; z-index: 4; left: 24px; bottom: 24px; display: flex; gap: 2px; padding: 3px; border-radius: 999px; background: var(--band); font: 500 12px/1 var(--font); color: var(--ink); }
   .photo-switch button { height: 28px; padding: 0 12px; border: 0; border-radius: 999px; background: none; font: inherit; color: inherit; cursor: pointer; }
@@ -104,7 +112,7 @@
   @media (max-width: 760px) {
     .hero { min-height: max(540px, calc(100svh - 120px)); padding: 112px 20px 96px; }
     .head { margin-top: .32em; line-height: 1.1; }
-    .cta { margin-top: 3rem; }
+    .cta { height: 3.125rem; margin-top: 3rem; padding: 0 1.5rem; font-size: 1rem; font-weight: 500; }   /* smaller, one weight lighter */
     .points { margin-top: 16px; }
   }
   .row { display: block; white-space: nowrap; }
@@ -408,6 +416,9 @@
     .mate:nth-child(even) { transform: none; }
     .mate img { width: 100%; border-radius: 28px; }
     .mate > div { width: 100%; }
+    .mate img { transition: filter .35s ease, opacity .35s ease; }
+    .mate.away img { filter: blur(6px); opacity: .55; }                          /* the cards peeking in, out of focus */
+    .mate .who b { font-size: 1.125rem; letter-spacing: -.015em; }                 /* the name a step up */
   }
   @media (max-width: 760px) and (pointer: coarse) {                               /* a swipe lands on a whole card */
     .team { scroll-snap-type: x mandatory; }
@@ -569,9 +580,9 @@
   .logos .round { height: max(48px, calc(64 * var(--k))); }
   .logos .twr { height: max(40px, calc(52 * var(--k))); }
   @media (max-width: 760px) {                                                     /* phones: two per row, a hairline between the pair */
-    .logos { display: grid; grid-template-columns: repeat(2, auto); justify-content: center; justify-items: center; }
+    .logos { max-width: 340px; margin-inline: auto; }                            /* narrow enough that they pair up, each row centred */
     .logos li { padding: 0 20px; }
-    .logos li:nth-child(odd)::before { display: none; }
+    .logos li:nth-child(3)::before { display: none; }                             /* the second row's first logo */
   }
 
   .toast { position: fixed; z-index: 30; left: 50%; bottom: 24px; transform: translateX(-50%); max-width: calc(100vw - 32px); padding: 12px 20px; border-radius: 14px; background: var(--ink); color: #fff; font-size: .9375rem; font-weight: 500; line-height: 1.35; }
@@ -1136,12 +1147,12 @@
     ctx.globalCompositeOperation = 'source-over';
   }
   function size() {
-    const r = site ? { width: innerWidth + 48, height: innerHeight + 48 } : hero.getBoundingClientRect();
+    const r = site ? { width: innerWidth + 48, height: cv.offsetHeight || innerHeight + 48 } : hero.getBoundingClientRect();   // site-wide: the tallest the screen gets
     W = cv.width = Math.max(1, Math.round(r.width / 4)); H = cv.height = Math.max(1, Math.round(r.height / 4));
     draw(clock);
   }
   new ResizeObserver(size).observe(hero); size();
-  addEventListener('resize', () => site && size());
+  let lastW = innerWidth; addEventListener('resize', () => { if (site && innerWidth !== lastW) { lastW = innerWidth; size(); } });
   // the review switch can spread the light over the whole page (a fixed layer on the body) or bring it back to the hero
   hero.addEventListener('hero:version', () => {
     const on = hero.dataset.version === 'light'; if (on === site) return; site = on;
@@ -1256,6 +1267,9 @@
     thumb.style.transform = `translateX(${m > 0 ? (W - tw) * box.scrollLeft / m : 0}px)`;
   };
   box.addEventListener('scroll', sync, { passive: true }); new ResizeObserver(sync).observe(box); sync();
+  // a card mostly out of the row's view is marked .away (phones blur its photo)
+  const seen = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('away', e.intersectionRatio < .9)), { root: box, threshold: [0, .5, .9, 1] });
+  box.querySelectorAll('.mate').forEach(m => seen.observe(m));
 
   // one motion loop: glide toward a target (the wheel), or coast on a velocity (after a drag). Tracks its own position,
   // since scrollLeft may round to whole pixels and stall a slow glide.
@@ -1453,7 +1467,8 @@
     build(); draw(0); go();
     new IntersectionObserver(([e]) => { seen = e.isIntersecting; go(); }, { rootMargin: '160px 0px' }).observe(h);
     document.addEventListener('visibilitychange', go);
-    let t = 0; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => { build(); draw(0); }, 150); });
+    let t = 0, lastW = innerWidth;
+    addEventListener('resize', () => { if (innerWidth === lastW) return; lastW = innerWidth; clearTimeout(t); t = setTimeout(() => { build(); draw(0); }, 150); });
   });
 })();
 
@@ -1563,13 +1578,12 @@
   // "light everywhere": the photos lag the page a little as it scrolls (the light lags more), so the hero reads in layers
   const DEPTH = .35;
   let sraf = 0;
-  const lag = () => {
-    sraf = 0; const s = hero.dataset.version === 'light' && !calm ? scrollY * DEPTH : 0;
-    box.style.transform = s ? `translate3d(0, ${s.toFixed(1)}px, 0)` : '';
-    box.style.clipPath = `inset(${(-s).toFixed(1)}px 0 ${s.toFixed(1)}px 0)`;     // the clip stays put while the photos lag: top of the page to the radio's foot
-  };
-  addEventListener('scroll', () => { if (!sraf) sraf = requestAnimationFrame(lag); }, { passive: true });
-  hero.addEventListener('hero:version', lag); lag();
+  // (where the browser can tie an animation to the scroll, CSS does this instead; see .drift .pic)
+  const lag = () => { sraf = 0; box.style.setProperty('--lag', (hero.dataset.version === 'light' && !calm ? scrollY * DEPTH : 0).toFixed(1) + 'px'); };
+  if (!CSS.supports('animation-timeline: scroll()')) {
+    addEventListener('scroll', () => { if (!sraf) sraf = requestAnimationFrame(lag); }, { passive: true });
+    hero.addEventListener('hero:version', lag); lag();
+  }
   if (calm) return;
   // magnetic: within reach of the pointer a photo eases toward it (at most 18px), and settles back when it leaves.
   // Mouse and trackpad only; not with reduced motion.
@@ -1599,7 +1613,8 @@
   new IntersectionObserver(([e]) => { seen = e.isIntersecting; go(seen && !document.hidden); }).observe(hero);
   document.addEventListener('visibilitychange', () => go(seen && !document.hidden));
   go(true);
-  let t = 0; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(rebuild, 200); });
+  let t = 0, lastW = innerWidth;                                                  // only a new width starts over (not the phone's address bar)
+  addEventListener('resize', () => { if (innerWidth === lastW) return; lastW = innerWidth; clearTimeout(t); t = setTimeout(rebuild, 200); });
 })();
 
 /* The trail version: as the cursor moves over the hero, a photo pops up under it (and under the title) every so often (every ~110px of
@@ -1766,7 +1781,8 @@
   function pop(it) {
     const r = Math.max(it.w, it.h) / 2, k = Math.min(1.2, Math.max(.72, innerWidth / 1728));
     spawn(it, H + r + 2);
-    const b = it.b, rise = (160 + Math.random() * 150) * k + r * 2;             // how far above the line it peaks
+    const heap = items.reduce((m, o) => o.b && o !== it && !o.rising ? Math.max(m, H - o.b.bounds.min.y) : m, 0);   // how tall the heap is now
+    const b = it.b, rise = Math.max((160 + Math.random() * 150) * k, heap + 50 + Math.random() * 70) + r * 2;   // how far it climbs: always clear of the heap
     b.collisionFilter.mask = WALL; b.frictionAir = .004; it.rising = true;
     Body.setVelocity(b, { x: (Math.random() - .5) * 4, y: -Math.sqrt(2 * STEP_G * rise) * 1.06 });
     Body.setAngularVelocity(b, (Math.random() - .5) * .05);                       // a gentle turn, so the words land the right way up
@@ -1777,7 +1793,10 @@
       const b = it.b;
       const others = items.filter(o => o !== it && o.b && !o.rising).map(o => o.b);
       if (b.velocity.y > 0 && b.bounds.max.y < H - 1 && !Query.collides(b, others).length) { b.collisionFilter.mask = ALL; b.frictionAir = .015; it.rising = false; }
-      else if (b.velocity.y > 0 && b.bounds.min.y > H) { Composite.remove(engine.world, b); pop(it); up = true; }   // fell short: again
+      else if (b.velocity.y > 0 && b.bounds.min.y > H) {                          // fell back through without landing
+        Composite.remove(engine.world, b); it.tries = (it.tries || 0) + 1;
+        if (it.tries < 2) { pop(it); up = true; } else { it.rising = false; spawn(it, -it.h - 20); }   // second miss: it simply drops in from above
+      }
       else up = true;
     }
     if (!up && !queue.length) pile.classList.remove('popping');
