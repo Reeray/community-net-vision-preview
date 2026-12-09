@@ -416,8 +416,8 @@
     .mate:nth-child(even) { transform: none; }
     .mate img { width: 100%; border-radius: 28px; }
     .mate > div { width: 100%; }
-    .mate img { transition: filter .35s ease, opacity .35s ease; }
-    .mate.away img { filter: blur(6px); opacity: .55; }                          /* the cards peeking in, out of focus */
+    .mate img { transition: filter .35s ease; }
+    .mate.away img { filter: blur(6px) brightness(.55); }                        /* the cards peeking in: out of focus and in shadow */
     .mate .who b { font-size: 1.125rem; letter-spacing: -.015em; }                 /* the name a step up */
   }
   @media (max-width: 760px) and (pointer: coarse) {                               /* a swipe lands on a whole card */
