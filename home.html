@@ -176,16 +176,10 @@
   .ticks { height: 7px; background: repeating-linear-gradient(90deg, #b8b7b6 0 2px, transparent 2px 12px); }
   .ticks::before { content: ""; height: 12px; background: repeating-linear-gradient(90deg, #b8b7b6 0 2px, transparent 2px 60px); }
   .nm { position: absolute; width: 1px; height: 1px; padding: 0; border: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  /* the pin: a slim bar rising to a softly rounded point. Its foot flows out into the card below in two
-     concave curves, as if poured from it. The tip is a square turned 45 degrees, stretched upward, with one rounded corner;
-     the curves are painted on the pin's (otherwise empty) touch area. */
-  .pin { --pw: max(9px, calc(10.8 * var(--k))); --r: calc(var(--pw) * .7); position: absolute; left: 0; bottom: 0; width: var(--pw); height: max(18px, calc(21.8 * var(--k))); margin-left: calc(var(--pw) / -2);
-    background: linear-gradient(var(--ink), var(--ink)) 0 100% / 100% calc(100% - var(--pw) * .8) no-repeat; will-change: transform; transition: height .18s cubic-bezier(.2, .8, .2, 1); }
-  .pin::after { content: ""; position: absolute; left: 50%; top: calc(var(--pw) * .4464); width: calc(var(--pw) * .7071); height: calc(var(--pw) * .7071); margin-left: calc(var(--pw) * -.3536);
-    border-top-left-radius: 2px; background: var(--ink); transform: scaleY(1.6) rotate(45deg); }   /* stretched upward for a sharper point */
-  .pin::before { content: ""; position: absolute; inset: -24px -20px 0;       /* a finger-sized target, carrying the two curves of the foot */
-    background: radial-gradient(circle at 0 0, transparent calc(var(--r) - .5px), var(--ink) var(--r)) calc(20px - var(--r)) 100% / var(--r) var(--r) no-repeat,
-                radial-gradient(circle at 100% 0, transparent calc(var(--r) - .5px), var(--ink) var(--r)) calc(20px + var(--pw)) 100% / var(--r) var(--r) no-repeat; }
+  /* the pin: a thin red bar with a fully rounded top, standing on the card below; its touch area is finger-sized */
+  .pin { --pw: max(6px, calc(7 * var(--k))); position: absolute; left: 0; bottom: 0; width: var(--pw); height: max(18px, calc(21.8 * var(--k))); margin-left: calc(var(--pw) / -2);
+    border-radius: 999px 999px 0 0; background: #e0283f; will-change: transform; transition: height .18s cubic-bezier(.2, .8, .2, 1); }
+  .pin::before { content: ""; position: absolute; inset: -24px -20px 0; }
   .dial.held .pin { height: calc(max(18px, calc(21.8 * var(--k))) + 6px); }
 
   /* three stations. One cream slab marks the tuned one and follows the pin;
