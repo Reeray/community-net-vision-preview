@@ -6,18 +6,23 @@
    Plain script (no modules), so the page still works opened straight from disk. */
 (() => {
   const FUNDS = [
-    { id: 'clr', name: 'Christian Life Radio', desc: 'Five decades of light and easy Christian favorites, with inspirational messages along the way.' },
-    { id: 'ccr', name: 'Cape Christian Radio', desc: 'Hope and encouragement through contemporary Christian music, praise and worship.' },
-    { id: 'bc', name: 'Beyond Country', desc: 'Inspirational Christian country, bluegrass and Southern gospel from the last fifty years.' },
-    { id: 'preservation', name: 'Christian Music Preservation', desc: 'Help digitize, protect and share a million Christian songs before they are lost.' },
-    { id: 'ron', name: 'Ron Maxwell, Radio Missionary', desc: 'Support Ron’s mission work across the three stations and the preservation project.' },
-    { id: 'general', name: 'Community Net Vision', desc: 'The general fund: your gift goes where the need is greatest, including music licensing.' }
+    { id: 'clr', mark: 'logo', src: 'assets/stations/christian-life-radio.png', name: 'Christian Life Radio', desc: 'Five decades of light and easy Christian favorites, with inspirational messages along the way.' },
+    { id: 'ccr', mark: 'logo', src: 'assets/stations/cape-christian-radio.png', name: 'Cape Christian Radio', desc: 'Hope and encouragement through contemporary Christian music, praise and worship.' },
+    { id: 'bc', mark: 'logo', src: 'assets/stations/beyond-country.png', name: 'Beyond Country', desc: 'Inspirational Christian country, bluegrass and Southern gospel from the last fifty years.' },
+    { id: 'preservation', mark: 'disc', name: 'Christian Music Preservation', desc: 'Help digitize, protect and share a million Christian songs before they are lost.' },
+    { id: 'ron', mark: 'face', src: 'assets/team/ron-maxwell.jpg', name: 'Ron Maxwell, Radio Missionary', desc: 'Support Ron’s mission work across the three stations and the preservation project.' },
+    { id: 'general', mark: 'globe', src: 'assets/community-net-vision.png', name: 'Community Net Vision', desc: 'The general fund: your gift goes where the need is greatest, including music licensing.' }
   ];
   const AMOUNTS = [10, 25, 50, 100, 250, 1000];
   const FEE = a => Math.round((a * .029 + .3) * 100) / 100;                       // the card fee the current form estimates (2.9% + 30¢)
   const money = a => '$' + (a % 1 ? a.toFixed(2) : a.toLocaleString('en-US'));
   const nb = t => t.replace(/ (\S+)$/, ' $1');                              // no widows in text made here
 
+  // the record, as in the pile at the foot of the home page
+  const DISC = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#242222"/><g fill="none" stroke="#fff" stroke-opacity=".16" stroke-width=".45"><circle cx="12" cy="12" r="10.4"/><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="7.6"/><circle cx="12" cy="12" r="6.2"/></g><path d="M5.2 6.4A9.4 9.4 0 0 1 9.4 3" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width=".9" stroke-linecap="round"/><circle cx="12" cy="12" r="4" fill="#e0283f"/><circle cx="12" cy="12" r=".95" fill="#f8f7f5"/></svg>';
+  // a soft six-petal flower (the volunteer page's), for Ron's photo
+  const BLOOM = '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><clipPath id="dn-bloom" clipPathUnits="objectBoundingBox"><path d="M0.9612 0.5000L0.9620 0.5194L0.9644 0.5390L0.9683 0.5592L0.9709 0.5796L0.9719 0.6003L0.9715 0.6211L0.9696 0.6418L0.9662 0.6624L0.9614 0.6827L0.9550 0.7026L0.9473 0.7220L0.9382 0.7409L0.9277 0.7590L0.9159 0.7763L0.9030 0.7928L0.8889 0.8082L0.8737 0.8226L0.8576 0.8358L0.8406 0.8478L0.8228 0.8585L0.8044 0.8680L0.7854 0.8760L0.7660 0.8827L0.7478 0.8904L0.7306 0.8994L0.7142 0.9098L0.6984 0.9217L0.6829 0.9352L0.6665 0.9476L0.6491 0.9589L0.6309 0.9689L0.6120 0.9776L0.5925 0.9849L0.5725 0.9909L0.5521 0.9954L0.5314 0.9984L0.5105 0.9999L0.4895 0.9999L0.4686 0.9984L0.4479 0.9954L0.4275 0.9909L0.4075 0.9849L0.3880 0.9776L0.3691 0.9689L0.3509 0.9589L0.3335 0.9476L0.3171 0.9352L0.3016 0.9217L0.2858 0.9098L0.2694 0.8994L0.2522 0.8904L0.2340 0.8827L0.2146 0.8760L0.1956 0.8680L0.1772 0.8585L0.1594 0.8478L0.1424 0.8358L0.1263 0.8226L0.1111 0.8082L0.0970 0.7928L0.0841 0.7763L0.0723 0.7590L0.0618 0.7409L0.0527 0.7220L0.0450 0.7026L0.0386 0.6827L0.0338 0.6624L0.0304 0.6418L0.0285 0.6211L0.0281 0.6003L0.0291 0.5796L0.0317 0.5592L0.0356 0.5390L0.0380 0.5194L0.0388 0.5000L0.0380 0.4806L0.0356 0.4610L0.0317 0.4408L0.0291 0.4204L0.0281 0.3997L0.0285 0.3789L0.0304 0.3582L0.0338 0.3376L0.0386 0.3173L0.0450 0.2974L0.0527 0.2780L0.0618 0.2591L0.0723 0.2410L0.0841 0.2237L0.0970 0.2072L0.1111 0.1918L0.1263 0.1774L0.1424 0.1642L0.1594 0.1522L0.1772 0.1415L0.1956 0.1320L0.2146 0.1240L0.2340 0.1173L0.2522 0.1096L0.2694 0.1006L0.2858 0.0902L0.3016 0.0783L0.3171 0.0648L0.3335 0.0524L0.3509 0.0411L0.3691 0.0311L0.3880 0.0224L0.4075 0.0151L0.4275 0.0091L0.4479 0.0046L0.4686 0.0016L0.4895 0.0001L0.5105 0.0001L0.5314 0.0016L0.5521 0.0046L0.5725 0.0091L0.5925 0.0151L0.6120 0.0224L0.6309 0.0311L0.6491 0.0411L0.6665 0.0524L0.6829 0.0648L0.6984 0.0783L0.7142 0.0902L0.7306 0.1006L0.7478 0.1096L0.7660 0.1173L0.7854 0.1240L0.8044 0.1320L0.8228 0.1415L0.8406 0.1522L0.8576 0.1642L0.8737 0.1774L0.8889 0.1918L0.9030 0.2072L0.9159 0.2237L0.9277 0.2410L0.9382 0.2591L0.9473 0.2780L0.9550 0.2974L0.9614 0.3173L0.9662 0.3376L0.9696 0.3582L0.9715 0.3789L0.9719 0.3997L0.9709 0.4204L0.9683 0.4408L0.9644 0.4610L0.9620 0.4806Z"/></clipPath></defs></svg>';
+  const badge = f => f.mark === 'disc' ? `<span class="mark mk-disc">${DISC}</span>` : `<span class="mark mk-${f.mark}"><img src="${f.src}" alt="" decoding="async"></span>`;
   const ARROW = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 16h21M18 8l8 8-8 8"/></svg>';
   const BACK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>';
   const CLOSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
@@ -62,13 +67,24 @@
   @keyframes dn-prev { from { opacity: 0; transform: translateX(-28px); } }
 
   /* step one: the funds, full width. The name and a line about it on the left, a big arrow on the right */
-  .dn-list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
-  .dn-opt { display: flex; align-items: center; gap: 20px; width: 100%; padding: 16px 18px 16px 20px; border: 0; border-radius: 20px; background: var(--band); text-align: left; cursor: pointer; transition: background-color .2s ease, transform .1s ease-out; }
-  .dn-opt:active { transform: scale(.985); }
+  .dn-list { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--rule); }
+  .dn-list li { border-bottom: 1px solid var(--rule); }
+  .dn-opt { display: flex; align-items: center; gap: 16px; width: 100%; padding: 16px 2px 16px 0; border: 0; background: none; text-align: left; cursor: pointer; }
+  .dn-opt:focus-visible { outline-offset: -2px; border-radius: 12px; }
+  .dn-opt:active .txt, .dn-opt:active .mark { transform: scale(.985); }
+  .dn-opt .txt, .dn-opt .mark { transition: transform .1s ease-out; }
+  /* each fund's mark: the stations' logos on white tiles, the record, Ron in the flower, the ministry's globe */
+  .dn-opt .mark { flex: none; display: block; width: 48px; height: 48px; }
+  .dn-opt .mark img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .dn-opt .mark svg { width: 100%; height: 100%; }
+  .dn-opt .mk-logo, .dn-opt .mk-globe { overflow: hidden; border-radius: 13px; background: #fff; box-shadow: inset 0 0 0 1px rgba(36, 34, 34, .1); }
+  .dn-opt .mk-logo img { mix-blend-mode: multiply; }                                  /* the logos' white squares melt into the tile */
+  .dn-opt .mk-globe img { width: 76%; height: 76%; margin: 12%; object-fit: cover; object-position: 0 50%; }
+  .dn-opt .mk-face img { clip-path: url(#dn-bloom); }
   .dn-opt .txt { flex: 1; min-width: 0; }
   .dn-opt b { display: block; font-size: 1.0625rem; font-weight: 600; line-height: 1.3; letter-spacing: -.015em; }
   .dn-opt small { display: block; margin-top: 3px; font-size: .875rem; line-height: 1.4; color: #5d5b5a; text-wrap: pretty; }
-  .dn-opt svg { flex: none; width: 32px; height: 32px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; transition: transform .25s cubic-bezier(.2, .8, .2, 1); }
+  .dn-opt > svg { flex: none; width: 32px; height: 32px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; transition: transform .25s cubic-bezier(.2, .8, .2, 1); }
 
   /* step two: the gift */
   .dn-form { display: grid; gap: 22px; }
@@ -132,8 +148,8 @@
 
   @media (hover: hover) {
     .dn-round:hover { background: #dcdcd9; }
-    .dn-opt:hover { background: #dfdfdc; }
-    .dn-opt:hover svg { transform: translateX(4px); }
+    .dn-opt:hover > svg { transform: translateX(4px); }
+    .dn-opt:hover b { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; text-decoration-color: rgba(36, 34, 34, .35); }
     .dn-amts label:hover input:not(:checked) + span { background: var(--band); }
     .dn-other input:hover:not(:focus) { background: rgba(36, 34, 34, .07); }
     .dn-go:hover { opacity: .88; }
@@ -149,8 +165,9 @@
     .dn-head { padding: 22px 16px 16px 20px; }
     .dn-title { font-size: 1.5rem; }
     .dn-body { padding: 2px 20px 20px; }
-    .dn-opt { gap: 14px; padding: 14px 14px 14px 16px; }
-    .dn-opt svg { width: 28px; height: 28px; }
+    .dn-opt { gap: 14px; padding: 14px 0; }
+    .dn-opt .mark { width: 44px; height: 44px; }
+    .dn-opt > svg { width: 28px; height: 28px; }
     .dn-who { grid-template-columns: 1fr; }
     .dn-legal { padding: 14px 20px calc(18px + env(safe-area-inset-bottom)); }
     /* the whole sheet scrolls, the fine print last, with the title held at the top */
@@ -160,7 +177,7 @@
   }
   @media (prefers-reduced-motion: reduce) {
     .dn[open], .dn::backdrop, .dn.closing, .dn.closing::backdrop, .dn-step { animation: none; }
-    .dn-body.sizing, .dn-freq::before, .dn-opt svg, .dn-f > span { transition: none; }
+    .dn-body.sizing, .dn-freq::before, .dn-opt > svg, .dn-opt .txt, .dn-opt .mark, .dn-f > span { transition: none; }
   }`;
 
   const LEGAL = 'Community Net Vision, Inc. is a <b>501(c)(3)</b> not-for-profit ministry. Gifts are tax-deductible to the extent allowed by U.S. federal and state tax laws, and a receipt is emailed for your records. Payments are processed securely by Stripe; we never see or store your card number. Prefer to give by check? Make it payable to Community Net Vision, Inc. and mail it to P.O. Box 222, Hernando, Florida 34441.';
@@ -170,7 +187,7 @@
   function build() {
     const style = document.createElement('style'); style.textContent = css; document.head.append(style);
     dlg = document.createElement('dialog'); dlg.className = 'dn'; dlg.setAttribute('aria-labelledby', 'dn-title');
-    dlg.innerHTML = `<div class="dn-head">
+    dlg.innerHTML = `${BLOOM}<div class="dn-head">
         <button class="dn-round dn-back" type="button" aria-label="Back to all funds" hidden>${BACK}</button>
         <h2 class="dn-title" id="dn-title" tabindex="-1">Donate to <span class="to">…</span></h2>
         <button class="dn-round dn-close" type="button" aria-label="Close">${CLOSE}</button>
@@ -211,7 +228,7 @@
     const ul = document.createElement('ul'); ul.className = 'dn-list';
     FUNDS.forEach(f => {
       const li = document.createElement('li');
-      li.innerHTML = `<button class="dn-opt" type="button"><span class="txt"><b></b><small></small></span>${ARROW}</button>`;
+      li.innerHTML = `<button class="dn-opt" type="button">${badge(f)}<span class="txt"><b></b><small></small></span>${ARROW}</button>`;
       li.querySelector('b').textContent = f.name; li.querySelector('small').textContent = nb(f.desc);
       li.firstChild.addEventListener('click', () => { fund = f; show('give'); });
       ul.append(li);
