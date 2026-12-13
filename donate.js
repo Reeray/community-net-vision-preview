@@ -21,6 +21,8 @@
   const ARROW = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 16h21M18 8l8 8-8 8"/></svg>';
   const BACK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>';
   const CLOSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+  // bank icon: UIX Icons Sharp by MD Rakib Shekh, see github.com/mdrakibshekh/uix-icons/blob/main/LICENSE
+  const BANK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="square" stroke-miterlimit="3.5" stroke-width="1.5" d="m3 8.5l9-5l9 5ZM6 11v7m4-7v7m4-7v7m4-7v7M3.5 20.5h17"/></svg>';
   const HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5-8-11.2A4.8 4.8 0 0 1 12 6.6a4.8 4.8 0 0 1 8 3.2C20 16 12 21 12 21z"/></svg>';
 
   const css = `
@@ -123,7 +125,9 @@
   .dn-done .row button.main { background: var(--ink); color: #fff; }
 
   /* the small print, under every step */
-  .dn-legal { flex: none; margin: 0; padding: 16px 28px 22px; border-top: 1px solid var(--rule); font-size: .75rem; line-height: 1.5; color: var(--mute); text-wrap: pretty; }
+  .dn-legal { flex: none; display: flex; align-items: flex-start; gap: 14px; padding: 16px 28px 22px; border-top: 1px solid var(--rule); color: var(--mute); }
+  .dn-legal svg { flex: none; width: 28px; height: 28px; margin-top: 1px; }       /* a bank: the ministry as a registered charity */
+  .dn-legal p { margin: 0; font-size: .75rem; line-height: 1.5; text-wrap: pretty; }
   .dn-legal b { font-weight: 600; }
 
   @media (hover: hover) {
@@ -172,7 +176,7 @@
         <button class="dn-round dn-close" type="button" aria-label="Close">${CLOSE}</button>
       </div>
       <div class="dn-body"></div>
-      <p class="dn-legal">${nb(LEGAL)}</p>`;
+      <div class="dn-legal">${BANK}<p>${nb(LEGAL)}</p></div>`;
     document.body.append(dlg);
     title = dlg.querySelector('.dn-title .to'); back = dlg.querySelector('.dn-back'); body = dlg.querySelector('.dn-body');
     back.addEventListener('click', () => show('list', true));
