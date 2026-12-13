@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Volunteer | Christian Music Preservation | Community Net Vision</title>
+<style>
+  @font-face { font-family: "Inter"; font-style: normal; font-weight: 100 900; font-display: swap; src: url(assets/fonts/inter-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: "Inter"; font-style: normal; font-weight: 100 900; font-display: swap; src: url(assets/fonts/inter-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  @font-face { font-family: "Newsreader"; font-style: italic; font-weight: 200 800; font-display: swap; src: url(assets/fonts/newsreader-italic-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: "Newsreader"; font-style: italic; font-weight: 200 800; font-display: swap; src: url(assets/fonts/newsreader-italic-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+</style>
+<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  /* the home page's system: warm cream paper, Inter, a 908-wide column at 1728 scaled by --k, the Mission & Vision
+     layout (title left, content right), line fields that lift their labels, and pill chips */
+  :root {
+    --ink: #242222;
+    --paper: #f8f7f5;
+    --mute: #7c7c7b;
+    --band: #e8e8e6;
+    --rule: rgba(36, 34, 34, .14);
+    --font: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --k: clamp(.72px, calc(100vw / 1728), 1.2px);
+    --col: min(calc(1040 * var(--k)), calc(100vw - 40px));          /* a little wider than the home page's 908, for the form */
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; font: 400 1.0625rem/1.5 var(--font); font-optical-sizing: auto; color: var(--ink); background: var(--paper); -webkit-font-smoothing: antialiased; }
+  button, select { font: inherit; color: inherit; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+  svg { display: block; }
+  .vh { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  /* ---- navi island and Donate, as on the home page ---- */
+  .island { position: fixed; z-index: 20; top: clamp(12px, 1.56vw, 27px); left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 2px; height: 60px; padding: 0 10px 0 24px; border-radius: 999px; white-space: nowrap;
+    background: rgba(232, 232, 230, .72); -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .55), 0 1px 2px rgba(36, 34, 34, .05), 0 12px 32px rgba(36, 34, 34, .08); }
+  .island a { padding: 10px 14px; border-radius: 999px; font-size: .9375rem; font-weight: 500; letter-spacing: -.005em; text-decoration: none; transition: transform .1s ease-out; }
+  .island a:hover { background: rgba(36, 34, 34, .07); }
+  .island a:active { transform: scale(.97); }
+  .island .home { padding-left: 0; margin-right: 12px; font-weight: 650; letter-spacing: -.015em; }
+  .island .home:hover { background: none; }
+  .donate { position: fixed; z-index: 20; top: calc(clamp(12px, 1.56vw, 27px) + 6px); right: clamp(12px, 1.56vw, 27px); display: inline-flex; align-items: center; height: 48px; padding: 0 24px; border-radius: 999px;
+    background: var(--ink); color: #fff; font-size: .9375rem; font-weight: 600; letter-spacing: -.005em; text-decoration: none; transition: transform .1s ease-out;
+    box-shadow: 0 1px 2px rgba(36, 34, 34, .08), 0 12px 32px rgba(36, 34, 34, .1); }
+  .donate .ico { width: 1.35em; height: 1.35em; margin: 0 8px 0 -4px; flex: none; }
+  .donate:hover { background: #3a3737; }
+  .donate:active { transform: scale(.97); }
+
+  /* ---- the opening: the title on the left; what it is, and who is already doing it, on the right ---- */
+  main { width: var(--col); margin: 0 auto; padding: max(156px, calc(236 * var(--k))) 0 max(96px, calc(160 * var(--k))); }
+  .vm { display: grid; grid-template-columns: minmax(0, 305fr) minmax(0, 403fr); grid-template-areas: "title story"; column-gap: calc(var(--col) * 200 / 908); }
+  .kicker { margin: 0 0 max(16px, calc(22 * var(--k))); font-size: .875rem; font-weight: 500; line-height: 1.2; color: var(--mute); }
+  .kicker .cross { display: inline-block; width: 1.2em; height: 1.2em; margin-right: .25em; vertical-align: -.24em; }
+  h1 { margin: 0; font-size: max(3rem, calc(88 * var(--k))); font-weight: 700; line-height: .98; letter-spacing: -.04em; }
+  .story { grid-area: story; align-self: end; }
+  .lede { margin: 0; font-size: max(1.125rem, calc(22 * var(--k))); line-height: 1.4; letter-spacing: -.012em; text-wrap: pretty; }
+  .lede + p { margin: 1em 0 0; font-size: 1rem; line-height: 1.5; color: #5d5b5a; text-wrap: pretty; }
+  .crew { display: flex; align-items: center; gap: 14px; margin-top: max(24px, calc(32 * var(--k))); }
+  .faces { display: flex; flex: none; }
+  .faces img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 3px var(--paper); }
+  .faces img + img { margin-left: -10px; }
+  .crew p { margin: 0; font-size: .875rem; line-height: 1.35; color: var(--mute); text-wrap: pretty; }
+  .crew a { color: var(--ink); text-decoration-color: var(--rule); text-decoration-thickness: 1px; text-underline-offset: .2em; }
+  .crew a:hover { text-decoration-color: currentColor; }
+
+  /* ---- the application: four steps in order, each in the Mission & Vision layout ---- */
+  .apply { margin-top: max(72px, calc(140 * var(--k))); }
+  .step { padding: max(36px, calc(52 * var(--k))) 0; border-top: 1px solid var(--rule); }
+  .step, .send { grid-template-columns: minmax(0, 340fr) minmax(0, 640fr); column-gap: calc(var(--col) * 60 / 1040); }   /* the answers get the room */
+  .step-head { grid-area: title; }
+  .step h2 { display: flex; align-items: baseline; gap: 12px; margin: 0; font-size: max(1.375rem, calc(28 * var(--k))); font-weight: 600; line-height: 1.15; letter-spacing: -.025em; text-wrap: balance; }
+  .step h2 .n { flex: none; display: inline-grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--ink); color: #fff; font-size: .8125rem; font-weight: 600; letter-spacing: 0; font-variant-numeric: tabular-nums; transform: translateY(-.18em); }
+  .step-head p { margin: 10px 0 0 calc(1.6rem + 12px); font-size: .9375rem; line-height: 1.45; color: var(--mute); text-wrap: pretty; }
+  .step-body { grid-area: story; min-width: 0; }
+
+  /* roles: three groups of pills; each shows a plus, and a tick once chosen */
+  .group { min-width: 0; margin: 0; padding: 0; border: 0; }
+  .group + .group, .step-body > .group:first-child + .group { margin-top: max(26px, calc(32 * var(--k))); }
+  .group legend { margin-bottom: 12px; padding: 0; font-size: .875rem; font-weight: 500; color: var(--mute); }
+  .group legend b { font-weight: 600; color: var(--ink); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips label { position: relative; display: block; max-width: 100%; }
+  .chips input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .chips span { display: inline-flex; align-items: center; gap: 7px; min-height: 38px; padding: 8px 16px 8px 12px; border-radius: 19px; box-shadow: inset 0 0 0 1px rgba(36, 34, 34, .2); font-size: .9375rem; font-weight: 500; line-height: 1.3; letter-spacing: -.005em; transition: background-color .2s ease, color .2s ease, box-shadow .2s ease; }
+  .chips svg { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; color: rgba(36, 34, 34, .42); transition: color .2s ease; }
+  .chips .tick { display: none; }
+  .chips input:checked + span { background: var(--ink); color: #fff; box-shadow: none; }
+  .chips input:checked + span svg { color: #fff; }
+  .chips input:checked + span .plus { display: none; }
+  .chips input:checked + span .tick { display: inline; }
+  .chips input:focus-visible + span { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .chips.solo span { padding-left: 16px; }                                       /* one of a few: no plus */
+  .other { margin-top: max(22px, calc(28 * var(--k))); }
+
+  /* fields: a line to write on; the label sits on it and lifts up out of the way */
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: max(20px, calc(26 * var(--k))) max(16px, calc(24 * var(--k))); }
+  .f { position: relative; display: block; padding-top: 20px; }
+  .f input, .f textarea, .f select { display: block; width: 100%; margin: 0; padding: 6px 0 10px; border: 0; border-bottom: 1px solid rgba(36, 34, 34, .26); border-radius: 0; background: none; font: inherit; font-size: 1rem; line-height: 1.5; color: var(--ink); outline: none; transition: border-color .2s ease, box-shadow .2s ease; }
+  .f select { height: 41px; padding-right: 28px; appearance: none; -webkit-appearance: none; cursor: pointer;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6' fill='none' stroke='%237c7c7b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right 0 center / 18px no-repeat; }
+  .f select:not(.filled) { color: transparent; }
+  .f select option { color: var(--ink); }
+  .f > span { position: absolute; left: 0; top: 26px; font-size: 1rem; line-height: 1.5; color: var(--mute); pointer-events: none; transform-origin: 0 0; transition: transform .2s cubic-bezier(.2, .8, .2, 1); }
+  .f > span i { font-style: normal; }
+  .f :is(input, textarea):is(:focus, :not(:placeholder-shown)) + span, .f select:is(:focus, .filled) + span { transform: translateY(-25px) scale(.82); }
+  .f :is(input, select):focus { border-bottom-color: var(--ink); box-shadow: 0 1px 0 var(--ink); }
+  .f [aria-invalid="true"] { border-bottom-color: #b3261e; }
+  /* the longer answer: a light filled box; its label shrinks into the top-left corner and the writing starts below it */
+  .f.box { padding-top: 0; }
+  .f.box textarea { min-height: 10em; padding: 16px 18px; border: 0; border-radius: 16px; background: rgba(36, 34, 34, .05); resize: none; field-sizing: content; transition: background-color .2s ease, box-shadow .2s ease, padding-top .2s cubic-bezier(.2, .8, .2, 1); }
+  .f.box textarea:is(:focus, :not(:placeholder-shown)) { padding-top: 38px; }
+  .f.box > span { left: 18px; right: 18px; top: 16px; }
+  .f.box textarea:is(:focus, :not(:placeholder-shown)) + span { transform: translateY(-4px) scale(.82); }
+  .f.box textarea:focus { background: rgba(36, 34, 34, .035); box-shadow: inset 0 0 0 1.5px var(--ink); }
+  .err { display: block; margin-top: 8px; font-size: .8125rem; line-height: 1.35; color: #b3261e; }
+  .opt { display: flex; align-items: flex-start; gap: 10px; line-height: 22px; width: max-content; max-width: 100%; font-size: .9375rem; color: #5d5b5a; cursor: pointer; }
+  .opt input { flex: none; width: 18px; height: 18px; margin: 2px 0 0; border-radius: 5px; appearance: none; -webkit-appearance: none; box-shadow: inset 0 0 0 1.5px rgba(36, 34, 34, .32); background: center / 12px no-repeat; cursor: pointer; transition: background-color .15s ease, box-shadow .15s ease; }
+  .opt input:checked { background-color: var(--ink); box-shadow: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2 5 8.6l4.5-5' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+  .opt input:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .reach { margin-top: max(30px, calc(36 * var(--k))); }
+
+  /* sending */
+  .send { padding-top: max(36px, calc(52 * var(--k))); border-top: 1px solid var(--rule); }
+  .send .step-body { display: grid; justify-items: start; gap: 24px; }
+  .btn { display: inline-flex; align-items: center; height: 52px; padding: 0 28px; border: 0; border-radius: 999px; background: var(--ink); color: #fff; font: inherit; font-size: 1rem; font-weight: 600; letter-spacing: -.01em; text-decoration: none; cursor: pointer; transition: transform .1s ease-out, opacity .2s ease; }
+  .btn:active { transform: scale(.97); }
+  .send .fine { margin: -8px 0 0; font-size: .8125rem; line-height: 1.45; color: var(--mute); text-wrap: pretty; }
+  .sent { margin-top: max(72px, calc(140 * var(--k))); padding: max(36px, calc(52 * var(--k))) 0 0; border-top: 1px solid var(--rule); }
+  .sent:focus { outline: none; }
+  .sent h2 { margin: 0 0 .45em; font-size: max(1.75rem, calc(40 * var(--k))); font-weight: 700; line-height: 1.1; letter-spacing: -.03em; }
+  .sent p { margin: 0; font-size: 1rem; line-height: 1.5; color: #5d5b5a; text-wrap: pretty; }
+  .sent .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+  .sent .btn { height: 46px; padding: 0 24px; font-size: .9375rem; }
+  .sent .btn.soft { background: var(--band); color: var(--ink); }
+
+  .foot { padding: 26px 20px 30px; border-top: 1px solid var(--rule); text-align: center; }
+  .foot p { margin: 0; font-size: .875rem; line-height: 1.45; color: var(--mute); text-wrap: pretty; }
+  .foot .nw { white-space: nowrap; }
+
+  @media (hover: hover) {
+    .btn:hover { opacity: .86; }
+    .chips label:hover input:not(:checked) + span { background: var(--band); }
+    .opt:hover input:not(:checked) { box-shadow: inset 0 0 0 1.5px rgba(36, 34, 34, .55); }
+    .f.box textarea:hover:not(:focus) { background: rgba(36, 34, 34, .07); }
+  }
+  @media (max-width: 760px) {
+    .island { left: clamp(12px, 1.56vw, 27px); transform: none; padding: 0 8px 0 20px; }
+    .island a:not(.home) { display: none; }
+    .island .home { margin-right: 0; }
+    main { padding-top: 136px; }
+    .vm { grid-template-columns: minmax(0, 1fr); grid-template-areas: "title" "story"; row-gap: 22px; }
+    .step-head p { margin-left: calc(1.6rem + 12px); }
+    .grid { grid-template-columns: minmax(0, 1fr); }
+    .send { row-gap: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .island a, .donate, .btn, .chips span, .chips svg, .opt input, .f input, .f textarea, .f select, .f > span, .f.box textarea { transition: none; }
+  }
+  @media (prefers-reduced-transparency: reduce) { .island { background: #ebeae7; -webkit-backdrop-filter: none; backdrop-filter: none; } }
+  @media (prefers-contrast: more) { .island { background: var(--paper); box-shadow: inset 0 0 0 2px var(--ink); } .kicker { color: var(--ink); } }
+</style>
+</head>
+<body>
+
+<nav class="island" aria-label="Main">
+  <a class="home" href="home.html">Community Net Vision</a>
+  <a href="home.html#listen">Listen</a>
+  <a href="home.html#preservation">Preservation</a>
+  <a href="home.html#team">Team</a>
+  <a href="home.html#connect">Connect</a>
+</nav>
+<!-- giving icon: Material Symbols Light by Google, Apache 2.0 -->
+<a class="donate" href="#give"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.385 19.583v-6.737h2.08q.137 0 .283.028t.283.078l6.021 2.21q.446.163.736.536q.289.373.289.839q0 .275-.18.446t-.443.17h-1.202q-.51 0-.995-.06t-.951-.226l-1.792-.644l-.287.744l1.964.675q.472.16.976.22q.504.061 1.021.061h5.158q.685 0 1.17.45T21 19.5l-6.994 2.308zm-4 1.417v-8.154h3V21z"/><path class="heart-red" fill="#e0283f" d="M15.692 12.385l-3.765-3.608q-.66-.635-1.101-1.422q-.442-.788-.442-1.709q0-1.106.77-1.876T13.032 3q.819 0 1.49.443t1.171 1.076q.5-.633 1.172-1.076q.67-.443 1.49-.443q1.106 0 1.876.77T21 5.646q0 .921-.438 1.709t-1.099 1.422z"/></svg>Donate</a>
+
+<main>
+  <header class="vm">
+    <div>
+      <p class="kicker"><svg class="cross" viewBox="0 0 24 24" aria-hidden="true"><!-- cross icon: andrsrxn/icons by Andrés Raxón, see github.com/andrsrxn/icons --><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4.93 8.5h14.14m-7.02 13v-19"/></svg>Christian Music Preservation</p>
+      <h1>Volunteer<br>to help</h1>
+    </div>
+    <div class="story">
+      <p class="lede">Help us preserve the soundtrack of faith for future generations.</p>
+      <p>Volunteers have already copied more than 50,000 tracks from CD and scanned the album art that belongs with them. Most of the work can be done from anywhere, a few hours at a time.</p>
+      <div class="crew"><div class="faces" aria-hidden="true"><img src="assets/team/ron-maxwell.jpg" alt="" loading="lazy" decoding="async"><img src="assets/team/pei-pei-khoo.jpg" alt="" loading="lazy" decoding="async"><img src="assets/team/phil-stockdale.jpg" alt="" loading="lazy" decoding="async"><img src="assets/team/christian-szostak.jpg" alt="" loading="lazy" decoding="async"><img src="assets/team/kate-bruington.jpg" alt="" loading="lazy" decoding="async"><img src="assets/team/jet-cheng.jpg" alt="" loading="lazy" decoding="async"></div><p>Join the <a href="home.html#team">volunteer team</a>, serving from the U.S., the UK and Malaysia.</p></div>
+    </div>
+  </header>
+
+  <form class="apply" novalidate>
+    <section class="step vm" aria-labelledby="s1">
+      <div class="step-head"><h2 id="s1"><span class="n">1</span>How would you like to help?</h2><p>Choose as many as you like.</p></div>
+      <div class="step-body">
+        <fieldset class="group">
+          <legend><b>Remote</b>, from anywhere</legend>
+          <div class="chips">
+            <label><input type="checkbox" name="role" value="Organizing music details (metadata)"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path class="plus" d="M12 6v12M6 12h12"/><path class="tick" d="M6 12.5l4 4 8-9"/></svg>Organizing music details (metadata)</span></label>
+            <label><input type="checkbox" name="role" value="Researching artist and label history"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path class="plus" d="M12 6v12M6 12h12"/><path class="tick" d="M6 12.5l4 4 8-9"/></svg>Researching artist and label history</span></label>
+            <label><input type="checkbox" name="role" value="Audio cleanup and processing"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path class="plus" d="M12 6v12M6 12h12"/><path class="tick" d="M6 12.5l4 4 8-9"/></svg>Audio cleanup and processing</span></label>
+            <label><input type="checkbox" name="role" value="Website and technical support"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path class="plus" d="M12 6v12M6 12h12"/><path class="tick" d="M6 12.5l4 4 8-9"/></svg>Website and technical support</span></label>
+            <label><input type="checkbox" name="role" value="Admin and scheduling"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path class="plus" d="M12 6v12M6 12h12"/><path class="tick" d="M6 12.5l4 4 8-9"/></svg>Admin and scheduling</span></label>
+            <label><input type="checkbox" name="role" value="Playlist and theme curation"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path class="plus" d="M12 6v12M6 12h12"/><path class="tick" d="M6 12.5l4 4 8-9"/></svg>Playlist and theme curation</span></label>
+            <label><input type="checkbox" name="role" value="Fundraising and donor development"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path class="plus" d="M12 6v12M6 12h12"/><path class="tick" d="M6 12.5l4 4 8-9"/></svg>Fundraising and donor development</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="group">
+          <legend><b>Professional</b> support</legend>
+          <div class="chips">
+            <label><input type="checkbox" name="role" value="Legal and licensing guidance" data-role="legal"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path class="plus" d="M12 6v12M6 12h12"/><path class="tick" d="M6 12.5l4 4 8-9"/></svg>Legal and licensing guidance</span></label>
+            <label><input type="checkbox" name="role" value="Nonprofit or music business consulting"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path class="plus" d="M12 6v12M6 12h12"/><path class="tick" d="M6 12.5l4 4 8-9"/></svg>Nonprofit or music business consulting</span></label>
+            <label><input type="checkbox" name="role" value="Marketing and communications"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path class="plus" d="M12 6v12M6 12h12"/><path class="tick" d="M6 12.5l4 4 8-9"/></svg>Marketing and communications</span></label>
+            <label><input type="checkbox" name="role" value="Grant writing"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path class="plus" d="M12 6v12M6 12h12"/><path class="tick" d="M6 12.5l4 4 8-9"/></svg>Grant writing</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="group">
+          <legend><b>Hands-on</b>, local and in person</legend>
+          <div class="chips">
+            <label><input type="checkbox" name="role" value="Scanning album covers and inserts"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path class="plus" d="M12 6v12M6 12h12"/><path class="tick" d="M6 12.5l4 4 8-9"/></svg>Scanning album covers and inserts</span></label>
+            <label><input type="checkbox" name="role" value="Digitizing CDs, vinyl and cassettes"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path class="plus" d="M12 6v12M6 12h12"/><path class="tick" d="M6 12.5l4 4 8-9"/></svg>Digitizing CDs, vinyl and cassettes</span></label>
+            <label><input type="checkbox" name="role" value="Inventory and cataloging"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path class="plus" d="M12 6v12M6 12h12"/><path class="tick" d="M6 12.5l4 4 8-9"/></svg>Inventory and cataloging</span></label>
+            <label><input type="checkbox" name="role" value="Packing, shipping and storing media"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path class="plus" d="M12 6v12M6 12h12"/><path class="tick" d="M6 12.5l4 4 8-9"/></svg>Packing, shipping and storing media</span></label>
+            <label><input type="checkbox" name="role" value="Events and outreach"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path class="plus" d="M12 6v12M6 12h12"/><path class="tick" d="M6 12.5l4 4 8-9"/></svg>Events and outreach</span></label>
+          </div>
+        </fieldset>
+        <label class="f other"><input name="other" placeholder=" "><span>Something else? Tell us</span></label>
+      </div>
+    </section>
+
+    <section class="step vm" aria-labelledby="s2">
+      <div class="step-head"><h2 id="s2"><span class="n">2</span>How much time can you offer?</h2></div>
+      <div class="step-body">
+        <fieldset class="group" id="time">
+          <legend class="vh">How much time can you offer? Required.</legend>
+          <div class="chips solo">
+            <label><input type="radio" name="time" value="A few hours a month"><span>A few hours a month</span></label>
+            <label><input type="radio" name="time" value="A few hours a week"><span>A few hours a week</span></label>
+            <label><input type="radio" name="time" value="Flexible"><span>I’m flexible, let’s talk</span></label>
+          </div>
+        </fieldset>
+      </div>
+    </section>
+
+    <section class="step vm" aria-labelledby="s3">
+      <div class="step-head"><h2 id="s3"><span class="n">3</span>Tell us about yourself</h2><p>What draws you to this work, and anything else you’d like us to know.</p></div>
+      <div class="step-body">
+        <label class="f box"><textarea name="about" rows="4" placeholder=" "></textarea><span>A little about you and why you’d like to help</span></label>
+      </div>
+    </section>
+
+    <section class="step vm" aria-labelledby="s4">
+      <div class="step-head"><h2 id="s4"><span class="n">4</span>How can we reach you?</h2></div>
+      <div class="step-body">
+        <div class="grid">
+          <label class="f"><input name="first" autocomplete="given-name" required placeholder=" "><span>First name<i aria-hidden="true">*</i></span></label>
+          <label class="f"><input name="last" autocomplete="family-name" required placeholder=" "><span>Last name<i aria-hidden="true">*</i></span></label>
+          <label class="f"><input name="email" type="email" autocomplete="email" required placeholder=" "><span>Email<i aria-hidden="true">*</i></span></label>
+          <label class="f"><input name="phone" type="tel" autocomplete="tel" placeholder=" "><span>Phone</span></label>
+          <label class="f"><input name="city" autocomplete="address-level2" placeholder=" "><span>City</span></label>
+          <label class="f"><select name="state" autocomplete="address-level1">
+              <option value=""></option>
+              <option>Alabama</option>
+              <option>Alaska</option>
+              <option>American Samoa</option>
+              <option>Arizona</option>
+              <option>Arkansas</option>
+              <option>California</option>
+              <option>Colorado</option>
+              <option>Connecticut</option>
+              <option>Delaware</option>
+              <option>District of Columbia</option>
+              <option>Florida</option>
+              <option>Georgia</option>
+              <option>Guam</option>
+              <option>Hawaii</option>
+              <option>Idaho</option>
+              <option>Illinois</option>
+              <option>Indiana</option>
+              <option>Iowa</option>
+              <option>Kansas</option>
+              <option>Kentucky</option>
+              <option>Louisiana</option>
+              <option>Maine</option>
+              <option>Maryland</option>
+              <option>Massachusetts</option>
+              <option>Michigan</option>
+              <option>Minnesota</option>
+              <option>Mississippi</option>
+              <option>Missouri</option>
+              <option>Montana</option>
+              <option>Nebraska</option>
+              <option>Nevada</option>
+              <option>New Hampshire</option>
+              <option>New Jersey</option>
+              <option>New Mexico</option>
+              <option>New York</option>
+              <option>North Carolina</option>
+              <option>North Dakota</option>
+              <option>Northern Mariana Islands</option>
+              <option>Ohio</option>
+              <option>Oklahoma</option>
+              <option>Oregon</option>
+              <option>Pennsylvania</option>
+              <option>Puerto Rico</option>
+              <option>Rhode Island</option>
+              <option>South Carolina</option>
+              <option>South Dakota</option>
+              <option>Tennessee</option>
+              <option>Texas</option>
+              <option>Utah</option>
+              <option>U.S. Virgin Islands</option>
+              <option>Vermont</option>
+              <option>Virginia</option>
+              <option>Washington</option>
+              <option>West Virginia</option>
+              <option>Wisconsin</option>
+              <option>Wyoming</option>
+              <option>Armed Forces Americas</option>
+              <option>Armed Forces Europe</option>
+              <option>Armed Forces Pacific</option>
+              <option>Outside the U.S.</option>
+            </select><span>State</span></label>
+        </div>
+        <fieldset class="group reach">
+          <legend>Best way to reach you</legend>
+          <div class="chips solo">
+            <label><input type="radio" name="contact" value="Email" checked><span>Email</span></label>
+            <label><input type="radio" name="contact" value="Phone"><span>Phone call</span></label>
+            <label><input type="radio" name="contact" value="Text"><span>Text message</span></label>
+          </div>
+        </fieldset>
+      </div>
+    </section>
+
+    <div class="send vm">
+      <div class="step-body">
+        <label class="opt"><input type="checkbox" name="news" checked><span>Send me email updates about the project</span></label>
+        <button class="btn" type="submit">Send application</button>
+        <p class="fine">We use your details only to arrange volunteering, and never share them.</p>
+      </div>
+    </div>
+  </form>
+</main>
+
+<footer class="foot">
+  <p>© 2024–2026 Community Net Vision, Inc., a <span class="nw">501(c)(3)</span> not-for-profit ministry</p>
+</footer>
+
+<script>
+/* The application. It checks itself (a note under each field that needs it, in plain words) and, sent, steps aside
+   for a thank-you. ?role=legal (from the home page's legal tile) ticks that role. A prototype: nothing leaves the page
+   yet; wire the submit to the ministry's form service. */
+(() => {
+  const form = document.querySelector('.apply'); if (!form) return;
+  const nb = t => t.replace(/ (\S+)$/, ' $1');
+  const role = new URLSearchParams(location.search).get('role');
+  if (role) { const r = form.querySelector(`[data-role="${role}"]`); if (r) r.checked = true; }
+  const state = form.state;
+  state.addEventListener('change', () => state.classList.toggle('filled', !!state.value));
+
+  const NOTES = { first: 'Add your first name.', last: 'Add your last name.', email: 'Add an email address we can reply to.', time: 'Choose how much time you can offer.' };
+  function note(name, bad, after) {
+    const id = name + '-note'; let el = document.getElementById(id);
+    if (!bad) { el && el.remove(); return true; }
+    if (!el) { el = document.createElement('small'); el.className = 'err'; el.id = id; after.after(el); }
+    el.textContent = nb(bad); return false;
+  }
+  function field(f) {
+    const bad = !f.value.trim() ? NOTES[f.name] : f.type === 'email' && !f.validity.valid ? 'That email address looks incomplete.' : '';
+    f.setAttribute('aria-invalid', bad ? 'true' : 'false');
+    if (bad) f.setAttribute('aria-describedby', f.name + '-note'); else f.removeAttribute('aria-describedby');
+    return note(f.name, bad, f);
+  }
+  const group = document.getElementById('time');
+  const time = () => note('time', form.querySelector('[name=time]:checked') ? '' : NOTES.time, group.querySelector('.chips'));
+  const fields = [form.first, form.last, form.email];
+  fields.forEach(f => f.addEventListener('blur', () => { if (f.value || f.getAttribute('aria-invalid')) field(f); }));
+  fields.forEach(f => f.addEventListener('input', () => { if (f.getAttribute('aria-invalid') === 'true') field(f); }));
+  form.addEventListener('change', e => { if (e.target.name === 'time') time(); });
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const okTime = time(), bad = fields.filter(f => !field(f));
+    if (!okTime) { const r = form.querySelector('[name=time]'); r.focus({ preventScroll: true }); group.scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
+    if (bad.length) { bad[0].focus(); return; }
+    const d = new FormData(form), roles = d.getAll('role'), sent = document.createElement('section');
+    sent.className = 'sent'; sent.setAttribute('role', 'status'); sent.tabIndex = -1;
+    sent.innerHTML = '<h2></h2><p></p><div class="links"><a class="btn" href="home.html">Back to the home page</a><a class="btn soft" href="home.html#listen">Listen while you wait</a></div>';
+    sent.querySelector('h2').textContent = `Thank you, ${d.get('first').trim()}.`;
+    const how = { Email: 'email at ' + d.get('email').trim(), Phone: 'phone', Text: 'text message' }[d.get('contact')];
+    sent.querySelector('p').textContent = nb(`Your application is in. Someone from the team will read it and be in touch by ${how}.`);
+    form.replaceWith(sent); sent.focus({ preventScroll: true });
+    sent.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  });
+})();
+</script>
+<script src="donate.js"></script>
+<script>
+/* No widows: the last two words of a paragraph, a small heading or a pill are joined, so a word never sits alone. */
+(() => {
+  document.querySelectorAll('main p:not(.kicker), footer p, .step h2, .chips span, .opt > span').forEach(el => {
+    const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nodes = [];
+    while (walk.nextNode()) nodes.push(walk.currentNode);
+    for (let i = nodes.length - 1; i >= 0; i--) {
+      const t = nodes[i].data, end = t.replace(/\s+$/, '');
+      if (!end.trim()) continue;
+      const j = end.search(/\s+\S+$/);
+      if (j >= 0) nodes[i].data = end.slice(0, j) + ' ' + end.slice(j).trimStart() + t.slice(end.length);
+      return;
+    }
+  });
+})();
+</script>
+</body>
+</html>
