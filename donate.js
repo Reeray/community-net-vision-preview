@@ -125,8 +125,8 @@
   .dn-done .row button.main { background: var(--ink); color: #fff; }
 
   /* the small print, under every step */
-  .dn-legal { flex: none; display: flex; align-items: flex-start; gap: 14px; padding: 16px 28px 22px; border-top: 1px solid var(--rule); color: var(--mute); }
-  .dn-legal svg { flex: none; width: 28px; height: 28px; margin-top: 1px; }       /* a bank: the ministry as a registered charity */
+  .dn-legal { flex: none; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 16px 28px 22px; border-top: 1px solid var(--rule); color: var(--mute); }
+  .dn-legal svg { flex: none; width: 24px; height: 24px; }       /* a bank: the ministry as a registered charity */
   .dn-legal p { margin: 0; font-size: .75rem; line-height: 1.5; text-wrap: pretty; }
   .dn-legal b { font-weight: 600; }
 
