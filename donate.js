@@ -21,6 +21,8 @@
   const ARROW = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 16h21M18 8l8 8-8 8"/></svg>';
   const BACK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>';
   const CLOSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+  // the giving hand from the Donate button (Material Symbols Light by Google, Apache 2.0), its heart in the red
+  const GIVE = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.385 19.583v-6.737h2.08q.137 0 .283.028t.283.078l6.021 2.21q.446.163.736.536q.289.373.289.839q0 .275-.18.446t-.443.17h-1.202q-.51 0-.995-.06t-.951-.226l-1.792-.644l-.287.744l1.964.675q.472.16.976.22q.504.061 1.021.061h5.158q.685 0 1.17.45T21 19.5l-6.994 2.308zm-4 1.417v-8.154h3V21z"/><path fill="#e0283f" d="M15.692 12.385l-3.765-3.608q-.66-.635-1.101-1.422q-.442-.788-.442-1.709q0-1.106.77-1.876T13.032 3q.819 0 1.49.443t1.171 1.076q.5-.633 1.172-1.076q.67-.443 1.49-.443q1.106 0 1.876.77T21 5.646q0 .921-.438 1.709t-1.099 1.422z"/></svg>';
   const HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5-8-11.2A4.8 4.8 0 0 1 12 6.6a4.8 4.8 0 0 1 8 3.2C20 16 12 21 12 21z"/></svg>';
 
   const css = `
@@ -44,6 +46,7 @@
   .dn-head { display: flex; align-items: flex-start; gap: 12px; padding: 26px 22px 18px 28px; }
   .dn-title { flex: 1; min-width: 0; margin: 0; padding-top: 3px; font-size: 1.75rem; font-weight: 700; line-height: 1.12; letter-spacing: -.03em; text-wrap: balance; }
   .dn-title:focus { outline: none; }
+  .dn-title .ico { display: inline-block; width: 1.1em; height: 1.1em; margin: 0 .22em 0 -.04em; vertical-align: -.17em; }
   .dn-title .to { color: var(--mute); font-weight: 600; }
   .dn-title .to.set { color: inherit; font-weight: inherit; }
   .dn-round { flex: none; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: var(--band); cursor: pointer; transition: background-color .2s ease, transform .1s ease-out; }
@@ -168,7 +171,7 @@
     dlg = document.createElement('dialog'); dlg.className = 'dn'; dlg.setAttribute('aria-labelledby', 'dn-title');
     dlg.innerHTML = `<div class="dn-head">
         <button class="dn-round dn-back" type="button" aria-label="Back to all funds" hidden>${BACK}</button>
-        <h2 class="dn-title" id="dn-title" tabindex="-1">Donate to <span class="to">…</span></h2>
+        <h2 class="dn-title" id="dn-title" tabindex="-1">${GIVE}Donate to <span class="to">…</span></h2>
         <button class="dn-round dn-close" type="button" aria-label="Close">${CLOSE}</button>
       </div>
       <div class="dn-body"></div>
