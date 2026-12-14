@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Christian Life Radio | Community Net Vision</title>
+<style>
+  @font-face { font-family: "Inter"; font-style: normal; font-weight: 100 900; font-display: swap; src: url(assets/fonts/inter-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: "Inter"; font-style: normal; font-weight: 100 900; font-display: swap; src: url(assets/fonts/inter-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  @font-face { font-family: "Newsreader"; font-style: italic; font-weight: 200 800; font-display: swap; src: url(assets/fonts/newsreader-italic-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: "Newsreader"; font-style: italic; font-weight: 200 800; font-display: swap; src: url(assets/fonts/newsreader-italic-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+</style>
+<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  /* the home page's system: warm cream paper, Inter, the Mission & Vision layout (title left, content right),
+     the dark rounded card from the radio. One template for all three stations: ?s=clr, ?s=ccr or ?s=bc */
+  :root {
+    --ink: #242222;
+    --paper: #f8f7f5;
+    --mute: #7c7c7b;
+    --band: #e8e8e6;
+    --rule: rgba(36, 34, 34, .14);
+    --red: #e0283f;
+    --font: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --k: clamp(.72px, calc(100vw / 1728), 1.2px);
+    --col: min(calc(1120 * var(--k)), calc(100vw - 40px));
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; font: 400 1.0625rem/1.5 var(--font); font-optical-sizing: auto; color: var(--ink); background: var(--paper); -webkit-font-smoothing: antialiased; }
+  button { font: inherit; color: inherit; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+  svg { display: block; }
+  .vh { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  /* ---- navi island and Donate, as on the home page ---- */
+  .island { position: fixed; z-index: 20; top: clamp(12px, 1.56vw, 27px); left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 2px; height: 60px; padding: 0 10px 0 24px; border-radius: 999px; white-space: nowrap;
+    background: rgba(232, 232, 230, .72); -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .55), 0 1px 2px rgba(36, 34, 34, .05), 0 12px 32px rgba(36, 34, 34, .08); }
+  .island a { padding: 10px 14px; border-radius: 999px; font-size: .9375rem; font-weight: 500; letter-spacing: -.005em; text-decoration: none; transition: transform .1s ease-out; }
+  .island a:hover { background: rgba(36, 34, 34, .07); }
+  .island a:active { transform: scale(.97); }
+  .island a[aria-current] { background: rgba(36, 34, 34, .07); }
+  .island .home { padding-left: 0; margin-right: 12px; font-weight: 650; letter-spacing: -.015em; }
+  .island .home:hover { background: none; }
+  .donate { position: fixed; z-index: 20; top: calc(clamp(12px, 1.56vw, 27px) + 6px); right: clamp(12px, 1.56vw, 27px); display: inline-flex; align-items: center; height: 48px; padding: 0 24px; border-radius: 999px;
+    background: var(--ink); color: #fff; font-size: .9375rem; font-weight: 600; letter-spacing: -.005em; text-decoration: none; }
+  .donate .ico, .btn .ico { width: 1.35em; height: 1.35em; margin: 0 8px 0 -4px; flex: none; }
+  /* Donate, wherever it appears: on hover a hard, unblurred shadow grows out 4px beneath it while the button stays put
+     (ease-out). Pressed, the button sinks 2px into it, the shadow's lower edge holding still like a floor; fast. */
+  .donate, .btn.give { --soft: 0 0 0 transparent; box-shadow: 0 0 0 rgba(36, 34, 34, 0), var(--soft);
+    transition: translate .22s cubic-bezier(.2, .8, .2, 1), box-shadow .22s cubic-bezier(.2, .8, .2, 1), background-color .2s ease; }
+  .donate { --soft: 0 1px 2px rgba(36, 34, 34, .08), 0 12px 32px rgba(36, 34, 34, .1); }
+  @media (hover: hover) { .donate:hover, .btn.give:hover { box-shadow: 0 4px 0 rgba(36, 34, 34, .2), var(--soft); background: #3a3737; } }
+  .donate:active, .btn.give:active { translate: 0 2px; box-shadow: 0 2px 0 rgba(36, 34, 34, .2), var(--soft); transition-duration: .08s; }
+
+  main { width: var(--col); margin: 0 auto; padding: max(150px, calc(220 * var(--k))) 0 max(96px, calc(150 * var(--k))); }
+  .vm { display: grid; grid-template-columns: minmax(0, 400fr) minmax(0, 660fr); grid-template-areas: "title story"; column-gap: calc(var(--col) * 60 / 1120); }
+  .kicker { margin: 0; font-size: .875rem; font-weight: 500; line-height: 1.2; color: var(--mute); }
+  .kicker .cross { display: inline-block; width: 1.2em; height: 1.2em; margin-right: .25em; vertical-align: -.24em; }
+  .btn { display: inline-flex; align-items: center; height: 48px; padding: 0 24px; border: 0; border-radius: 999px; background: var(--ink); color: #fff; font: inherit; font-size: .9375rem; font-weight: 600; letter-spacing: -.01em; text-decoration: none; cursor: pointer; }
+  .btn.soft { background: var(--band); color: var(--ink); transition: background-color .2s ease; }
+
+  /* ---- the opening: who the station is on the left, what it is playing right now on the right ---- */
+  .top { align-items: stretch; }
+  .who { display: flex; flex-direction: column; justify-content: space-between; gap: 32px; padding-top: 4px; }
+  .logo { display: block; width: max(64px, calc(84 * var(--k))); height: max(64px, calc(84 * var(--k))); margin-top: max(22px, calc(28 * var(--k))); border-radius: max(16px, calc(22 * var(--k))); background: #fff; box-shadow: inset 0 0 0 1px rgba(36, 34, 34, .1); overflow: hidden; }
+  .logo img { display: block; width: 100%; height: 100%; object-fit: cover; mix-blend-mode: multiply; }   /* the logo's white square melts into the tile */
+  h1 { margin: max(18px, calc(24 * var(--k))) 0 0; font-size: max(2.75rem, calc(76 * var(--k))); font-weight: 700; line-height: .98; letter-spacing: -.04em; text-wrap: balance; }
+  .tag { margin: max(14px, calc(18 * var(--k))) 0 0; font-size: max(1.125rem, calc(22 * var(--k))); line-height: 1.35; letter-spacing: -.012em; color: #5d5b5a; text-wrap: pretty; }
+  .jump { display: flex; flex-wrap: wrap; gap: 8px; }                              /* the other two stations, one tap away */
+  .jump a { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px 0 6px; border-radius: 999px; box-shadow: inset 0 0 0 1px rgba(36, 34, 34, .18); font-size: .875rem; font-weight: 500; text-decoration: none; transition: background-color .2s ease; }
+  .jump img { width: 28px; height: 28px; border-radius: 50%; background: #fff; mix-blend-mode: multiply; }
+  .jump .lab { width: 100%; font-size: .8125rem; color: var(--mute); }
+
+  /* the card: the radio's dark slab, with the song as the headline */
+  .now { grid-area: story; position: relative; display: flex; flex-direction: column; min-height: max(360px, calc(470 * var(--k))); padding: max(26px, calc(36 * var(--k))); border-radius: max(22px, calc(32 * var(--k))); background: var(--ink); color: #fff; }
+  .air { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: .9375rem; font-weight: 500; }
+  .air .on { display: inline-flex; align-items: baseline; gap: 8px; }
+  .air .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 4px rgba(224, 40, 63, .22); align-self: center; }
+  .air .clock { color: rgba(255, 255, 255, .5); font-variant-numeric: tabular-nums; }
+  .wave { display: inline-block; height: .73em; white-space: nowrap; }
+  .wave i { display: inline-block; vertical-align: baseline; width: 3px; height: var(--s, 60%); margin-right: 3px; border-radius: 2px; background: currentColor; animation: var(--eq) var(--d) ease-in-out var(--o) infinite paused; }
+  .playing .wave i { animation-play-state: running; }
+  .wave i:last-child { margin-right: 0; }
+  .wave i:nth-child(1) { --s: 55%; --eq: eq-a; --d: 3.1s; --o: -.6s; }
+  .wave i:nth-child(2) { --s: 80%; --eq: eq-b; --d: 2.6s; --o: -1.4s; }
+  .wave i:nth-child(3) { --s: 65%; --eq: eq-c; --d: 3.6s; --o: -.3s; }
+  @keyframes eq-a { 0%, 100% { height: 45%; } 30% { height: 80%; } 60% { height: 55%; } 80% { height: 90%; } }
+  @keyframes eq-b { 0%, 100% { height: 70%; } 35% { height: 50%; } 70% { height: 100%; } }
+  @keyframes eq-c { 0%, 100% { height: 55%; } 40% { height: 90%; } 75% { height: 45%; } }
+  .song { margin-top: auto; padding-top: 40px; }
+  .song .lab { margin: 0 0 10px; font-size: .875rem; font-weight: 500; color: rgba(255, 255, 255, .5); }
+  .song h2 { margin: 0; font-size: max(2rem, calc(52 * var(--k))); font-weight: 650; line-height: 1.04; letter-spacing: -.035em; text-wrap: balance; }
+  .song p { margin: 12px 0 0; font-size: max(1rem, calc(19 * var(--k))); line-height: 1.4; color: rgba(255, 255, 255, .72); text-wrap: pretty; }
+  .song p span { color: rgba(255, 255, 255, .46); }
+  .seek { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px; margin-top: max(22px, calc(30 * var(--k))); font-size: .8125rem; font-variant-numeric: tabular-nums; color: rgba(255, 255, 255, .5); }
+  .seek i { position: relative; height: 4px; border-radius: 2px; background: rgba(255, 255, 255, .16); overflow: hidden; }
+  .seek i::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: #fff; transform-origin: 0 50%; transform: scaleX(var(--p, 0)); transition: transform 1s linear; }
+  .controls { display: flex; align-items: center; gap: 10px; margin-top: max(22px, calc(30 * var(--k))); }
+  .pp { display: inline-flex; align-items: center; gap: 10px; height: 56px; padding: 0 26px 0 20px; border: 0; border-radius: 999px; background: var(--paper); color: var(--ink); font-size: 1rem; font-weight: 600; letter-spacing: -.01em; cursor: pointer; transition: transform .1s ease-out, background-color .2s ease; }
+  .pp:active { transform: scale(.97); }
+  .pp .ico { position: relative; width: 22px; height: 22px; }
+  .pp .ico svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .pp .i-play, .pp .i-stop { fill: currentColor; }
+  .pp .i-stop, .pp .i-load { visibility: hidden; }
+  .pp .i-load { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; animation: spin .9s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .pp[data-state="playing"] .i-play, .pp[data-state="loading"] .i-play { visibility: hidden; }
+  .pp[data-state="playing"] .i-stop { visibility: visible; }
+  .pp[data-state="loading"] .i-stop { visibility: visible; transform: scale(.5); }   /* "starting, press to stop" */
+  .pp[data-state="loading"] .i-load { visibility: visible; }
+  .heart { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: rgba(255, 255, 255, .1); color: #fff; transition: background-color .2s ease; }
+  .heart svg { width: 26px; height: 26px; }
+  .note { min-height: 1.4em; margin: 12px 0 0; font-size: .875rem; color: rgba(255, 255, 255, .6); }
+
+  /* ---- the sections below: the Mission & Vision layout, one rule above each ---- */
+  .part { margin-top: max(88px, calc(150 * var(--k))); padding-top: max(32px, calc(44 * var(--k))); border-top: 1px solid var(--rule); }
+  .part h2.t { grid-area: title; margin: 0; font-size: max(1.75rem, calc(40 * var(--k))); font-weight: 700; line-height: 1.05; letter-spacing: -.03em; }
+  .part .t-note { margin: 12px 0 0; font-size: .9375rem; line-height: 1.45; color: var(--mute); text-wrap: pretty; }
+  .part .body { grid-area: story; min-width: 0; }
+
+  /* recently played: newest first, the time it started on the left; the song on air now is marked */
+  .played { margin: 0; padding: 0; list-style: none; }
+  .played li { display: grid; grid-template-columns: max(64px, calc(76 * var(--k))) minmax(0, 1fr) auto; align-items: baseline; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--rule); }
+  .played li:first-child { padding-top: 4px; }
+  .played time { font-size: .875rem; color: var(--mute); font-variant-numeric: tabular-nums; }
+  .played b { display: block; font-size: 1.0625rem; font-weight: 600; line-height: 1.3; letter-spacing: -.015em; }
+  .played span { display: block; margin-top: 2px; font-size: .9375rem; line-height: 1.4; color: #5d5b5a; }
+  .played .len { font-size: .8125rem; color: var(--mute); font-variant-numeric: tabular-nums; }
+  .played .on-now time { color: var(--red); font-weight: 600; }
+  .played li.new { animation: arrive .5s cubic-bezier(.2, .8, .2, 1); }
+  @keyframes arrive { from { opacity: 0; transform: translateY(-8px); } }
+  .more { margin-top: 18px; }
+  .empty { margin: 0; padding: 4px 0 14px; font-size: 1rem; color: #5d5b5a; border-bottom: 1px solid var(--rule); }
+
+  /* about */
+  .about p { margin: 0; font-size: max(1.0625rem, calc(20 * var(--k))); line-height: 1.5; letter-spacing: -.008em; text-wrap: pretty; }
+  .about p + p { margin-top: 1em; }
+  .facts { display: flex; flex-wrap: wrap; gap: 8px; margin: max(22px, calc(28 * var(--k))) 0 0; padding: 0; list-style: none; }
+  .facts li { display: inline-flex; align-items: center; height: 36px; padding: 0 14px; border-radius: 999px; background: var(--band); font-size: .875rem; font-weight: 500; }
+
+  /* voices: the hosts, from the team */
+  .voices { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: max(20px, calc(28 * var(--k))); margin: 0; padding: 0; list-style: none; }
+  .voices img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: max(18px, calc(24 * var(--k))); }
+  .voices b { display: block; margin-top: 14px; font-size: 1.0625rem; font-weight: 600; letter-spacing: -.015em; }
+  .voices .role { display: block; margin-top: 2px; font-size: .875rem; font-weight: 500; color: var(--mute); }
+  .voices p { margin: 8px 0 0; font-size: .9375rem; line-height: 1.45; color: #5d5b5a; text-wrap: pretty; }
+
+  /* ways to listen: rows with a mark, what it is, and the action */
+  .ways { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--rule); }
+  .ways li { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; align-items: center; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--rule); }
+  .ways .mk { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--band); }
+  .ways .mk svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .ways b { display: block; font-size: 1rem; font-weight: 600; letter-spacing: -.01em; }
+  .ways span { display: block; margin-top: 2px; font-size: .875rem; line-height: 1.4; color: #5d5b5a; }
+  .ways .act { height: 40px; padding: 0 16px; font-size: .875rem; white-space: nowrap; }
+
+  /* support: one line and the Donate button, set on the band colour */
+  .support { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 32px; margin-top: max(88px, calc(150 * var(--k))); padding: max(28px, calc(44 * var(--k))); border-radius: max(22px, calc(32 * var(--k))); background: var(--band); }
+  .support h2 { margin: 0; font-size: max(1.5rem, calc(34 * var(--k))); font-weight: 700; line-height: 1.1; letter-spacing: -.03em; }
+  .support p { margin: 8px 0 0; max-width: 34em; font-size: 1rem; line-height: 1.5; color: #5d5b5a; text-wrap: pretty; }
+
+  .foot { padding: 26px 20px 30px; border-top: 1px solid var(--rule); text-align: center; }
+  .foot p { margin: 0; font-size: .875rem; line-height: 1.45; color: var(--mute); text-wrap: pretty; }
+  .foot .nw { white-space: nowrap; }
+
+  @media (hover: hover) {
+    .pp:hover { background: #fff; }
+    .heart:hover { background: rgba(255, 255, 255, .18); }
+    .jump a:hover { background: var(--band); }
+    .btn.soft:hover { background: #dcdcd9; }
+  }
+  @media (max-width: 900px) {
+    .vm { grid-template-columns: minmax(0, 1fr); grid-template-areas: "title" "story"; row-gap: 24px; }
+    .who { gap: 24px; }
+    .now { min-height: 0; }
+  }
+  @media (max-width: 760px) {
+    .island { left: clamp(12px, 1.56vw, 27px); transform: none; padding: 0 8px 0 20px; }
+    .island a:not(.home) { display: none; }
+    .island .home { margin-right: 0; }
+    main { padding-top: 120px; }
+    .song { padding-top: 32px; }
+    .played li { grid-template-columns: 58px minmax(0, 1fr); }
+    .played .len { display: none; }
+    .ways li { grid-template-columns: 44px minmax(0, 1fr); }
+    .ways .act { grid-column: 2; justify-self: start; }
+    .voices { grid-template-columns: 1fr 1fr; gap: 24px 14px; }
+    .voices p { font-size: .875rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .island a, .donate, .btn, .pp, .heart, .jump a, .seek i::after { transition: none; }
+    .donate:active, .btn.give:active { translate: none; }
+    .wave i, .pp .i-load, .played li.new { animation: none; }
+  }
+  @media (prefers-reduced-transparency: reduce) { .island { background: #ebeae7; -webkit-backdrop-filter: none; backdrop-filter: none; } }
+</style>
+</head>
+<body>
+
+<nav class="island" aria-label="Main">
+  <a class="home" href="home.html">Community Net Vision</a>
+  <a href="home.html#listen" aria-current="page">Listen</a>
+  <a href="home.html#preservation">Preservation</a>
+  <a href="home.html#team">Team</a>
+  <a href="home.html#connect">Connect</a>
+</nav>
+<!-- giving icon: Material Symbols Light by Google, Apache 2.0 -->
+<a class="donate" href="#give"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.385 19.583v-6.737h2.08q.137 0 .283.028t.283.078l6.021 2.21q.446.163.736.536q.289.373.289.839q0 .275-.18.446t-.443.17h-1.202q-.51 0-.995-.06t-.951-.226l-1.792-.644l-.287.744l1.964.675q.472.16.976.22q.504.061 1.021.061h5.158q.685 0 1.17.45T21 19.5l-6.994 2.308zm-4 1.417v-8.154h3V21z"/><path class="heart-red" fill="#e0283f" d="M15.692 12.385l-3.765-3.608q-.66-.635-1.101-1.422q-.442-.788-.442-1.709q0-1.106.77-1.876T13.032 3q.819 0 1.49.443t1.171 1.076q.5-.633 1.172-1.076q.67-.443 1.49-.443q1.106 0 1.876.77T21 5.646q0 .921-.438 1.709t-1.099 1.422z"/></svg>Donate</a>
+
+<main>
+  <section class="vm top" aria-labelledby="st-name">
+    <div class="who">
+      <div>
+        <p class="kicker"><svg class="cross" viewBox="0 0 24 24" aria-hidden="true"><!-- cross icon: andrsrxn/icons by Andrés Raxón, see github.com/andrsrxn/icons --><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4.93 8.5h14.14m-7.02 13v-19"/></svg>A Community Net Vision station</p>
+        <span class="logo"><img data-logo alt=""></span>
+        <h1 id="st-name" data-name>Christian Life Radio</h1>
+        <p class="tag" data-tag></p>
+      </div>
+      <div class="jump" data-jump><span class="lab">Our other stations</span></div>
+    </div>
+
+    <div class="now" aria-label="On air now">
+      <div class="air">
+        <span class="on"><span class="dot" aria-hidden="true"></span>On air now <span class="wave" aria-hidden="true"><i></i><i></i><i></i></span></span>
+        <span class="clock" data-local></span>
+      </div>
+      <div class="song" aria-live="polite">
+        <p class="lab">Now playing</p>
+        <h2 data-song>Live broadcast</h2>
+        <p><span data-artist></span></p>
+        <div class="seek"><span data-gone>–:–</span><i style="--p:0" data-bar></i><span data-len>–:–</span></div>
+      </div>
+      <div class="controls">
+        <button class="pp" type="button" data-state="idle">
+          <span class="ico" aria-hidden="true">
+            <svg class="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg>
+            <svg class="i-stop" viewBox="0 0 24 24"><rect x="5.5" y="5.5" width="13" height="13" rx="2.5"/></svg>
+            <svg class="i-load" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 1-9 9"/></svg>
+          </span>
+          <span data-pp>Listen live</span>
+        </button>
+        <a class="heart" href="#give" data-fund aria-label="Donate to this station"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#e0283f" d="M12 21s-8-5-8-11.2A4.8 4.8 0 0 1 12 6.6a4.8 4.8 0 0 1 8 3.2C20 16 12 21 12 21z"/></svg></a>
+      </div>
+      <p class="note" role="status" data-note></p>
+    </div>
+  </section>
+
+  <section class="vm part" aria-labelledby="h-played">
+    <div>
+      <h2 class="t" id="h-played">Recently played</h2>
+      <p class="t-note">Newest first, in your time zone. It updates as the station plays.</p>
+    </div>
+    <div class="body">
+      <ol class="played" data-played><li class="on-now"><time>…</time><div><b>Loading the playlist</b></div></li></ol>
+      <button class="btn soft more" type="button" data-more hidden>Show earlier songs</button>
+    </div>
+  </section>
+
+  <section class="vm part about" aria-labelledby="h-about">
+    <h2 class="t" id="h-about">About the station</h2>
+    <div class="body"><div data-about></div><ul class="facts" data-facts></ul></div>
+  </section>
+
+  <section class="vm part" aria-labelledby="h-voices" data-voices-part>
+    <div>
+      <h2 class="t" id="h-voices">Voices you’ll hear</h2>
+      <p class="t-note">Hosts and voices from our volunteer team.</p>
+    </div>
+    <div class="body"><ul class="voices" data-voices></ul></div>
+  </section>
+
+  <section class="vm part" aria-labelledby="h-ways">
+    <div>
+      <h2 class="t" id="h-ways">Ways to listen</h2>
+      <p class="t-note">The station is free, wherever you are.</p>
+    </div>
+    <div class="body"><ul class="ways" data-ways></ul></div>
+  </section>
+
+  <section class="support" aria-labelledby="h-support">
+    <div>
+      <h2 id="h-support">Listener supported</h2>
+      <p data-support></p>
+    </div>
+    <a class="btn give" href="#give" data-fund><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.385 19.583v-6.737h2.08q.137 0 .283.028t.283.078l6.021 2.21q.446.163.736.536q.289.373.289.839q0 .275-.18.446t-.443.17h-1.202q-.51 0-.995-.06t-.951-.226l-1.792-.644l-.287.744l1.964.675q.472.16.976.22q.504.061 1.021.061h5.158q.685 0 1.17.45T21 19.5l-6.994 2.308zm-4 1.417v-8.154h3V21z"/><path class="heart-red" fill="#e0283f" d="M15.692 12.385l-3.765-3.608q-.66-.635-1.101-1.422q-.442-.788-.442-1.709q0-1.106.77-1.876T13.032 3q.819 0 1.49.443t1.171 1.076q.5-.633 1.172-1.076q.67-.443 1.49-.443q1.106 0 1.876.77T21 5.646q0 .921-.438 1.709t-1.099 1.422z"/></svg>Support this station</a>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>© 2024–2026 Community Net Vision, Inc., a <span class="nw">501(c)(3)</span> not-for-profit ministry</p>
+</footer>
+
+<script>
+/* The station page. One template; ?s= picks the station. Plays the live stream, shows what is on air from the
+   stream provider's feed, and the last 30 songs from its history feed (both open to the browser). A prototype:
+   in production each station gets its own built page, so search engines and visitors without script see it all. */
+(() => {
+  const $ = (s, el = document) => el.querySelector(s);
+  const ICON = {
+    web: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>',
+    apple: '<svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg>',
+    android: '<svg viewBox="0 0 24 24"><rect x="5" y="2.5" width="14" height="19" rx="2"/><path d="M5 5.5h14M5 18.5h14"/></svg>',
+    link: '<svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>'
+  };
+  const HOSTS = {
+    dan: { name: 'Dan Magnussen', img: 'dan-magnussen', role: 'Weekend host', bio: 'Once a station manager and program director at the WAY-FM Network, Dan hosts weekends from Dallas, Texas.' },
+    jan: { name: 'Jan Markowitz', img: 'jan-markowitz', role: 'Host of Sunday Praise', bio: 'A 2014 Broadcaster Hall of Fame inductee, with years at Moody Radio and Salem behind her.' },
+    kate: { name: 'Kate Bruington', img: 'kate-bruington', role: 'Station voice', bio: 'A former TV news anchor and Moody Radio morning host, Kate voices our streams from Redding, California.' },
+    stephanie: { name: 'Stephanie Fraschetti', img: 'stephanie-fraschetti', role: 'Station voice', bio: 'Longtime host of Praise in the Morning on Kingdom FM, and a worship leader and recording artist.' }
+  };
+  const STATIONS = {
+    clr: { name: 'Christian Life Radio', fund: 'clr', logo: 'assets/stations/christian-life-radio.png',
+      tag: 'Fresh sounds of faith to uplift your day.',
+      stream: 'https://ice3.securenetsystems.net/CLR1', feed: 'https://streamdb5web.securenetsystems.net/player_status_update/CLR1',
+      about: ['Light and easy Christian music from five decades, with short inspirational messages along the way. A place to find hope, comfort and encouragement in your day.',
+              'Christian Life Radio is a showcase for the Christian Music Preservation Project, and is heard in every country and territory in the world.'],
+      facts: ['Five decades of music', 'Inspirational messages', 'Part of the Preservation Project'],
+      voices: ['jan', 'dan', 'kate', 'stephanie'],
+      apple: 'https://apps.apple.com/us/app/christian-life-radio/id935454007', android: 'https://play.google.com/store/apps/details?id=com.clr1.player' },
+    ccr: { name: 'Cape Christian Radio', fund: 'ccr', logo: 'assets/stations/cape-christian-radio.png',
+      tag: 'Your favorite contemporary Christian music, with praise and worship.',
+      stream: 'https://ice3.securenetsystems.net/CCR1', feed: 'https://streamdb5web.securenetsystems.net/player_status_update/CCR1',
+      about: ['Hope and encouragement for listeners around the world, through contemporary Christian music, praise and worship.',
+              'Cape Christian Radio has been webcasting since 2005, carried by the generous support of listeners. It is part of the Christian Music Preservation Project, with volunteers around the world preserving and sharing the music worth saving.'],
+      facts: ['Webcasting since 2005', 'Contemporary Christian', 'Praise and worship'],
+      voices: ['kate', 'stephanie'],
+      apple: 'https://apps.apple.com/us/app/cape-christian-radio/id935451326', android: 'https://play.google.com/store/apps/details?id=com.ccr1.player' },
+    bc: { name: 'Beyond Country', fund: 'bc', logo: 'assets/stations/beyond-country.png',
+      tag: 'Where faith and country music unite.',
+      stream: 'https://ice64.securenetsystems.net/BC01', feed: 'https://streamdb6web.securenetsystems.net/player_status_update/BC01',
+      about: ['Pull up a chair and stay awhile. Beyond Country shares music and stories rooted in life, love and faith, bringing hope, encouragement and truth into everyday life.',
+              'Inspirational Christian country, bluegrass and Southern gospel from the last fifty years, gently pointing listeners to Christ.'],
+      facts: ['Christian country', 'Bluegrass', 'Southern gospel'],
+      voices: ['dan', 'kate', 'stephanie'],
+      apple: 'https://apps.apple.com/us/app/beyond-country-radio/id1093148725', android: 'https://play.google.com/store/apps/details?id=com.bc01.player' }
+  };
+  const key = STATIONS[new URLSearchParams(location.search).get('s')] ? new URLSearchParams(location.search).get('s') : 'clr';
+  const st = STATIONS[key];
+  const nb = t => t.replace(/ (\S+)$/, ' $1');
+  const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+
+  /* ---------- the page's words ---------- */
+  document.title = `${st.name} | Community Net Vision`;
+  $('[data-name]').textContent = st.name;
+  $('[data-logo]').src = st.logo;
+  $('[data-tag]').textContent = nb(st.tag);
+  document.querySelectorAll('[data-fund]').forEach(a => a.dataset.fund = st.fund);
+  $('[data-about]').innerHTML = st.about.map(p => `<p>${esc(nb(p))}</p>`).join('');
+  $('[data-facts]').innerHTML = st.facts.map(f => `<li>${esc(f)}</li>`).join('');
+  $('[data-support]').textContent = nb(`${st.name} has no ads and no subscriptions. Listeners like you keep it on the air, and every gift is tax-deductible.`);
+  $('[data-jump]').insertAdjacentHTML('beforeend', Object.entries(STATIONS).filter(([k]) => k !== key)
+    .map(([k, o]) => `<a href="station.html?s=${k}"><img src="${o.logo}" alt="">${esc(o.name)}</a>`).join(''));
+  $('[data-voices]').innerHTML = st.voices.map(v => HOSTS[v]).map(h => `<li><img src="assets/team/${h.img}.jpg" alt="" loading="lazy" decoding="async"><b>${esc(h.name)}</b><span class="role">${esc(h.role)}</span><p>${esc(nb(h.bio))}</p></li>`).join('');
+  $('[data-ways]').innerHTML = [
+    ['web', 'Right here', 'Press Listen live at the top of this page. It works in any browser.', `<a class="btn soft act" href="#st-name" data-top>Listen live</a>`],
+    ['apple', 'iPhone and iPad', `The free ${st.name} app on the App Store.`, `<a class="btn soft act" href="${st.apple}">App Store</a>`],
+    ['android', 'Android', `The free ${st.name} app on Google Play.`, `<a class="btn soft act" href="${st.android}">Google Play</a>`],
+    ['link', 'Any radio app or smart speaker app', 'Copy the stream link and add it as a custom station.', `<button class="btn soft act" type="button" data-copy>Copy stream link</button>`]
+  ].map(([i, b, s, a]) => `<li><span class="mk" aria-hidden="true">${ICON[i]}</span><div><b>${b}</b><span>${esc(nb(s))}</span></div>${a}</li>`).join('');
+  const copy = $('[data-copy]');
+  copy.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(st.stream); copy.textContent = 'Copied'; }
+    catch { prompt('Copy the stream link:', st.stream); }
+    setTimeout(() => copy.textContent = 'Copy stream link', 2200);
+  });
+  $('[data-top]').addEventListener('click', e => { e.preventDefault(); scrollTo({ top: 0, behavior: 'smooth' }); setTimeout(() => $('.pp').focus({ preventScroll: true }), 400); });
+
+  /* ---------- the player ---------- */
+  const card = $('.now'), pp = $('.pp'), label = $('[data-pp]'), note = $('[data-note]');
+  const audio = new Audio(); audio.preload = 'none';
+  let state = 'idle', attempt = 0;
+  function set(s) {
+    state = s; pp.dataset.state = s; card.classList.toggle('playing', s === 'playing');
+    label.textContent = s === 'idle' ? 'Listen live' : 'Stop';
+    pp.setAttribute('aria-label', s === 'loading' ? 'Starting, press to stop' : '');
+    if (s !== 'loading') pp.removeAttribute('aria-label');
+  }
+  function start() {
+    const mine = ++attempt; note.textContent = ''; set('loading'); audio.src = st.stream;
+    audio.play().then(() => { if (mine === attempt) set('playing'); }).catch(() => {
+      if (mine !== attempt) return; set('idle'); note.textContent = nb('The stream isn’t answering. Try again in a moment.');
+    });
+  }
+  function stop() { attempt++; audio.pause(); audio.removeAttribute('src'); audio.load(); set('idle'); }
+  pp.addEventListener('click', () => state === 'idle' ? start() : stop());
+  audio.addEventListener('playing', () => set('playing'));
+  audio.addEventListener('waiting', () => state === 'playing' && set('loading'));
+  if ('mediaSession' in navigator) { navigator.mediaSession.setActionHandler('play', start); navigator.mediaSession.setActionHandler('pause', stop); navigator.mediaSession.setActionHandler('stop', stop); }
+
+  /* ---------- what is on air, and what played before ---------- */
+  const MONTHS = 'JanFebMarAprMayJunJulAugSepOctNovDec';
+  const when = ts => { const m = /(\d+) (\w{3}) (\d{4}) (\d+):(\d+):(\d+)/.exec(ts || ''); if (!m) return 0; const mo = MONTHS.indexOf(m[2]) / 3; return mo % 1 ? 0 : Date.UTC(+m[3], mo, +m[1], +m[4], +m[5], +m[6]); };
+  const clock = sec => Math.floor(sec / 60) + ':' + String(Math.floor(sec % 60)).padStart(2, '0');
+  const hhmm = t => new Date(t).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+  const read = (node, tag) => (node.querySelector(tag)?.textContent || '').trim();
+  let songs = [], shown = 10, seen = new Set();
+
+  function paintNow() {
+    const now = songs[0];
+    $('[data-song]').textContent = now ? nb(now.title) : 'Live broadcast';
+    $('[data-artist]').innerHTML = now ? esc(now.artist || '') + (now.album && now.album !== 'Single' ? ` <span>· ${esc(now.album)}</span>` : '') : '';
+    if ('mediaSession' in navigator && now) navigator.mediaSession.metadata = new MediaMetadata({ title: now.title, artist: now.artist || st.name, album: st.name, artwork: [{ src: st.logo, sizes: '128x128', type: 'image/png' }] });
+    tick();
+  }
+  function tick() {
+    const now = songs[0], bar = $('[data-bar]');
+    $('[data-local]').textContent = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) + ' your time';
+    if (!now || !now.length || !now.start) { $('[data-gone]').textContent = $('[data-len]').textContent = '–:–'; bar.style.setProperty('--p', 0); return; }
+    const gone = Math.min(now.length, Math.max(0, (Date.now() - now.start) / 1000));
+    $('[data-gone]').textContent = clock(gone); $('[data-len]').textContent = clock(now.length);
+    bar.style.setProperty('--p', (gone / now.length).toFixed(4));
+  }
+  function paintList(first) {
+    const ol = $('[data-played]');
+    if (!songs.length) { ol.outerHTML = `<p class="empty" data-played>${nb('The playlist isn’t available just now. It will appear here when the station’s feed answers.')}</p>`; return; }
+    ol.innerHTML = songs.slice(0, shown).map((s, i) => {
+      const id = s.start + s.title, fresh = !first && !seen.has(id);
+      return `<li class="${i === 0 ? 'on-now' : ''}${fresh ? ' new' : ''}"><time datetime="${new Date(s.start).toISOString()}">${i === 0 ? 'Now' : hhmm(s.start)}</time><div><b>${esc(nb(s.title))}</b><span>${esc(s.artist || '')}</span></div><span class="len">${s.length ? clock(s.length) : ''}</span></li>`;
+    }).join('');
+    songs.forEach(s => seen.add(s.start + s.title));
+    $('[data-more]').hidden = shown >= songs.length;
+  }
+  $('[data-more]').addEventListener('click', () => { shown = songs.length; paintList(true); });
+
+  async function load(first) {
+    try {
+      const res = await fetch(st.feed + '_history.xml?t=' + Date.now(), { cache: 'no-store' });
+      const xml = new DOMParser().parseFromString(await res.text(), 'text/xml');
+      const list = [...xml.querySelectorAll('song')].map(n => ({ title: read(n, 'title'), artist: read(n, 'artist'), album: read(n, 'album'), length: Number(read(n, 'duration')) || 0, start: when(read(n, 'programStartTS')) }))
+        .filter(s => s.title && s.start).sort((a, b) => b.start - a.start);
+      if (list.length) songs = list;
+    } catch {}
+    paintNow(); paintList(first);
+  }
+  load(true); setInterval(load, 20000); setInterval(tick, 1000);
+})();
+</script>
+<script src="donate.js"></script>
+<script>
+/* No widows: the last two words of a paragraph or a small heading are joined, so a word never sits alone. */
+(() => {
+  document.querySelectorAll('main p:not(.kicker), footer p, .part h2, .support h2').forEach(el => {
+    const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nodes = [];
+    while (walk.nextNode()) nodes.push(walk.currentNode);
+    for (let i = nodes.length - 1; i >= 0; i--) {
+      const t = nodes[i].data, end = t.replace(/\s+$/, '');
+      if (!end.trim()) continue;
+      const j = end.search(/\s+\S+$/);
+      if (j >= 0) nodes[i].data = end.slice(0, j) + ' ' + end.slice(j).trimStart() + t.slice(end.length);
+      return;
+    }
+  });
+})();
+</script>
+</body>
+</html>
