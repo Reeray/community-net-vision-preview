@@ -183,7 +183,6 @@
     back.addEventListener('click', () => show('list', true));
     dlg.querySelector('.dn-close').addEventListener('click', close);
     dlg.addEventListener('cancel', e => { e.preventDefault(); close(); });                 // Esc: close with the same easing
-    dlg.addEventListener('click', e => { if (e.target === dlg) close(); });                 // a click on the dimmed page around it
   }
 
   /* moves to a step, easing the body's height from the old step to the new one */
