@@ -53,9 +53,10 @@
   .dn-slot > * { position: absolute; inset: 0; }
   .dn-mark { display: grid; place-items: center; }
   .dn-mark svg { width: 31px; height: 31px; }
-  .dn-mark, .dn-back { transition: transform .34s cubic-bezier(.2, .8, .2, 1) .14s, visibility 0s linear 0s; }                  /* arriving */
-  .dn[data-step="give"] .dn-mark, .dn:not([data-step="give"]) .dn-back {
-    transform: translateY(110%); visibility: hidden; transition: transform .18s cubic-bezier(.55, 0, .75, .2), visibility 0s linear .18s; }   /* leaving */
+  .dn-slot .dn-mark, .dn-slot .dn-back { transition: transform .34s cubic-bezier(.2, .8, .2, 1) .14s, visibility 0s linear 0s, background-color .2s ease; }   /* arriving */
+  .dn[data-step="give"] .dn-slot .dn-mark, .dn:not([data-step="give"]) .dn-slot .dn-back {
+    transform: translateY(110%); visibility: hidden; transition: transform .18s cubic-bezier(.55, 0, .75, .2), visibility 0s linear .18s, background-color .2s ease; }   /* leaving */
+  .dn-slot .dn-back:active { transform: none; }                                     /* pressed, Back only fills: no scale to fight the slide */
   /* the fund's name: it sinks below an invisible floor under its line, and the next one rises from there */
   .dn-title .to { display: inline-block; vertical-align: top; clip-path: inset(-.3em -.5em -.12em -.1em); }
   .dn-title .to-in { display: inline-block; color: var(--mute); font-weight: 600; }
@@ -174,7 +175,7 @@
   }
   @media (prefers-reduced-motion: reduce) {
     .dn[open], .dn::backdrop, .dn.closing, .dn.closing::backdrop, .dn-step { animation: none; }
-    .dn-mark, .dn-back, .dn[data-step="give"] .dn-mark, .dn:not([data-step="give"]) .dn-back { transition: none; }
+    .dn-slot .dn-mark, .dn-slot .dn-back, .dn[data-step="give"] .dn-slot .dn-mark, .dn:not([data-step="give"]) .dn-slot .dn-back { transition: none; }
     .dn-body.sizing, .dn-freq::before, .dn-opt svg, .dn-f > span { transition: none; }
   }`;
 
