@@ -83,6 +83,8 @@
   .dn-opt b { display: block; font-size: 1.0625rem; font-weight: 600; line-height: 1.3; letter-spacing: -.015em; }
   .dn-opt small { display: block; margin-top: 3px; font-size: .875rem; line-height: 1.4; color: #5d5b5a; text-wrap: pretty; }
   .dn-opt svg { flex: none; width: 32px; height: 32px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; transition: transform .25s cubic-bezier(.2, .8, .2, 1); }
+  .dn-vol { margin-top: 8px; background: var(--ink); color: #fff !important; text-decoration: none; }   /* time, not money: set apart in the dark */
+  .dn-vol small { color: rgba(255, 255, 255, .62); }
 
   /* step two: the gift */
   .dn-form { display: grid; gap: 22px; }
@@ -153,6 +155,8 @@
     .dn-round.dn-back:hover { background: var(--band); }
     .dn-opt:hover { background: #dfdfdc; }
     .dn-opt:hover svg { transform: translateX(4px); }
+    .dn-vol:hover { background: #3a3737; }
+    .dn-vol:hover svg { transform: translate(3px, -3px); }
     .dn-amts label:hover input:not(:checked) + span { background: var(--band); }
     .dn-amts label:active span { transform: scale(.96); transition-duration: .12s, .12s, .12s, .08s; }   /* mouse only: on touch, browsers   */
     .dn-amts label:active input:checked + span { transition-duration: 0s, 0s, 0s, .08s; }                 /* show :active late, after the lift */
@@ -256,6 +260,11 @@
       li.firstChild.addEventListener('click', () => { fund = f; show('give'); });
       ul.append(li);
     });
+    // the other way to give: time instead of money. Dark, so it reads as a different kind of choice, and it leaves
+    // for the volunteer page, so its arrow points up and out
+    const vol = document.createElement('li');
+    vol.innerHTML = `<a class="dn-opt dn-vol" href="volunteer.html"><span class="txt"><b>Volunteer your time</b><small>${nb('Give your skills instead, from remote work to hands-on help.')}</small></span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 23 23 9M12 9h11v11"/></svg></a>`;
+    ul.append(vol);
     return ul;
   }
 

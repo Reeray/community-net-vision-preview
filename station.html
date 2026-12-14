@@ -174,13 +174,6 @@
   .about p { margin: 0; font-size: .9375rem; line-height: 1.6; color: var(--mute); text-wrap: pretty; }
   .about p + p { margin-top: .75em; }
 
-  /* voices: the hosts, from the team */
-  .voices { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: max(20px, calc(28 * var(--k))); margin: 0; padding: 0; list-style: none; }
-  .voices img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: max(18px, calc(24 * var(--k))); }
-  .voices b { display: block; margin-top: 14px; font-size: 1.0625rem; font-weight: 600; letter-spacing: -.015em; }
-  .voices .role { display: block; margin-top: 2px; font-size: .875rem; font-weight: 500; color: var(--mute); }
-  .voices p { margin: 8px 0 0; font-size: .9375rem; line-height: 1.45; color: #5d5b5a; text-wrap: pretty; }
-
   /* ways to listen: rows with a mark, what it is, and the action */
   .ways { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--rule); }
   .ways li { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; align-items: center; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--rule); }
@@ -236,8 +229,6 @@
     .played .len { display: none; }
     .ways li { grid-template-columns: 44px minmax(0, 1fr); }
     .ways .act { grid-column: 2; justify-self: start; }
-    .voices { grid-template-columns: 1fr 1fr; gap: 24px 14px; }
-    .voices p { font-size: .875rem; }
   }
   @media (prefers-reduced-motion: reduce) {
     .island a, .donate, .btn, .pp, .gift, .jump a, .seek i { transition: none; }
@@ -312,14 +303,6 @@
     </div>
   </section>
 
-  <section class="vm part" aria-labelledby="h-voices" data-voices-part>
-    <div>
-      <h2 class="t" id="h-voices">Voices you’ll hear</h2>
-      <p class="t-note">Hosts and voices from our volunteer team.</p>
-    </div>
-    <div class="body"><ul class="voices" data-voices></ul></div>
-  </section>
-
   <section class="vm part" aria-labelledby="h-ways">
     <div>
       <h2 class="t" id="h-ways">Ways to listen</h2>
@@ -353,12 +336,6 @@
     android: '<svg viewBox="0 0 24 24"><rect x="5" y="2.5" width="14" height="19" rx="2"/><path d="M5 5.5h14M5 18.5h14"/></svg>',
     link: '<svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>'
   };
-  const HOSTS = {
-    dan: { name: 'Dan Magnussen', img: 'dan-magnussen', role: 'Weekend host', bio: 'Once a station manager and program director at the WAY-FM Network, Dan hosts weekends from Dallas, Texas.' },
-    jan: { name: 'Jan Markowitz', img: 'jan-markowitz', role: 'Host of Sunday Praise', bio: 'A 2014 Broadcaster Hall of Fame inductee, with years at Moody Radio and Salem behind her.' },
-    kate: { name: 'Kate Bruington', img: 'kate-bruington', role: 'Station voice', bio: 'A former TV news anchor and Moody Radio morning host, Kate voices our streams from Redding, California.' },
-    stephanie: { name: 'Stephanie Fraschetti', img: 'stephanie-fraschetti', role: 'Station voice', bio: 'Longtime host of Praise in the Morning on Kingdom FM, and a worship leader and recording artist.' }
-  };
   const STATIONS = {
     clr: { name: 'Christian Life Radio', fund: 'clr', pos: 19 / 144, logo: 'assets/stations/christian-life-radio.png',
       tag: 'Fresh sounds of faith to uplift your day.',
@@ -366,7 +343,6 @@
       about: ['Light and easy Christian music from five decades, with short inspirational messages along the way. A place to find hope, comfort and encouragement in your day.',
               'Christian Life Radio is a showcase for the Christian Music Preservation Project, and is heard in every country and territory in the world.'],
       facts: ['Five decades of music', 'Inspirational messages', 'Part of the Preservation Project'],
-      voices: ['jan', 'dan', 'kate', 'stephanie'],
       apple: 'https://apps.apple.com/us/app/christian-life-radio/id935454007', android: 'https://play.google.com/store/apps/details?id=com.clr1.player' },
     ccr: { name: 'Cape Christian Radio', fund: 'ccr', pos: 72 / 144, logo: 'assets/stations/cape-christian-radio.png',
       tag: 'Your favorite contemporary Christian music, with praise and worship.',
@@ -374,7 +350,6 @@
       about: ['Hope and encouragement for listeners around the world, through contemporary Christian music, praise and worship.',
               'Cape Christian Radio has been webcasting since 2005, carried by the generous support of listeners. It is part of the Christian Music Preservation Project, with volunteers around the world preserving and sharing the music worth saving.'],
       facts: ['Webcasting since 2005', 'Contemporary Christian', 'Praise and worship'],
-      voices: ['kate', 'stephanie'],
       apple: 'https://apps.apple.com/us/app/cape-christian-radio/id935451326', android: 'https://play.google.com/store/apps/details?id=com.ccr1.player' },
     bc: { name: 'Beyond Country', fund: 'bc', pos: 125 / 144, logo: 'assets/stations/beyond-country.png',
       tag: 'Where faith and country music unite.',
@@ -382,7 +357,6 @@
       about: ['Pull up a chair and stay awhile. Beyond Country shares music and stories rooted in life, love and faith, bringing hope, encouragement and truth into everyday life.',
               'Inspirational Christian country, bluegrass and Southern gospel from the last fifty years, gently pointing listeners to Christ.'],
       facts: ['Christian country', 'Bluegrass', 'Southern gospel'],
-      voices: ['dan', 'kate', 'stephanie'],
       apple: 'https://apps.apple.com/us/app/beyond-country-radio/id1093148725', android: 'https://play.google.com/store/apps/details?id=com.bc01.player' }
   };
   const key = STATIONS[new URLSearchParams(location.search).get('s')] ? new URLSearchParams(location.search).get('s') : 'clr';
@@ -401,7 +375,6 @@
   $('[data-support]').textContent = nb(`${st.name} has no ads and no subscriptions. Listeners like you keep it on the air, and every gift is tax-deductible.`);
   $('[data-jump]').insertAdjacentHTML('beforeend', Object.entries(STATIONS).filter(([k]) => k !== key)
     .map(([k, o]) => `<a href="station.html?s=${k}"><img src="${o.logo}" alt="">${esc(o.name)}</a>`).join(''));
-  $('[data-voices]').innerHTML = st.voices.map(v => HOSTS[v]).map(h => `<li><img src="assets/team/${h.img}.jpg" alt="" loading="lazy" decoding="async"><b>${esc(h.name)}</b><span class="role">${esc(h.role)}</span><p>${esc(nb(h.bio))}</p></li>`).join('');
   $('[data-apple]').href = st.apple; $('[data-android]').href = st.android;
   $('[data-apple]').setAttribute('aria-label', `Download ${st.name} on the App Store`); $('[data-android]').setAttribute('aria-label', `Get ${st.name} on Google Play`);
   $('[data-ways]').innerHTML = [
