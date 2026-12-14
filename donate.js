@@ -98,8 +98,11 @@
   .dn-amts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 0; border: 0; margin: 0; }
   .dn-amts legend, .dn-lab { margin-bottom: 10px; padding: 0; font-size: .875rem; font-weight: 500; color: var(--mute); }
   .dn-amts label { position: relative; display: block; }
-  .dn-amts span { display: grid; place-items: center; height: 56px; border-radius: 16px; box-shadow: inset 0 0 0 1px rgba(36, 34, 34, .18); font-size: 1.125rem; font-weight: 600; letter-spacing: -.02em; font-variant-numeric: tabular-nums; transition: background-color .2s ease, color .2s ease, box-shadow .2s ease; }
-  .dn-amts input:checked + span { background: var(--ink); color: #fff; box-shadow: none; }
+  .dn-amts span { display: grid; place-items: center; height: 56px; border-radius: 16px; box-shadow: inset 0 0 0 1px rgba(36, 34, 34, .18); font-size: 1.125rem; font-weight: 600; letter-spacing: -.02em; font-variant-numeric: tabular-nums; transition: background-color .12s ease-out, color .12s ease-out, box-shadow .12s ease-out, transform .16s cubic-bezier(.2, .8, .2, 1); }
+  /* picking an amount: the new choice fills at once (it answers the tap), the old one lets go quickly, and with a
+     mouse the pressed button gives a little. No grey tap flash from the hidden radio on phones. */
+  .dn-amts input:checked + span { background: var(--ink); color: #fff; box-shadow: none; transition-duration: 0s, 0s, 0s, .16s; }
+  .dn, .dn * { -webkit-tap-highlight-color: transparent; }
   .dn-amts input:focus-visible + span { outline: 2px solid var(--ink); outline-offset: 2px; }
   .dn-other { position: relative; grid-column: 1 / -1; display: block; }
   .dn-other input { display: block; width: 100%; height: 56px; margin: 0; padding: 0 18px 0 34px; border: 0; border-radius: 16px; background: rgba(36, 34, 34, .05); font: inherit; font-size: 1.125rem; font-weight: 600; letter-spacing: -.02em; color: var(--ink); outline: none; transition: background-color .2s ease, box-shadow .2s ease; }
@@ -151,6 +154,8 @@
     .dn-opt:hover { background: #dfdfdc; }
     .dn-opt:hover svg { transform: translateX(4px); }
     .dn-amts label:hover input:not(:checked) + span { background: var(--band); }
+    .dn-amts label:active span { transform: scale(.96); transition-duration: .12s, .12s, .12s, .08s; }   /* mouse only: on touch, browsers   */
+    .dn-amts label:active input:checked + span { transition-duration: 0s, 0s, 0s, .08s; }                 /* show :active late, after the lift */
     .dn-other input:hover:not(:focus) { background: rgba(36, 34, 34, .07); }
     .dn-go:hover { box-shadow: 0 4px 0 rgba(36, 34, 34, .2); background: #3a3737; }
     .dn-done .row button:hover { opacity: .86; }
@@ -180,6 +185,7 @@
     .dn-go { transition: box-shadow .22s ease, background-color .2s ease; }
     .dn-go:hover, .dn-go:active { translate: none; }
     .dn-body.sizing, .dn-freq::before, .dn-opt svg, .dn-f > span { transition: none; }
+    .dn-amts label:active span { transform: none; }
   }`;
 
   const LEGAL = 'Community Net Vision, Inc. is a <b>501(c)(3)</b> not-for-profit ministry. Gifts are tax-deductible to the extent allowed by U.S. federal and state tax laws, and a receipt is emailed for your records. Payments are processed securely by Stripe; we never see or store your card number. Prefer to give by check? Make it payable to Community Net Vision, Inc. and mail it to P.O. Box 222, Hernando, Florida 34441.';
