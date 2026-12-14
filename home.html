@@ -208,6 +208,13 @@
   @media (min-width: 1101px) { .lab { font-weight: 400; } }                     /* desktop: the radio labels a step lighter */
   .st-lab { position: absolute; left: 0; top: 0; transform: translate(calc(31 * var(--k)), calc((35.4 + var(--w) * 9.4) * var(--k))); }
   .st-name { position: absolute; left: 0; top: 0; margin: 0; font-size: max(1.0625rem, calc(26 * var(--k))); font-weight: 600; line-height: 1.25; letter-spacing: -.02em; white-space: nowrap; transform: translate(calc((31 + var(--w) * 78.2) * var(--k) + (var(--logo) + var(--lgap)) * var(--w)), calc((62 - var(--w) * 26.6) * var(--k))); }
+  /* the tuned station's name links to its page, with a small up-right arrow after it. On the other stations the
+     name is not a link (a click there tunes in), and the arrow is hidden. */
+  .st-link { display: inline-flex; align-items: center; gap: .18em; text-decoration: none; pointer-events: none; }
+  .panel.on .st-link { pointer-events: auto; }
+  .st-link svg { width: .74em; height: .74em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; opacity: clamp(0, calc(var(--w) * 2.5 - 1.5), 1); transition: transform .2s cubic-bezier(.2, .8, .2, 1); }
+  @media (hover: hover) { .panel.on .st-link:hover svg { transform: translate(2px, -2px); } .panel.on .st-link:hover span { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: .15em; } }
+  .st-link:focus-visible { outline-offset: 4px; border-radius: 4px; }
   /* the station's logo, a small rounded tile just before its name. It sits outside the blended text layer (which would
      invert its colours) and follows the name's position, centred on its line. */
   .panel { --logo: max(28px, calc(38 * var(--k))); --lgap: max(8px, calc(12 * var(--k))); --lh: calc(max(1.0625rem, calc(26 * var(--k))) * 1.25); }
@@ -936,7 +943,7 @@
   });
   const panels = STATIONS.map((s, i) => {
     const el = $('#panel').content.firstElementChild.cloneNode(true);
-    el.setAttribute('aria-label', s.name); $('[data-name]', el).textContent = s.name; $('[data-logo]', el).src = s.logo;
+    el.setAttribute('aria-label', s.name); $('[data-name]', el).innerHTML = `<a class="st-link" href="station.html?s=${['clr', 'ccr', 'bc'][i]}" tabindex="-1"><span></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>`; $('[data-name] span', el).textContent = s.name; $('[data-logo]', el).src = s.logo;
     host.append(el); return el;
   });
 
@@ -983,7 +990,7 @@
   function render() {
     const t = (clamp(x, POS[0], POS[LAST]) - POS[0]) / SPAN;            // 0..2, the tuning as a continuous station index
     host.style.setProperty('--t', t.toFixed(4));
-    panels.forEach((el, i) => { const w = Math.max(0, 1 - Math.abs(t - i)); el.style.setProperty('--w', w.toFixed(4)); el.classList.toggle('on', w > 0.5); });
+    panels.forEach((el, i) => { const w = Math.max(0, 1 - Math.abs(t - i)); el.style.setProperty('--w', w.toFixed(4)); el.classList.toggle('on', w > 0.5); $('.st-link', el).tabIndex = w > 0.5 ? 0 : -1; });
     pin.style.transform = 'translate3d(' + (x * W).toFixed(2) + 'px,0,0)';
     const near = Math.round(t);
     if (near !== shown) { shown = near; names.forEach((b, k) => { b.setAttribute('aria-checked', k === near); b.tabIndex = k === near ? 0 : -1; }); }
