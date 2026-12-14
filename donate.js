@@ -287,7 +287,8 @@
       const a = gift.amount;
       feeText.innerHTML = a ? `Add <b>${money(FEE(a))}</b> to cover the card fee, so the whole ${money(a)} reaches ${fund.id === 'general' ? 'the ministry' : fund.id === 'ron' ? 'Ron' : 'the ' + (fund.id === 'preservation' ? 'project' : 'station')}` : 'Cover the card fee, so your whole gift reaches the ministry';
       feeText.innerHTML = nb(feeText.innerHTML);
-      sum.innerHTML = a ? `Donate <b>${money(total())}</b>${gift.monthly ? ' a month' : ''}` : 'Donate';
+      const verb = ['clr', 'ccr', 'bc'].includes(fund.id) ? 'Support' : 'Donate';   // a station is supported; the other funds are donated to
+      sum.innerHTML = a ? `${verb} <b>${money(total())}</b>${gift.monthly ? ' a month' : ''}` : verb;
     }
     f.addEventListener('change', e => {
       if (e.target.name === 'freq') gift.monthly = e.target.value === 'monthly';
