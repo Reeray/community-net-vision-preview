@@ -43,11 +43,18 @@
   .island .home { padding-left: 0; margin-right: 12px; font-weight: 650; letter-spacing: -.015em; }
   .island .home:hover { background: none; }
   .donate { position: fixed; z-index: 20; top: calc(clamp(12px, 1.56vw, 27px) + 6px); right: clamp(12px, 1.56vw, 27px); display: inline-flex; align-items: center; height: 48px; padding: 0 24px; border-radius: 999px;
-    background: var(--ink); color: #fff; font-size: .9375rem; font-weight: 600; letter-spacing: -.005em; text-decoration: none; transition: transform .1s ease-out;
-    box-shadow: 0 1px 2px rgba(36, 34, 34, .08), 0 12px 32px rgba(36, 34, 34, .1); }
+    background: var(--ink); color: #fff; font-size: .9375rem; font-weight: 600; letter-spacing: -.005em; text-decoration: none; }
   .donate .ico { width: 1.35em; height: 1.35em; margin: 0 8px 0 -4px; flex: none; }
-  .donate:hover { background: #3a3737; }
-  .donate:active { transform: scale(.97); }
+  /* Donate, wherever it appears: on hover it rises 2px off a hard, unblurred shadow that grows out beneath it (ease-out);
+     pressed, it sinks back onto a 1px shadow, fast; let go, it settles. The shadow is its own first layer, so it
+     animates on top of any soft float shadow the button already has. Uses translate, so press scales elsewhere don't collide. */
+  .donate { --soft: 0 0 0 transparent; box-shadow: 0 0 0 rgba(36, 34, 34, 0), var(--soft);
+    transition: translate .22s cubic-bezier(.2, .8, .2, 1), box-shadow .22s cubic-bezier(.2, .8, .2, 1), background-color .2s ease; }
+  .donate { --soft: 0 1px 2px rgba(36, 34, 34, .08), 0 12px 32px rgba(36, 34, 34, .1); }
+  @media (hover: hover) {
+    .donate:hover:hover { translate: 0 -2px; box-shadow: 0 4px 0 rgba(36, 34, 34, .2), var(--soft); background: #3a3737; opacity: 1; }
+  }
+  .donate:active:active { translate: 0 1px; transform: none; box-shadow: 0 1px 0 rgba(36, 34, 34, .2), var(--soft); transition-duration: .08s; }
 
   /* ---- the opening: the title on the left; what it is, and who is already doing it, on the right ---- */
   main { width: var(--col); margin: 0 auto; padding: max(156px, calc(236 * var(--k))) 0 max(96px, calc(160 * var(--k))); }
@@ -163,6 +170,7 @@
   }
   @media (prefers-reduced-motion: reduce) {
     .island a, .donate, .btn, .chips span, .chips svg, .opt input, .f input, .f textarea, .f select, .f > span, .f.box textarea { transition: none; }
+    .donate:is(:hover, :active) { translate: none; }
   }
   @media (prefers-reduced-transparency: reduce) { .island { background: #ebeae7; -webkit-backdrop-filter: none; backdrop-filter: none; } }
   @media (prefers-contrast: more) { .island { background: var(--paper); box-shadow: inset 0 0 0 2px var(--ink); } .kicker { color: var(--ink); } }

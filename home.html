@@ -44,10 +44,8 @@
   /* Donate stands apart in the top right corner, level with the island */
   .donate { position: fixed; z-index: 20; top: calc(clamp(12px, 1.56vw, 27px) + 6px); right: clamp(12px, 1.56vw, 27px); display: inline-flex; align-items: center; height: 48px; padding: 0 24px; border-radius: 999px;
     background: var(--ink); color: #fff; font-size: .9375rem; font-weight: 600; letter-spacing: -.005em; text-decoration: none; transition: transform .1s ease-out;
-    box-shadow: 0 1px 2px rgba(36, 34, 34, .08), 0 12px 32px rgba(36, 34, 34, .1); }
+    }
   .donate .ico { width: 1.35em; height: 1.35em; margin: 0 8px 0 -4px; flex: none; }
-  .donate:hover { background: #3a3737; }
-  .donate:active { transform: scale(.97); }
 
   /* ---- section one: the headline ----
      Small enough to take in at a glance; the space around it does the rest. */
@@ -335,6 +333,16 @@
   .story .intro a:hover { text-decoration-color: currentColor; }
   .btn:active { transform: scale(.97); }
   .btn .ico { width: 1.35em; height: 1.35em; margin: 0 8px 0 -4px; }            /* the giving hand, as on the top Donate button */
+  /* Donate, wherever it appears: on hover it rises 2px off a hard, unblurred shadow that grows out beneath it (ease-out);
+     pressed, it sinks back onto a 1px shadow, fast; let go, it settles. The shadow is its own first layer, so it
+     animates on top of any soft float shadow the button already has. Uses translate, so press scales elsewhere don't collide. */
+  .donate, .btn[href="#give"] { --soft: 0 0 0 transparent; box-shadow: 0 0 0 rgba(36, 34, 34, 0), var(--soft);
+    transition: translate .22s cubic-bezier(.2, .8, .2, 1), box-shadow .22s cubic-bezier(.2, .8, .2, 1), background-color .2s ease; }
+  .donate { --soft: 0 1px 2px rgba(36, 34, 34, .08), 0 12px 32px rgba(36, 34, 34, .1); }
+  @media (hover: hover) {
+    .donate:hover, .btn[href="#give"]:hover { translate: 0 -2px; box-shadow: 0 4px 0 rgba(36, 34, 34, .2), var(--soft); background: #3a3737; opacity: 1; }
+  }
+  .donate:active, .btn[href="#give"]:active { translate: 0 1px; transform: none; box-shadow: 0 1px 0 rgba(36, 34, 34, .2), var(--soft); transition-duration: .08s; }
 
   /* a hairline ring a short gap outside the frame; it darkens on hover and becomes the focus ring (the link's own is clipped).
      With script the frame and the ring get iOS-style smooth corners (see "Smooth corners"); without, plain rounded ones. */
@@ -367,7 +375,7 @@
   .risk li span { color: #5d5b5a; }
   .risk .answer { margin: max(20px, calc(28 * var(--k))) 0 0; padding-left: calc(var(--col) * 505 / 908); font-size: max(1rem, calc(18 * var(--k))); line-height: 1.5; text-wrap: pretty; }
   @media (hover: hover) {
-    .btn:hover { opacity: .86; }
+    .btn:hover:not([href="#give"]) { opacity: .86; }
     .film:has(.play:hover) { outline-color: rgba(36, 34, 34, .38); }
     .film:has(.play:hover) > .ring { stroke: rgba(36, 34, 34, .38); }
     .film:has(.play:hover) img { transform: scale(1.035); filter: brightness(.92); }   /* the still leans in, a touch darker */
@@ -629,6 +637,7 @@
     .ico .i-load, .wave i { animation: none; }
     .points .rot span { transition: none; }
     .cta, .pp, .give, .island a, .donate, .pin, .seek i, .btn, .film .chip, .film, .film img, .ring { transition: none; }
+    .donate:is(:hover, :active), .btn[href="#give"]:is(:hover, :active) { translate: none; }   /* the shadow still shows; nothing moves */
     .film:has(.play:hover) img { transform: none; }
     .disc svg { animation: none; }
     .f input, .f textarea, .f.box textarea, .f > span, .chips span, .chips svg, .opt input, .pile .pill { transition: none; }
