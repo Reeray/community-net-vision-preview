@@ -63,13 +63,13 @@
   .btn.soft { background: var(--band); color: var(--ink); transition: background-color .2s ease; }
 
   /* ---- the opening: the station's name and line, then its radio: the home page's radio, tuned to this station ---- */
-  .top { align-items: stretch; }
-  .who { grid-area: title; display: flex; flex-direction: column; justify-content: space-between; gap: 32px; }
-  .logo { display: block; width: max(64px, calc(84 * var(--k))); height: max(64px, calc(84 * var(--k))); border-radius: max(16px, calc(22 * var(--k))); background: #fff; box-shadow: inset 0 0 0 1px rgba(36, 34, 34, .1); overflow: hidden; }
+  .top { align-items: start; }
+  .who { grid-area: title; display: flex; flex-direction: column; }
+  .logo { display: block; width: max(48px, calc(60 * var(--k))); height: max(48px, calc(60 * var(--k))); border-radius: max(13px, calc(16 * var(--k))); background: #fff; box-shadow: inset 0 0 0 1px rgba(36, 34, 34, .1); overflow: hidden; }
   .logo img { display: block; width: 100%; height: 100%; object-fit: cover; mix-blend-mode: multiply; }   /* the logo's white square melts into the tile */
-  h1 { margin: max(18px, calc(24 * var(--k))) 0 0; font-size: max(2.75rem, calc(76 * var(--k))); font-weight: 700; line-height: .98; letter-spacing: -.04em; text-wrap: balance; }
-  .tag { margin: max(14px, calc(18 * var(--k))) 0 0; font-size: max(1.125rem, calc(22 * var(--k))); line-height: 1.35; letter-spacing: -.012em; color: #5d5b5a; text-wrap: pretty; }
-  .jump { display: flex; flex-wrap: wrap; gap: 8px; }                              /* the other two stations, one tap away */
+  h1 { margin: max(16px, calc(20 * var(--k))) 0 0; font-size: max(2.25rem, calc(52 * var(--k))); font-weight: 700; line-height: .98; letter-spacing: -.04em; text-wrap: balance; }
+  .tag { margin: max(10px, calc(14 * var(--k))) 0 0; font-size: max(1.0625rem, calc(20 * var(--k))); line-height: 1.35; letter-spacing: -.012em; color: #5d5b5a; text-wrap: pretty; }
+  .jump { display: flex; flex-wrap: wrap; gap: 8px; margin-top: max(32px, calc(44 * var(--k))); }                              /* the other two stations, one tap away */
   .jump .lab { width: 100%; font-size: .8125rem; color: var(--mute); }
   .jump a { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px 0 6px; border-radius: 999px; box-shadow: inset 0 0 0 1px rgba(36, 34, 34, .18); font-size: .875rem; font-weight: 500; text-decoration: none; transition: background-color .2s ease; }
   .jump img { width: 28px; height: 28px; border-radius: 50%; background: #fff; mix-blend-mode: multiply; }
@@ -159,11 +159,10 @@
   .more { margin-top: 4px; margin-left: calc(max(74px, calc(92 * var(--k))) + 40px); }   /* lined up with the song titles */
   .empty { margin: 0; padding: 4px 0 14px; font-size: 1rem; color: #5d5b5a; border-bottom: 1px solid var(--rule); }
 
-  /* about */
-  .about p { margin: 0; font-size: max(1.0625rem, calc(20 * var(--k))); line-height: 1.5; letter-spacing: -.008em; text-wrap: pretty; }
-  .about p + p { margin-top: 1em; }
-  .facts { display: flex; flex-wrap: wrap; gap: 8px; margin: max(22px, calc(28 * var(--k))) 0 0; padding: 0; list-style: none; }
-  .facts li { display: inline-flex; align-items: center; height: 36px; padding: 0 14px; border-radius: 999px; background: var(--band); font-size: .875rem; font-weight: 500; }
+  /* about: small, lighter paragraphs under the station's line */
+  .about { margin-top: max(18px, calc(24 * var(--k))); max-width: 34em; }
+  .about p { margin: 0; font-size: .9375rem; line-height: 1.6; color: var(--mute); text-wrap: pretty; }
+  .about p + p { margin-top: .75em; }
 
   /* voices: the hosts, from the team */
   .voices { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: max(20px, calc(28 * var(--k))); margin: 0; padding: 0; list-style: none; }
@@ -197,13 +196,16 @@
   }
   @media (max-width: 900px) {
     .vm { grid-template-columns: minmax(0, 1fr); grid-template-areas: "title" "story"; row-gap: 24px; }
+    .who { display: contents; }                                                   /* narrow: the radio comes right after the name and line */
+    .top > .radio { order: 1; margin-top: 64px; }
+    .top .about { order: 2; margin-top: 8px; }
+    .top .jump { order: 3; margin-top: 0; }
   }
   @media (max-width: 760px) {
     .island { left: clamp(12px, 1.56vw, 27px); transform: none; padding: 0 8px 0 20px; }
     .island a:not(.home) { display: none; }
     .island .home { margin-right: 0; }
     main { padding-top: 120px; }
-    .radio { margin-top: 56px; }
     .tuned { grid-template-columns: 60px minmax(0, 1fr) auto; row-gap: 12px; min-height: 0; padding: 18px 20px 20px; }
     .tuned .st { white-space: normal; font-size: 1rem; }
     .live { padding-left: 10px; }
@@ -255,6 +257,7 @@
         <h1 id="st-name" data-name>Christian Life Radio</h1>
         <p class="tag" data-tag></p>
       </div>
+      <div class="about" data-about></div>
       <div class="jump" data-jump><span class="lab">Our other stations</span></div>
     </div>
 
@@ -292,11 +295,6 @@
       <ol class="played" data-played><li class="on-now"><time>…</time><div><b>Loading the playlist</b></div></li></ol>
       <button class="btn soft more" type="button" data-more hidden>Show earlier songs</button>
     </div>
-  </section>
-
-  <section class="vm part about" aria-labelledby="h-about">
-    <h2 class="t" id="h-about">About the station</h2>
-    <div class="body"><div data-about></div><ul class="facts" data-facts></ul></div>
   </section>
 
   <section class="vm part" aria-labelledby="h-voices" data-voices-part>
@@ -385,7 +383,6 @@
   $('[data-tag]').textContent = nb(st.tag);
   document.querySelectorAll('[data-fund]').forEach(a => a.dataset.fund = st.fund);
   $('[data-about]').innerHTML = st.about.map(p => `<p>${esc(nb(p))}</p>`).join('');
-  $('[data-facts]').innerHTML = st.facts.map(f => `<li>${esc(f)}</li>`).join('');
   $('[data-support]').textContent = nb(`${st.name} has no ads and no subscriptions. Listeners like you keep it on the air, and every gift is tax-deductible.`);
   $('[data-jump]').insertAdjacentHTML('beforeend', Object.entries(STATIONS).filter(([k]) => k !== key)
     .map(([k, o]) => `<a href="station.html?s=${k}"><img src="${o.logo}" alt="">${esc(o.name)}</a>`).join(''));
