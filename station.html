@@ -62,27 +62,39 @@
   .btn { display: inline-flex; align-items: center; height: 48px; padding: 0 24px; border: 0; border-radius: 999px; background: var(--ink); color: #fff; font: inherit; font-size: .9375rem; font-weight: 600; letter-spacing: -.01em; text-decoration: none; cursor: pointer; }
   .btn.soft { background: var(--band); color: var(--ink); transition: background-color .2s ease; }
 
-  /* ---- the opening: who the station is on the left, what it is playing right now on the right ---- */
-  .top { align-items: stretch; }
-  .who { display: flex; flex-direction: column; justify-content: space-between; gap: 32px; padding-top: 4px; }
-  .logo { display: block; width: max(64px, calc(84 * var(--k))); height: max(64px, calc(84 * var(--k))); margin-top: max(22px, calc(28 * var(--k))); border-radius: max(16px, calc(22 * var(--k))); background: #fff; box-shadow: inset 0 0 0 1px rgba(36, 34, 34, .1); overflow: hidden; }
-  .logo img { display: block; width: 100%; height: 100%; object-fit: cover; mix-blend-mode: multiply; }   /* the logo's white square melts into the tile */
-  h1 { margin: max(18px, calc(24 * var(--k))) 0 0; font-size: max(2.75rem, calc(76 * var(--k))); font-weight: 700; line-height: .98; letter-spacing: -.04em; text-wrap: balance; }
-  .tag { margin: max(14px, calc(18 * var(--k))) 0 0; font-size: max(1.125rem, calc(22 * var(--k))); line-height: 1.35; letter-spacing: -.012em; color: #5d5b5a; text-wrap: pretty; }
-  .jump { display: flex; flex-wrap: wrap; gap: 8px; }                              /* the other two stations, one tap away */
+  /* ---- the opening: the station's name and line, then its radio: the home page's radio, tuned to this station ---- */
+  .head { align-items: end; }
+  h1 { grid-area: title; margin: 0; font-size: max(2.75rem, calc(76 * var(--k))); font-weight: 700; line-height: .98; letter-spacing: -.04em; text-wrap: balance; }
+  .head .side { grid-area: story; }
+  .tag { margin: 0; font-size: max(1.125rem, calc(24 * var(--k))); line-height: 1.35; letter-spacing: -.015em; color: #5d5b5a; text-wrap: pretty; }
+  .jump { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: max(18px, calc(24 * var(--k))); }   /* the other two stations, one tap away */
+  .jump .lab { margin-right: 4px; font-size: .8125rem; color: var(--mute); }
   .jump a { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px 0 6px; border-radius: 999px; box-shadow: inset 0 0 0 1px rgba(36, 34, 34, .18); font-size: .875rem; font-weight: 500; text-decoration: none; transition: background-color .2s ease; }
   .jump img { width: 28px; height: 28px; border-radius: 50%; background: #fff; mix-blend-mode: multiply; }
-  .jump .lab { width: 100%; font-size: .8125rem; color: var(--mute); }
 
-  /* the card: the radio's dark slab, with the song as the headline */
-  .now { grid-area: story; position: relative; display: flex; flex-direction: column; min-height: max(360px, calc(470 * var(--k))); padding: max(26px, calc(36 * var(--k))); border-radius: max(22px, calc(32 * var(--k))); background: var(--ink); color: #fff; }
-  .air { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: .9375rem; font-weight: 500; }
-  .air .on { display: inline-flex; align-items: baseline; gap: 8px; }
-  .air .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 4px rgba(224, 40, 63, .22); align-self: center; }
-  .air .clock { color: rgba(255, 255, 255, .5); font-variant-numeric: tabular-nums; }
+  /* the radio: the dark card with its antenna, the cream dial with the red pin on this station, and the tuned panel */
+  .radio { --pad: max(8px, calc(14 * var(--k))); position: relative; margin-top: max(64px, calc(110 * var(--k))); padding: var(--pad); border-radius: max(16px, calc(22 * var(--k))); background: var(--ink); }
+  .antenna { position: absolute; right: 13%; bottom: 100%; width: calc(26 * var(--k)); height: calc(92 * var(--k)); pointer-events: none; }
+  .antenna::before { content: ""; position: absolute; left: 50%; bottom: calc(6 * var(--k)); width: calc(9 * var(--k)); height: calc(100% - 6 * var(--k)); margin-left: calc(-4.5 * var(--k));
+    background: radial-gradient(circle at 50% calc(4.5 * var(--k)), var(--ink) calc(4.5 * var(--k) - .5px), transparent calc(4.5 * var(--k))), linear-gradient(var(--ink), var(--ink)) 50% 0 / max(2px, calc(3 * var(--k))) 100% no-repeat;
+    transform: rotate(16deg); transform-origin: 50% 100%; }
+  .antenna::after { content: ""; position: absolute; left: 0; bottom: 0; width: 100%; height: calc(8 * var(--k)); border-radius: calc(4 * var(--k)) calc(4 * var(--k)) 0 0; background: var(--ink); }
+  .dial { position: relative; height: max(28px, calc(33.4 * var(--k))); margin-bottom: var(--pad); border-radius: max(8px, calc(10 * var(--k))); overflow: hidden; background: var(--paper); }
+  .ticks, .ticks::before { position: absolute; left: 0; right: 0; bottom: 0; }
+  .ticks { height: 7px; background: repeating-linear-gradient(90deg, #b8b7b6 0 2px, transparent 2px 12px); }
+  .ticks::before { content: ""; height: 12px; background: repeating-linear-gradient(90deg, #b8b7b6 0 2px, transparent 2px 60px); }
+  .pin { --pw: max(6px, calc(7 * var(--k))); position: absolute; left: calc(var(--x) * 100%); bottom: 0; width: var(--pw); height: max(18px, calc(21.8 * var(--k))); margin-left: calc(var(--pw) / -2); border-radius: 999px 999px 0 0; background: var(--red); }
+
+  /* the tuned panel: grey labels in a narrow column, the song as the headline, Play and Give bottom right */
+  .tuned { margin: 0; display: grid; grid-template-columns: calc(78.2 * var(--k)) minmax(0, 1fr) auto; align-items: baseline; row-gap: calc(15 * var(--k)); min-height: calc(384.5 * var(--k));
+    padding: calc(31 * var(--k)); padding-top: calc(35.4 * var(--k)); border-radius: max(8px, calc(10 * var(--k))); background: var(--paper); }
+  .tuned .lab { font-size: max(.75rem, calc(14 * var(--k))); font-weight: 400; line-height: 1.25; color: #9a9897; }
+  .tuned dd, .tuned .st { margin: 0; min-width: 0; }
+  .tuned .st { display: flex; align-items: center; gap: max(8px, calc(12 * var(--k))); margin-bottom: calc(12 * var(--k)); font-size: max(1.0625rem, calc(26 * var(--k))); font-weight: 600; line-height: 1.25; letter-spacing: -.02em; }
+  .tuned .st img { width: max(28px, calc(38 * var(--k))); height: max(28px, calc(38 * var(--k))); border-radius: 26%; outline: 1px solid rgba(36, 34, 34, .1); outline-offset: -1px; background: #fff; }
+  .live { align-self: center; justify-self: end; display: flex; align-items: baseline; gap: 5px; margin-bottom: calc(12 * var(--k)); font-size: max(1rem, calc(22 * var(--k))); font-weight: 500; letter-spacing: -.01em; }
   .wave { display: inline-block; height: .73em; white-space: nowrap; }
-  .wave i { display: inline-block; vertical-align: baseline; width: 3px; height: var(--s, 60%); margin-right: 3px; border-radius: 2px; background: currentColor; animation: var(--eq) var(--d) ease-in-out var(--o) infinite paused; }
-  .playing .wave i { animation-play-state: running; }
+  .wave i { display: inline-block; vertical-align: baseline; width: 3px; height: var(--s, 60%); margin-right: 3px; border-radius: 2px; background: currentColor; animation: var(--eq) var(--d) ease-in-out var(--o) infinite; }
   .wave i:last-child { margin-right: 0; }
   .wave i:nth-child(1) { --s: 55%; --eq: eq-a; --d: 3.1s; --o: -.6s; }
   .wave i:nth-child(2) { --s: 80%; --eq: eq-b; --d: 2.6s; --o: -1.4s; }
@@ -90,20 +102,22 @@
   @keyframes eq-a { 0%, 100% { height: 45%; } 30% { height: 80%; } 60% { height: 55%; } 80% { height: 90%; } }
   @keyframes eq-b { 0%, 100% { height: 70%; } 35% { height: 50%; } 70% { height: 100%; } }
   @keyframes eq-c { 0%, 100% { height: 55%; } 40% { height: 90%; } 75% { height: 45%; } }
-  .song { margin-top: auto; padding-top: 40px; }
-  .song .lab { margin: 0 0 10px; font-size: .875rem; font-weight: 500; color: rgba(255, 255, 255, .5); }
-  .song h2 { margin: 0; font-size: max(2rem, calc(52 * var(--k))); font-weight: 650; line-height: 1.04; letter-spacing: -.035em; text-wrap: balance; }
-  .song p { margin: 12px 0 0; font-size: max(1rem, calc(19 * var(--k))); line-height: 1.4; color: rgba(255, 255, 255, .72); text-wrap: pretty; }
-  .song p span { color: rgba(255, 255, 255, .46); }
-  .seek { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px; margin-top: max(22px, calc(30 * var(--k))); font-size: .8125rem; font-variant-numeric: tabular-nums; color: rgba(255, 255, 255, .5); }
-  .seek i { position: relative; height: 4px; border-radius: 2px; background: rgba(255, 255, 255, .16); overflow: hidden; }
-  .seek i::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: #fff; transform-origin: 0 50%; transform: scaleX(var(--p, 0)); transition: transform 1s linear; }
-  .controls { display: flex; align-items: center; gap: 10px; margin-top: max(22px, calc(30 * var(--k))); }
-  .pp { display: inline-flex; align-items: center; gap: 10px; height: 56px; padding: 0 26px 0 20px; border: 0; border-radius: 999px; background: var(--paper); color: var(--ink); font-size: 1rem; font-weight: 600; letter-spacing: -.01em; cursor: pointer; transition: transform .1s ease-out, background-color .2s ease; }
-  .pp:active { transform: scale(.97); }
-  .pp .ico { position: relative; width: 22px; height: 22px; }
+  .tuned dt.song { align-self: start; margin-top: calc(5 * var(--k)); }
+  .tuned dd.song { grid-column: 2 / -1; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; padding-bottom: .1em; font-size: max(2.25rem, calc(64 * var(--k))); font-weight: 700; line-height: 1; letter-spacing: -.04em; text-wrap: balance; }
+  .tuned dd.v { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: max(1rem, calc(24 * var(--k))); font-weight: 500; line-height: 1.3; letter-spacing: -.015em; }
+  .tuned dt.time { align-self: center; margin-top: calc(6 * var(--k)); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .tuned dd.time { align-self: center; margin-top: calc(6 * var(--k)); }
+  .seek { display: block; position: relative; width: 45px; height: max(3px, calc(4 * var(--k))); border-radius: 99px; overflow: hidden; }
+  .seek::before { content: ""; position: absolute; inset: 0; background: currentColor; opacity: .2; }
+  .seek i { position: absolute; inset: 0; background: currentColor; border-radius: inherit; transform: scaleX(var(--p, 0)); transform-origin: left; transition: transform 1s linear; }
+  .controls { grid-column: 3; grid-row: 3 / span 3; align-self: end; display: flex; gap: calc(14 * var(--k)); padding-left: 24px; }
+  .pp { display: flex; align-items: center; justify-content: center; gap: .5em; width: calc(162 * var(--k)); min-width: 112px; height: max(50px, calc(70.5 * var(--k))); border: 0; border-radius: max(16px, calc(22 * var(--k))); background: #000; color: #fff;
+    font-size: max(1rem, calc(22 * var(--k))); font-weight: 600; line-height: 1; letter-spacing: -.015em; cursor: pointer; transition: transform .1s ease-out, background-color .25s ease, color .25s ease, opacity .2s ease; }
+  .pp:not([data-state="idle"]) { background: var(--band); color: var(--ink); }
+  .pp .ico { position: relative; width: 1em; height: 1em; }
   .pp .ico svg { position: absolute; inset: 0; width: 100%; height: 100%; }
   .pp .i-play, .pp .i-stop { fill: currentColor; }
+  .pp .i-stop { transform: scale(.82); }
   .pp .i-stop, .pp .i-load { visibility: hidden; }
   .pp .i-load { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; animation: spin .9s linear infinite; }
   @keyframes spin { to { transform: rotate(360deg); } }
@@ -111,9 +125,10 @@
   .pp[data-state="playing"] .i-stop { visibility: visible; }
   .pp[data-state="loading"] .i-stop { visibility: visible; transform: scale(.5); }   /* "starting, press to stop" */
   .pp[data-state="loading"] .i-load { visibility: visible; }
-  .heart { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: rgba(255, 255, 255, .1); color: #fff; transition: background-color .2s ease; }
-  .heart svg { width: 26px; height: 26px; }
-  .note { min-height: 1.4em; margin: 12px 0 0; font-size: .875rem; color: rgba(255, 255, 255, .6); }
+  .gift { display: grid; place-items: center; flex: none; width: max(50px, calc(70.5 * var(--k))); height: max(50px, calc(70.5 * var(--k))); border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--ink); transition: transform .1s ease-out, opacity .2s ease; }
+  .gift svg { width: 44%; height: 44%; fill: var(--ink); }
+  .pp:active, .gift:active { transform: scale(.96); }
+  .note { min-height: 1.4em; margin: 12px 0 0; font-size: .875rem; color: var(--mute); }
 
   /* ---- the sections below: the Mission & Vision layout, one rule above each ---- */
   .part { margin-top: max(88px, calc(150 * var(--k))); padding-top: max(32px, calc(44 * var(--k))); border-top: 1px solid var(--rule); }
@@ -123,13 +138,13 @@
 
   /* recently played: newest first, the time it started on the left; the song on air now is marked */
   .played { margin: 0; padding: 0; list-style: none; }
-  .played li { display: grid; grid-template-columns: max(64px, calc(76 * var(--k))) minmax(0, 1fr) auto; align-items: baseline; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--rule); }
+  .played li { display: grid; grid-template-columns: max(74px, calc(92 * var(--k))) minmax(0, 1fr) auto; align-items: baseline; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--rule); }
   .played li:first-child { padding-top: 4px; }
-  .played time { font-size: .875rem; color: var(--mute); font-variant-numeric: tabular-nums; }
+  .played time { white-space: nowrap; font-size: .875rem; color: var(--mute); font-variant-numeric: tabular-nums; }
   .played b { display: block; font-size: 1.0625rem; font-weight: 600; line-height: 1.3; letter-spacing: -.015em; }
   .played span { display: block; margin-top: 2px; font-size: .9375rem; line-height: 1.4; color: #5d5b5a; }
   .played .len { font-size: .8125rem; color: var(--mute); font-variant-numeric: tabular-nums; }
-  .played .on-now time { color: var(--red); font-weight: 600; }
+  .played .on-now time { display: inline-flex; align-items: baseline; gap: 6px; color: var(--red); font-weight: 600; }   /* the Live bars, as on the radio */
   .played li.new { animation: arrive .5s cubic-bezier(.2, .8, .2, 1); }
   @keyframes arrive { from { opacity: 0; transform: translateY(-8px); } }
   .more { margin-top: 18px; }
@@ -167,23 +182,28 @@
   .foot .nw { white-space: nowrap; }
 
   @media (hover: hover) {
-    .pp:hover { background: #fff; }
-    .heart:hover { background: rgba(255, 255, 255, .18); }
+    .pp:hover, .gift:hover { opacity: .86; }
     .jump a:hover { background: var(--band); }
     .btn.soft:hover { background: #dcdcd9; }
   }
   @media (max-width: 900px) {
     .vm { grid-template-columns: minmax(0, 1fr); grid-template-areas: "title" "story"; row-gap: 24px; }
-    .who { gap: 24px; }
-    .now { min-height: 0; }
   }
   @media (max-width: 760px) {
     .island { left: clamp(12px, 1.56vw, 27px); transform: none; padding: 0 8px 0 20px; }
     .island a:not(.home) { display: none; }
     .island .home { margin-right: 0; }
     main { padding-top: 120px; }
-    .song { padding-top: 32px; }
-    .played li { grid-template-columns: 58px minmax(0, 1fr); }
+    .radio { margin-top: 48px; }
+    .tuned { grid-template-columns: 64px minmax(0, 1fr) auto; row-gap: 12px; min-height: 0; padding: 18px 20px 20px; }
+    .tuned dd.song { font-size: 2rem; }
+    .tuned dd.v { font-size: 1.0625rem; }
+    .tuned dd.v, .tuned dd.time { grid-column: 2 / -1; }
+    .controls { grid-column: 1 / -1; grid-row: auto; padding: 14px 0 0; gap: 10px; }
+    .pp { flex: 1; height: 50px; border-radius: 16px; font-size: 1rem; }
+    .gift { width: 50px; height: 50px; }
+    .played li { grid-template-columns: 74px minmax(0, 1fr); gap: 12px; }
+    .played time { white-space: nowrap; }
     .played .len { display: none; }
     .ways li { grid-template-columns: 44px minmax(0, 1fr); }
     .ways .act { grid-column: 2; justify-self: start; }
@@ -191,7 +211,7 @@
     .voices p { font-size: .875rem; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .island a, .donate, .btn, .pp, .heart, .jump a, .seek i::after { transition: none; }
+    .island a, .donate, .btn, .pp, .gift, .jump a, .seek i { transition: none; }
     .donate:active, .btn.give:active { translate: none; }
     .wave i, .pp .i-load, .played li.new { animation: none; }
   }
@@ -212,42 +232,40 @@
 <a class="donate" href="#give"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.385 19.583v-6.737h2.08q.137 0 .283.028t.283.078l6.021 2.21q.446.163.736.536q.289.373.289.839q0 .275-.18.446t-.443.17h-1.202q-.51 0-.995-.06t-.951-.226l-1.792-.644l-.287.744l1.964.675q.472.16.976.22q.504.061 1.021.061h5.158q.685 0 1.17.45T21 19.5l-6.994 2.308zm-4 1.417v-8.154h3V21z"/><path class="heart-red" fill="#e0283f" d="M15.692 12.385l-3.765-3.608q-.66-.635-1.101-1.422q-.442-.788-.442-1.709q0-1.106.77-1.876T13.032 3q.819 0 1.49.443t1.171 1.076q.5-.633 1.172-1.076q.67-.443 1.49-.443q1.106 0 1.876.77T21 5.646q0 .921-.438 1.709t-1.099 1.422z"/></svg>Donate</a>
 
 <main>
-  <section class="vm top" aria-labelledby="st-name">
-    <div class="who">
-      <div>
-        <p class="kicker"><svg class="cross" viewBox="0 0 24 24" aria-hidden="true"><!-- cross icon: andrsrxn/icons by Andrés Raxón, see github.com/andrsrxn/icons --><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4.93 8.5h14.14m-7.02 13v-19"/></svg>A Community Net Vision station</p>
-        <span class="logo"><img data-logo alt=""></span>
-        <h1 id="st-name" data-name>Christian Life Radio</h1>
-        <p class="tag" data-tag></p>
-      </div>
+  <section class="vm head" aria-labelledby="st-name">
+    <div style="grid-area: title">
+      <h1 id="st-name" data-name>Christian Life Radio</h1>
+    </div>
+    <div class="side">
+      <p class="tag" data-tag></p>
       <div class="jump" data-jump><span class="lab">Our other stations</span></div>
     </div>
+  </section>
 
-    <div class="now" aria-label="On air now">
-      <div class="air">
-        <span class="on"><span class="dot" aria-hidden="true"></span>On air now <span class="wave" aria-hidden="true"><i></i><i></i><i></i></span></span>
-        <span class="clock" data-local></span>
-      </div>
-      <div class="song" aria-live="polite">
-        <p class="lab">Now playing</p>
-        <h2 data-song>Live broadcast</h2>
-        <p><span data-artist></span></p>
-        <div class="seek"><span data-gone>–:–</span><i style="--p:0" data-bar></i><span data-len>–:–</span></div>
-      </div>
-      <div class="controls">
+  <section class="radio" aria-label="On air now">
+    <div class="dial" aria-hidden="true"><div class="ticks"></div><div class="pin" data-pin></div></div>
+    <dl class="tuned">
+      <dt class="lab">Station</dt><dd class="st"><img data-logo alt=""><span data-name>Christian Life Radio</span></dd>
+      <dd class="live"><span class="wave" aria-hidden="true"><i></i><i></i><i></i></span>Live</dd>
+      <dt class="lab song">Song</dt><dd class="song" data-song aria-live="polite">Live broadcast</dd>
+      <dt class="lab">Artist</dt><dd class="v" data-artist></dd>
+      <dt class="lab">Album</dt><dd class="v" data-album></dd>
+      <dt class="lab time" data-gone>–:–</dt><dd class="time"><span class="seek" aria-hidden="true"><i data-bar></i></span></dd>
+      <dd class="controls">
         <button class="pp" type="button" data-state="idle">
           <span class="ico" aria-hidden="true">
             <svg class="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg>
             <svg class="i-stop" viewBox="0 0 24 24"><rect x="5.5" y="5.5" width="13" height="13" rx="2.5"/></svg>
             <svg class="i-load" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 1-9 9"/></svg>
           </span>
-          <span data-pp>Listen live</span>
+          <span data-pp>Play</span>
         </button>
-        <a class="heart" href="#give" data-fund aria-label="Donate to this station"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#e0283f" d="M12 21s-8-5-8-11.2A4.8 4.8 0 0 1 12 6.6a4.8 4.8 0 0 1 8 3.2C20 16 12 21 12 21z"/></svg></a>
-      </div>
-      <p class="note" role="status" data-note></p>
-    </div>
+        <a class="gift" href="#give" data-fund aria-label="Donate to this station"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.385 19.583v-6.737h2.08q.137 0 .283.028t.283.078l6.021 2.21q.446.163.736.536q.289.373.289.839q0 .275-.18.446t-.443.17h-1.202q-.51 0-.995-.06t-.951-.226l-1.792-.644l-.287.744l1.964.675q.472.16.976.22q.504.061 1.021.061h5.158q.685 0 1.17.45T21 19.5l-6.994 2.308zm-4 1.417v-8.154h3V21z"/><path class="heart-red" fill="#e0283f" d="M15.692 12.385l-3.765-3.608q-.66-.635-1.101-1.422q-.442-.788-.442-1.709q0-1.106.77-1.876T13.032 3q.819 0 1.49.443t1.171 1.076q.5-.633 1.172-1.076q.67-.443 1.49-.443q1.106 0 1.876.77T21 5.646q0 .921-.438 1.709t-1.099 1.422z"/></svg></a>
+      </dd>
+    </dl>
+    <span class="antenna" aria-hidden="true"></span>
   </section>
+  <p class="note" role="status" data-note></p>
 
   <section class="vm part" aria-labelledby="h-played">
     <div>
@@ -313,7 +331,7 @@
     stephanie: { name: 'Stephanie Fraschetti', img: 'stephanie-fraschetti', role: 'Station voice', bio: 'Longtime host of Praise in the Morning on Kingdom FM, and a worship leader and recording artist.' }
   };
   const STATIONS = {
-    clr: { name: 'Christian Life Radio', fund: 'clr', logo: 'assets/stations/christian-life-radio.png',
+    clr: { name: 'Christian Life Radio', fund: 'clr', pos: 19 / 144, logo: 'assets/stations/christian-life-radio.png',
       tag: 'Fresh sounds of faith to uplift your day.',
       stream: 'https://ice3.securenetsystems.net/CLR1', feed: 'https://streamdb5web.securenetsystems.net/player_status_update/CLR1',
       about: ['Light and easy Christian music from five decades, with short inspirational messages along the way. A place to find hope, comfort and encouragement in your day.',
@@ -321,7 +339,7 @@
       facts: ['Five decades of music', 'Inspirational messages', 'Part of the Preservation Project'],
       voices: ['jan', 'dan', 'kate', 'stephanie'],
       apple: 'https://apps.apple.com/us/app/christian-life-radio/id935454007', android: 'https://play.google.com/store/apps/details?id=com.clr1.player' },
-    ccr: { name: 'Cape Christian Radio', fund: 'ccr', logo: 'assets/stations/cape-christian-radio.png',
+    ccr: { name: 'Cape Christian Radio', fund: 'ccr', pos: 72 / 144, logo: 'assets/stations/cape-christian-radio.png',
       tag: 'Your favorite contemporary Christian music, with praise and worship.',
       stream: 'https://ice3.securenetsystems.net/CCR1', feed: 'https://streamdb5web.securenetsystems.net/player_status_update/CCR1',
       about: ['Hope and encouragement for listeners around the world, through contemporary Christian music, praise and worship.',
@@ -329,7 +347,7 @@
       facts: ['Webcasting since 2005', 'Contemporary Christian', 'Praise and worship'],
       voices: ['kate', 'stephanie'],
       apple: 'https://apps.apple.com/us/app/cape-christian-radio/id935451326', android: 'https://play.google.com/store/apps/details?id=com.ccr1.player' },
-    bc: { name: 'Beyond Country', fund: 'bc', logo: 'assets/stations/beyond-country.png',
+    bc: { name: 'Beyond Country', fund: 'bc', pos: 125 / 144, logo: 'assets/stations/beyond-country.png',
       tag: 'Where faith and country music unite.',
       stream: 'https://ice64.securenetsystems.net/BC01', feed: 'https://streamdb6web.securenetsystems.net/player_status_update/BC01',
       about: ['Pull up a chair and stay awhile. Beyond Country shares music and stories rooted in life, love and faith, bringing hope, encouragement and truth into everyday life.',
@@ -345,7 +363,8 @@
 
   /* ---------- the page's words ---------- */
   document.title = `${st.name} | Community Net Vision`;
-  $('[data-name]').textContent = st.name;
+  document.querySelectorAll('[data-name]').forEach(n => n.textContent = st.name);
+  $('[data-pin]').style.setProperty('--x', st.pos);
   $('[data-logo]').src = st.logo;
   $('[data-tag]').textContent = nb(st.tag);
   document.querySelectorAll('[data-fund]').forEach(a => a.dataset.fund = st.fund);
@@ -356,7 +375,7 @@
     .map(([k, o]) => `<a href="station.html?s=${k}"><img src="${o.logo}" alt="">${esc(o.name)}</a>`).join(''));
   $('[data-voices]').innerHTML = st.voices.map(v => HOSTS[v]).map(h => `<li><img src="assets/team/${h.img}.jpg" alt="" loading="lazy" decoding="async"><b>${esc(h.name)}</b><span class="role">${esc(h.role)}</span><p>${esc(nb(h.bio))}</p></li>`).join('');
   $('[data-ways]').innerHTML = [
-    ['web', 'Right here', 'Press Listen live at the top of this page. It works in any browser.', `<a class="btn soft act" href="#st-name" data-top>Listen live</a>`],
+    ['web', 'Right here', 'Press Play on the radio at the top of this page. It works in any browser.', `<a class="btn soft act" href="#st-name" data-top>Go to the radio</a>`],
     ['apple', 'iPhone and iPad', `The free ${st.name} app on the App Store.`, `<a class="btn soft act" href="${st.apple}">App Store</a>`],
     ['android', 'Android', `The free ${st.name} app on Google Play.`, `<a class="btn soft act" href="${st.android}">Google Play</a>`],
     ['link', 'Any radio app or smart speaker app', 'Copy the stream link and add it as a custom station.', `<button class="btn soft act" type="button" data-copy>Copy stream link</button>`]
@@ -370,12 +389,12 @@
   $('[data-top]').addEventListener('click', e => { e.preventDefault(); scrollTo({ top: 0, behavior: 'smooth' }); setTimeout(() => $('.pp').focus({ preventScroll: true }), 400); });
 
   /* ---------- the player ---------- */
-  const card = $('.now'), pp = $('.pp'), label = $('[data-pp]'), note = $('[data-note]');
+  const card = $('.radio'), pp = $('.pp'), label = $('[data-pp]'), note = $('[data-note]');
   const audio = new Audio(); audio.preload = 'none';
   let state = 'idle', attempt = 0;
   function set(s) {
     state = s; pp.dataset.state = s; card.classList.toggle('playing', s === 'playing');
-    label.textContent = s === 'idle' ? 'Listen live' : 'Stop';
+    label.textContent = s === 'idle' ? 'Play' : 'Stop';
     pp.setAttribute('aria-label', s === 'loading' ? 'Starting, press to stop' : '');
     if (s !== 'loading') pp.removeAttribute('aria-label');
   }
@@ -402,16 +421,16 @@
   function paintNow() {
     const now = songs[0];
     $('[data-song]').textContent = now ? nb(now.title) : 'Live broadcast';
-    $('[data-artist]').innerHTML = now ? esc(now.artist || '') + (now.album && now.album !== 'Single' ? ` <span>· ${esc(now.album)}</span>` : '') : '';
+    $('[data-artist]').textContent = now ? now.artist || '' : '';
+    $('[data-album]').textContent = now ? now.album || '' : '';
     if ('mediaSession' in navigator && now) navigator.mediaSession.metadata = new MediaMetadata({ title: now.title, artist: now.artist || st.name, album: st.name, artwork: [{ src: st.logo, sizes: '128x128', type: 'image/png' }] });
     tick();
   }
   function tick() {
     const now = songs[0], bar = $('[data-bar]');
-    $('[data-local]').textContent = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) + ' your time';
-    if (!now || !now.length || !now.start) { $('[data-gone]').textContent = $('[data-len]').textContent = '–:–'; bar.style.setProperty('--p', 0); return; }
+    if (!now || !now.length || !now.start) { $('[data-gone]').textContent = '–:–'; bar.style.setProperty('--p', 0); return; }
     const gone = Math.min(now.length, Math.max(0, (Date.now() - now.start) / 1000));
-    $('[data-gone]').textContent = clock(gone); $('[data-len]').textContent = clock(now.length);
+    $('[data-gone]').textContent = clock(gone);
     bar.style.setProperty('--p', (gone / now.length).toFixed(4));
   }
   function paintList(first) {
@@ -419,7 +438,7 @@
     if (!songs.length) { ol.outerHTML = `<p class="empty" data-played>${nb('The playlist isn’t available just now. It will appear here when the station’s feed answers.')}</p>`; return; }
     ol.innerHTML = songs.slice(0, shown).map((s, i) => {
       const id = s.start + s.title, fresh = !first && !seen.has(id);
-      return `<li class="${i === 0 ? 'on-now' : ''}${fresh ? ' new' : ''}"><time datetime="${new Date(s.start).toISOString()}">${i === 0 ? 'Now' : hhmm(s.start)}</time><div><b>${esc(nb(s.title))}</b><span>${esc(s.artist || '')}</span></div><span class="len">${s.length ? clock(s.length) : ''}</span></li>`;
+      return `<li class="${i === 0 ? 'on-now' : ''}${fresh ? ' new' : ''}"><time datetime="${new Date(s.start).toISOString()}">${i === 0 ? '<span class="wave" aria-hidden="true"><i></i><i></i><i></i></span>Now' : hhmm(s.start)}</time><div><b>${esc(nb(s.title))}</b><span>${esc(s.artist || '')}</span></div><span class="len">${s.length ? clock(s.length) : ''}</span></li>`;
     }).join('');
     songs.forEach(s => seen.add(s.start + s.title));
     $('[data-more]').hidden = shown >= songs.length;
@@ -431,7 +450,8 @@
       const res = await fetch(st.feed + '_history.xml?t=' + Date.now(), { cache: 'no-store' });
       const xml = new DOMParser().parseFromString(await res.text(), 'text/xml');
       const list = [...xml.querySelectorAll('song')].map(n => ({ title: read(n, 'title'), artist: read(n, 'artist'), album: read(n, 'album'), length: Number(read(n, 'duration')) || 0, start: when(read(n, 'programStartTS')) }))
-        .filter(s => s.title && s.start).sort((a, b) => b.start - a.start);
+        .filter(s => s.title && s.start).sort((a, b) => b.start - a.start)
+        .filter((s, i, all) => !i || s.title !== all[i - 1].title || s.artist !== all[i - 1].artist);   // the feed sometimes logs a song twice
       if (list.length) songs = list;
     } catch {}
     paintNow(); paintList(first);
