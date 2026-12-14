@@ -92,9 +92,10 @@
     padding: calc(31 * var(--k)); padding-top: calc(35.4 * var(--k)); border-radius: max(8px, calc(10 * var(--k))); background: var(--paper); }
   .tuned .lab { font-size: max(.75rem, calc(14 * var(--k))); font-weight: 400; line-height: 1.25; color: #9a9897; }
   .tuned dd, .tuned .st { margin: 0; min-width: 0; }
-  .tuned .st { grid-column: 2 / -1; padding-right: 5.5em; white-space: nowrap; display: flex; align-items: center; gap: max(8px, calc(12 * var(--k))); margin-bottom: calc(12 * var(--k)); font-size: max(1.0625rem, calc(26 * var(--k))); font-weight: 600; line-height: 1.25; letter-spacing: -.02em; }
+  .tuned .st-l { align-self: center; margin-bottom: calc(12 * var(--k)); }   /* the label sits on the middle of the logo and name, not under the logo */
+  .tuned .st { align-self: center; grid-column: 2 / -1; white-space: nowrap; display: flex; align-items: center; gap: max(8px, calc(12 * var(--k))); margin-bottom: calc(12 * var(--k)); font-size: max(1.0625rem, calc(26 * var(--k))); font-weight: 600; line-height: 1.25; letter-spacing: -.02em; }
   .tuned .st img { width: max(28px, calc(38 * var(--k))); height: max(28px, calc(38 * var(--k))); border-radius: 26%; outline: 1px solid rgba(36, 34, 34, .1); outline-offset: -1px; background: #fff; }
-  .live { position: absolute; right: calc(31 * var(--k)); top: calc(35.4 * var(--k)); line-height: max(28px, calc(38 * var(--k))); display: flex; align-items: baseline; gap: 5px; margin-bottom: calc(12 * var(--k)); font-size: max(1rem, calc(22 * var(--k))); font-weight: 500; letter-spacing: -.01em; }
+  .live { flex: none; margin-left: auto; padding-left: 16px; display: flex; align-items: baseline; gap: 6px; font-size: max(.75rem, calc(14 * var(--k))); font-weight: 500; line-height: 1.25; letter-spacing: -.01em; }   /* Live, at the labels' size, at the end of the station row */
   .wave { display: inline-block; height: .73em; white-space: nowrap; }
   .wave i { display: inline-block; vertical-align: baseline; width: 3px; height: var(--s, 60%); margin-right: 3px; border-radius: 2px; background: currentColor; animation: var(--eq) var(--d) ease-in-out var(--o) infinite; }
   .wave i:last-child { margin-right: 0; }
@@ -197,13 +198,12 @@
     .island .home { margin-right: 0; }
     main { padding-top: 120px; }
     .radio { margin-top: 56px; }
-    .tuned { grid-template-columns: 64px minmax(0, 1fr) auto; row-gap: 12px; min-height: 0; padding: 18px 20px 20px; }
-    .live { right: 20px; top: 18px; }
-    .tuned .st { white-space: normal; padding-right: 4.2em; }
+    .tuned { grid-template-columns: 60px minmax(0, 1fr) auto; row-gap: 12px; min-height: 0; padding: 18px 20px 20px; }
+    .tuned .st { white-space: normal; font-size: 1rem; }
+    .live { padding-left: 10px; }
   }
   @media (max-width: 480px) {
-    .live .txt, .tuned .st img { display: none; }
-    .tuned .st { padding-right: 1.6em; }
+    .tuned .st img { display: none; }
     .tuned dd.song { font-size: 2rem; }
     .tuned dd.v { font-size: 1.0625rem; }
     .tuned dd.v, .tuned dd.time { grid-column: 2 / -1; }
@@ -254,8 +254,7 @@
     <div class="radio" role="group" aria-label="On air now">
     <div class="dial" aria-hidden="true"><div class="ticks"></div><div class="pin" data-pin></div></div>
     <dl class="tuned">
-      <dt class="lab">Station</dt><dd class="st"><img data-logo alt=""><span data-name>Christian Life Radio</span></dd>
-      <dd class="live"><span class="wave" aria-hidden="true"><i></i><i></i><i></i></span><span class="txt">Live</span></dd>
+      <dt class="lab st-l">Station</dt><dd class="st"><img data-logo alt=""><span data-name>Christian Life Radio</span><span class="live"><span class="wave" aria-hidden="true"><i></i><i></i><i></i></span><span class="txt">Live</span></span></dd>
       <dt class="lab song">Song</dt><dd class="song" data-song aria-live="polite">Live broadcast</dd>
       <dt class="lab">Artist</dt><dd class="v" data-artist></dd>
       <dt class="lab">Album</dt><dd class="v" data-album></dd>
