@@ -92,7 +92,9 @@
   .dn-other input { display: block; width: 100%; height: 56px; margin: 0; padding: 0 18px 0 34px; border: 0; border-radius: 16px; background: rgba(36, 34, 34, .05); font: inherit; font-size: 1.125rem; font-weight: 600; letter-spacing: -.02em; color: var(--ink); outline: none; transition: background-color .2s ease, box-shadow .2s ease; }
   .dn-other input::placeholder { color: var(--mute); font-weight: 500; letter-spacing: -.01em; }
   .dn-other::before { content: "$"; position: absolute; left: 18px; top: 28px; transform: translateY(-50%); font-size: 1.125rem; font-weight: 600; color: var(--mute); pointer-events: none; }
-  .dn-other input:focus { background: rgba(36, 34, 34, .035); box-shadow: inset 0 0 0 1.5px var(--ink); }
+  .dn-other input:focus { background: rgba(36, 34, 34, .08); }
+  .dn-other:focus-within::before { color: var(--ink); }                          /* and the $ darkens */
+  .dn :is(.dn-other, .dn-f) input:focus-visible { outline: none; }               /* typed fields show focus by their own fill or line, not a ring */
   .dn-other input[aria-invalid="true"] { box-shadow: inset 0 0 0 1.5px #b3261e; }
 
   .dn-opt-row { display: flex; align-items: flex-start; gap: 10px; font-size: .9375rem; line-height: 22px; color: #5d5b5a; cursor: pointer; }
@@ -112,8 +114,8 @@
 
   .dn-go { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; height: 56px; margin-top: 2px; border: 0; border-radius: 999px; background: var(--ink); color: #fff !important; font-size: 1rem !important; font-weight: 600; letter-spacing: -.01em; cursor: pointer; transition: transform .1s ease-out, opacity .2s ease; }
   .dn-go:active { transform: scale(.98); }
-  .dn-go svg { width: 18px; height: 18px; fill: #e0283f; }
-  .dn-go .sum { font-variant-numeric: tabular-nums; }
+  .dn-go .sum { font-weight: 500; font-variant-numeric: tabular-nums; }
+  .dn-go .sum b { font-weight: 750; }                                              /* the amount carries the line */
 
   /* step three: thanks */
   .dn-done { padding: 8px 0 4px; }
@@ -235,7 +237,7 @@
         <label class="dn-f"><input name="last" autocomplete="family-name" placeholder=" "><span>Last name</span></label>
         <label class="dn-f wide"><input name="email" type="email" autocomplete="email" required placeholder=" "><span>Email for your receipt</span></label>
       </div>
-      <button class="dn-go" type="submit">${HEART}<span class="sum"></span></button>`;
+      <button class="dn-go" type="submit"><span class="sum"></span></button>`;
     const other = f.other, fee = f.fee, sum = f.querySelector('.sum'), feeText = f.querySelector('.fee');
     f.querySelector(`[name=freq][value=${gift.monthly ? 'monthly' : 'once'}]`).checked = true;
     const preset = f.querySelector(`[name=amt][value="${gift.amount}"]`);
@@ -246,7 +248,7 @@
       const a = gift.amount;
       feeText.innerHTML = a ? `Add <b>${money(FEE(a))}</b> to cover the card fee, so the whole ${money(a)} reaches ${fund.id === 'general' ? 'the ministry' : fund.id === 'ron' ? 'Ron' : 'the ' + (fund.id === 'preservation' ? 'project' : 'station')}` : 'Cover the card fee, so your whole gift reaches the ministry';
       feeText.innerHTML = nb(feeText.innerHTML);
-      sum.textContent = a ? `Donate ${money(total())}${gift.monthly ? ' a month' : ''}` : 'Donate';
+      sum.innerHTML = a ? `Donate <b>${money(total())}</b>${gift.monthly ? ' a month' : ''}` : 'Donate';
     }
     f.addEventListener('change', e => {
       if (e.target.name === 'freq') gift.monthly = e.target.value === 'monthly';
