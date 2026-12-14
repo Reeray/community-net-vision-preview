@@ -63,6 +63,8 @@
   .dn-round { flex: none; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: var(--band); cursor: pointer; transition: background-color .2s ease, transform .1s ease-out; }
   .dn-round svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   .dn-round:active { transform: scale(.94); }
+  .dn-round.dn-back { background: none; }                                           /* Back is bare; it fills on hover and press */
+  .dn-round.dn-back:active { background: var(--band); }
 
   /* the body scrolls on its own when the window is short; its height eases between steps */
   .dn-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 2px 28px 24px; }
@@ -143,6 +145,7 @@
 
   @media (hover: hover) {
     .dn-round:hover { background: #dcdcd9; }
+    .dn-round.dn-back:hover { background: var(--band); }
     .dn-opt:hover { background: #dfdfdc; }
     .dn-opt:hover svg { transform: translateX(4px); }
     .dn-amts label:hover input:not(:checked) + span { background: var(--band); }
