@@ -46,13 +46,23 @@
   .dn-head { display: flex; align-items: flex-start; gap: 12px; padding: 26px 22px 18px 28px; }
   .dn-title { flex: 1; min-width: 0; margin: 0; padding-top: 3px; font-size: 1.75rem; font-weight: 700; line-height: 1.12; letter-spacing: -.03em; text-wrap: balance; }
   .dn-title:focus { outline: none; }
-  .dn-title .ico { display: inline-block; width: 1.1em; height: 1.1em; margin: 0 .22em 0 -.04em; vertical-align: -.17em; }
-  .dn-title .to { color: var(--mute); font-weight: 600; }
-  .dn-title .to.set { color: inherit; font-weight: inherit; }
+  /* one slot before the title holds the giving icon on the first step and Back after it. Both sink below the slot's
+     floor to leave and rise from it to arrive: the icon drops away, then Back comes up in its place (and the reverse
+     going back). Exits ease in and go first; arrivals ease out, a beat later. The title never moves sideways. */
+  .dn-slot { position: relative; flex: none; width: 40px; height: 40px; clip-path: inset(-6px -6px 0 -6px); }
+  .dn-slot > * { position: absolute; inset: 0; }
+  .dn-mark { display: grid; place-items: center; }
+  .dn-mark svg { width: 31px; height: 31px; }
+  .dn-mark, .dn-back { transition: transform .34s cubic-bezier(.2, .8, .2, 1) .14s, visibility 0s linear 0s; }                  /* arriving */
+  .dn[data-step="give"] .dn-mark, .dn:not([data-step="give"]) .dn-back {
+    transform: translateY(110%); visibility: hidden; transition: transform .18s cubic-bezier(.55, 0, .75, .2), visibility 0s linear .18s; }   /* leaving */
+  /* the fund's name: it sinks below an invisible floor under its line, and the next one rises from there */
+  .dn-title .to { display: inline-block; vertical-align: top; clip-path: inset(-.3em -.5em -.12em -.1em); }
+  .dn-title .to-in { display: inline-block; color: var(--mute); font-weight: 600; }
+  .dn-title .to-in.set { color: inherit; font-weight: inherit; }
   .dn-round { flex: none; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: var(--band); cursor: pointer; transition: background-color .2s ease, transform .1s ease-out; }
   .dn-round svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   .dn-round:active { transform: scale(.94); }
-  .dn-back[hidden] { display: none; }
 
   /* the body scrolls on its own when the window is short; its height eases between steps */
   .dn-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 2px 28px 24px; }
@@ -161,6 +171,7 @@
   }
   @media (prefers-reduced-motion: reduce) {
     .dn[open], .dn::backdrop, .dn.closing, .dn.closing::backdrop, .dn-step { animation: none; }
+    .dn-mark, .dn-back, .dn[data-step="give"] .dn-mark, .dn:not([data-step="give"]) .dn-back { transition: none; }
     .dn-body.sizing, .dn-freq::before, .dn-opt svg, .dn-f > span { transition: none; }
   }`;
 
@@ -172,17 +183,33 @@
     const style = document.createElement('style'); style.textContent = css; document.head.append(style);
     dlg = document.createElement('dialog'); dlg.className = 'dn'; dlg.setAttribute('aria-labelledby', 'dn-title');
     dlg.innerHTML = `<div class="dn-head">
-        <button class="dn-round dn-back" type="button" aria-label="Back to all funds" hidden>${BACK}</button>
-        <h2 class="dn-title" id="dn-title" tabindex="-1">${GIVE}Donate to <span class="to">…</span></h2>
+        <span class="dn-slot"><span class="dn-mark" aria-hidden="true">${GIVE}</span><button class="dn-round dn-back" type="button" aria-label="Back to all funds">${BACK}</button></span>
+        <h2 class="dn-title" id="dn-title" tabindex="-1">Donate to <span class="to"><span class="to-in">…</span></span></h2>
         <button class="dn-round dn-close" type="button" aria-label="Close">${CLOSE}</button>
       </div>
       <div class="dn-body"></div>
       <p class="dn-legal">${nb(LEGAL)}</p>`;
     document.body.append(dlg);
-    title = dlg.querySelector('.dn-title .to'); back = dlg.querySelector('.dn-back'); body = dlg.querySelector('.dn-body');
+    title = dlg.querySelector('.dn-title .to-in'); back = dlg.querySelector('.dn-back'); body = dlg.querySelector('.dn-body');
     back.addEventListener('click', () => show('list', true));
     dlg.querySelector('.dn-close').addEventListener('click', close);
     dlg.addEventListener('cancel', e => { e.preventDefault(); close(); });                 // Esc: close with the same easing
+  }
+
+  /* the fund's name in the title: the old one sinks below its floor (ease-in), the new one rises from it (ease-out) */
+  let naming = 0;
+  function name_(text, instant) {
+    const token = ++naming, set = () => { title.textContent = text; title.classList.toggle('set', text !== '…'); };
+    title.getAnimations().forEach(a => a.cancel());
+    if (title.textContent === text) return;
+    if (instant || matchMedia('(prefers-reduced-motion: reduce)').matches) return set();
+    const down = 'translateY(115%)';
+    title.animate([{ transform: 'none' }, { transform: down }], { duration: 170, easing: 'cubic-bezier(.55, 0, .75, .2)', fill: 'forwards' })
+      .finished.then(() => {
+        if (token !== naming) return;
+        set(); title.getAnimations().forEach(a => a.cancel());
+        title.animate([{ transform: down }, { transform: 'none' }], { duration: 380, delay: 40, easing: 'cubic-bezier(.2, .8, .2, 1)', fill: 'backwards' });
+      }, () => {});
   }
 
   /* moves to a step, easing the body's height from the old step to the new one */
@@ -193,8 +220,8 @@
     const el = name === 'list' ? listStep() : name === 'give' ? giveStep() : doneStep();
     el.classList.add('dn-step'); if (backwards) el.classList.add('back');
     body.append(el); body.scrollTop = 0;
-    back.hidden = name !== 'give';
-    title.textContent = name === 'list' ? '…' : fund.name; title.classList.toggle('set', name !== 'list');
+    dlg.dataset.step = name;                                                             // swaps the icon and Back (CSS)
+    name_(name === 'list' ? '…' : fund.name, !dlg.open);
     if (dlg.open && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
       const to = body.offsetHeight;
       if (Math.abs(to - from) > 2) {
