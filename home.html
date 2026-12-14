@@ -205,6 +205,7 @@
   .ink { position: absolute; inset: 0; overflow: hidden; mix-blend-mode: difference; color: #fff; }
 
   .lab { font-size: max(.75rem, calc(14 * var(--k))); font-weight: 500; line-height: 1.25; opacity: .55; }   /* white at part strength: a soft grey after the blend, on cream and on dark */
+  @media (min-width: 1101px) { .lab { font-weight: 400; } }                     /* desktop: the radio labels a step lighter */
   .st-lab { position: absolute; left: 0; top: 0; transform: translate(calc(31 * var(--k)), calc((35.4 + var(--w) * 9.4) * var(--k))); }
   .st-name { position: absolute; left: 0; top: 0; margin: 0; font-size: max(1.0625rem, calc(26 * var(--k))); font-weight: 600; line-height: 1.25; letter-spacing: -.02em; white-space: nowrap; transform: translate(calc((31 + var(--w) * 78.2) * var(--k) + (var(--logo) + var(--lgap)) * var(--w)), calc((62 - var(--w) * 26.6) * var(--k))); }
   /* the station's logo, a small rounded tile just before its name. It sits outside the blended text layer (which would
