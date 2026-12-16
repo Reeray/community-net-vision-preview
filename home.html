@@ -572,16 +572,12 @@
   .h-done { opacity: 0; }
   .h-tick { opacity: 0; transform: scale(.4); transform-box: fill-box; transform-origin: center; }
   .h-seal { transform-box: fill-box; transform-origin: center; transition: transform .45s cubic-bezier(.3, 1.5, .5, 1); }
-  .h-leaf { transform-box: view-box; transform-origin: 136px 0; transition: transform .6s cubic-bezier(.2, .8, .2, 1); }
-  .h-knob { transform-box: view-box; transition: transform .6s cubic-bezier(.2, .8, .2, 1); }   /* rides along with the door, staying round */
   .tile:is(:hover, :focus-visible) .go svg { transform: translate(2px, -2px); }
   .tile-give:is(:hover, :focus-visible) .h-rec { animation: spin 2.4s linear infinite; }
   .tile-vol:is(:hover, :focus-visible) .h-todo { opacity: 0; }
   .tile-vol:is(:hover, :focus-visible) .h-done { opacity: 1; }
   .tile-vol:is(:hover, :focus-visible) .h-tick { opacity: 1; transform: none; }
   .tile-law:is(:hover, :focus-visible) .h-seal { transform: rotate(-12deg) scale(1.08); }
-  .tile-door:is(:hover, :focus-visible) .h-leaf { transform: scaleX(1.5); }
-  .tile-door:is(:hover, :focus-visible) .h-knob { transform: translateX(-9px); }   /* 118 → 136 − 18 × 1.5 = 109, where the stretched door puts it */
   @media (hover: hover) {
     .tile:not(.tile-give):hover { --bg: #dfdedb; }
     .tile-give:hover { --bg: #343131; }
@@ -1909,6 +1905,39 @@
       }
     }
   });
+})();
+</script>
+<script>
+/* The open door swings wider on hover or focus. The leaf is redrawn each frame rather than stretched, so its curved
+   top keeps its shape and its outline keeps its weight: as it swings back toward the wall it shows wider (w) and its
+   outer edge, now further from us, sits less low (d). The knob rides along. Eased out going, a little quicker back. */
+(() => {
+  const tile = document.querySelector('.tile-door'); if (!tile) return;
+  const leaf = tile.querySelector('.h-leaf'), knob = tile.querySelector('.h-knob');
+  const REST = { w: 24, d: 8 }, OPEN = { w: 40, d: 6.3 };
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const draw = t => {
+    const w = REST.w + (OPEN.w - REST.w) * t, d = REST.d + (OPEN.d - REST.d) * t, x = 136 - w;
+    leaf.setAttribute('d', `M136 126V44C136 14 ${x.toFixed(2)} ${(14 + d).toFixed(2)} ${x.toFixed(2)} ${(44 + 1.375 * d).toFixed(2)}V${(126 + d).toFixed(2)}z`);
+    knob.setAttribute('cx', (136 - w * .75).toFixed(2)); knob.setAttribute('cy', (86 + (d - REST.d) * .5).toFixed(2));
+  };
+  let t = 0, from = 0, to = 0, start = 0, dur = 0, raf = 0;
+  const ease = k => 1 - Math.pow(1 - k, 3);
+  function step(now) {
+    const k = Math.min(1, (now - start) / dur); t = from + (to - from) * ease(k); draw(t);
+    raf = k < 1 ? requestAnimationFrame(step) : 0;
+  }
+  function go(open) {
+    to = open ? 1 : 0; if (t === to) return;
+    if (still.matches) { t = to; draw(t); return; }
+    cancelAnimationFrame(raf); from = t; start = performance.now(); dur = (open ? 600 : 450) * Math.abs(to - from) || 1;
+    raf = requestAnimationFrame(step);
+  }
+  tile.addEventListener('pointerenter', () => go(true));
+  tile.addEventListener('pointerleave', () => go(tile.matches(':focus-visible')));
+  tile.addEventListener('focus', () => tile.matches(':focus-visible') && go(true));
+  tile.addEventListener('blur', () => go(tile.matches(':hover')));
+  draw(0);
 })();
 </script>
 </body>
