@@ -131,7 +131,7 @@
   .pp[data-state="playing"] .i-stop { visibility: visible; }
   .pp[data-state="loading"] .i-stop { visibility: visible; transform: scale(.5); }   /* "starting, press to stop" */
   .pp[data-state="loading"] .i-load { visibility: visible; }
-  .gift { display: grid; place-items: center; flex: none; width: max(44px, calc(54 * var(--k))); height: max(44px, calc(54 * var(--k))); border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--ink); transition: transform .1s ease-out, opacity .2s ease; }
+  .gift { display: grid; place-items: center; flex: none; width: max(44px, calc(54 * var(--k))); height: max(44px, calc(54 * var(--k))); border-radius: 50%; box-shadow: inset 0 0 0 1.5px rgba(36, 34, 34, .2); transition: transform .1s ease-out, opacity .2s ease; }
   .gift svg { width: 44%; height: 44%; fill: var(--ink); }
   .pp:active, .gift:active { transform: scale(.96); }
   .note { min-height: 1.4em; margin: 12px 0 0; font-size: .875rem; color: var(--mute); }
