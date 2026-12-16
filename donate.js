@@ -131,8 +131,8 @@
   .dn .err { display: block; margin-top: 6px; font-size: .8125rem; line-height: 1.35; color: #b3261e; }
 
   .dn-go { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; height: 56px; margin-top: 2px; border: 0; border-radius: 999px; background: var(--ink); color: #fff !important; font-size: 1rem !important; font-weight: 600; letter-spacing: -.01em; cursor: pointer;
-    box-shadow: 0 0 0 rgba(36, 34, 34, 0); transition: translate .22s cubic-bezier(.2, .8, .2, 1), box-shadow .22s cubic-bezier(.2, .8, .2, 1), background-color .2s ease; }
-  .dn-go:active, .dn-go:hover:active { translate: 0 2px; box-shadow: 0 2px 0 rgba(36, 34, 34, .2); transition-duration: .08s; }   /* as every Donate button: see the home page */
+    box-shadow: 0 0 0 0 rgba(36, 34, 34, .2); transition: translate .22s cubic-bezier(.2, .8, .2, 1), box-shadow .22s cubic-bezier(.2, .8, .2, 1), background-color .2s ease; }
+  .dn-go:active, .dn-go:hover:active { box-shadow: 0 0 0 2px rgba(36, 34, 34, .2); transition-duration: .08s; }   /* as every Donate button: see the home page */
   .dn-go .sum { font-weight: 500; font-variant-numeric: tabular-nums; }
   .dn-go .sum b { font-weight: 750; }                                              /* the amount carries the line */
 
@@ -161,7 +161,7 @@
     .dn-amts label:active span { transform: scale(.96); transition-duration: .12s, .12s, .12s, .08s; }   /* mouse only: on touch, browsers   */
     .dn-amts label:active input:checked + span { transition-duration: 0s, 0s, 0s, .08s; }                 /* show :active late, after the lift */
     .dn-other input:hover:not(:focus) { background: rgba(36, 34, 34, .07); }
-    .dn-go:hover { box-shadow: 0 4px 0 rgba(36, 34, 34, .2); background: #3a3737; }
+    .dn-go:hover { box-shadow: 0 0 0 4px rgba(36, 34, 34, .2); background: #3a3737; }
     .dn-done .row button:hover { opacity: .86; }
   }
   /* phones: a sheet rising from the bottom edge */
