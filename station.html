@@ -75,6 +75,9 @@
   .jump img { width: 28px; height: 28px; border-radius: 50%; background: #fff; mix-blend-mode: multiply; }
 
   /* the radio: the dark card with its antenna, the cream dial with the red pin on this station, and the tuned panel */
+  /* the radio's top lines up with the top of the station name's capitals, not with the logo above it:
+     the logo, the gap under it, and the space above the capitals inside the name's line (about .13em) */
+  .top > .radio { margin-top: calc(max(48px, calc(60 * var(--k))) + max(16px, calc(20 * var(--k))) + .128 * max(2.25rem, calc(52 * var(--k)))); }
   .radio { grid-area: story; display: flex; flex-direction: column; --pad: max(8px, calc(14 * var(--k))); position: relative; padding: var(--pad); border-radius: max(16px, calc(22 * var(--k))); background: var(--ink); }
   .antenna { position: absolute; right: 13%; bottom: 100%; width: calc(26 * var(--k)); height: calc(92 * var(--k)); pointer-events: none; }
   .antenna::before { content: ""; position: absolute; left: 50%; bottom: calc(6 * var(--k)); width: calc(9 * var(--k)); height: calc(100% - 6 * var(--k)); margin-left: calc(-4.5 * var(--k));
